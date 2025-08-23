@@ -1,8 +1,12 @@
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
+import 'package:bestie/Utils/widget_utils.dart';
+import 'package:bestie/Views/Compose/compose_screen.dart';
 import 'package:bestie/Views/Dashboard/Widgets/build_bottom_navigation_widget.dart';
 import 'package:bestie/Views/Dashboard/Widgets/curve_painter.dart';
+import 'package:bestie/Views/Inbox/inbox_screen.dart';
+import 'package:bestie/Views/Premume/premume_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,7 +19,17 @@ class DashboardScreen extends GetView<DashboardController> {
       body: SizedBox(
         height: Get.height,
         width: Get.width,
-        child: Stack(children: [BuildBottomNavigationWidget(), _buildFAB()]),
+        child: Stack(
+          children: [
+            _buildContentPageView(),
+            animationConfig(
+              widget: BuildBottomNavigationWidget(),
+              index: 8,
+              isVertical: true,
+            ),
+            animationConfig(widget: _buildFAB(), index: 9, isVertical: true),
+          ],
+        ),
       ),
     );
   }
@@ -63,6 +77,29 @@ class DashboardScreen extends GetView<DashboardController> {
           ),
         );
       }),
+    );
+  }
+
+  Widget _buildContentPageView() {
+    return GetBuilder(
+      init: controller,
+      id: 'changePages',
+      builder: (ctx) {
+        switch (controller.currentIndex.value) {
+          case 0:
+            {
+              return InboxScreen();
+            }
+          case 1:
+            {
+              return ComposeScreen();
+            }
+          default:
+            {
+              return PremiumScreen();
+            }
+        }
+      },
     );
   }
 }
