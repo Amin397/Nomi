@@ -1,0 +1,24 @@
+import 'package:bestie/Controllers/Splash/splash_controller.dart';
+import 'package:bestie/Utils/storage_utils.dart';
+import 'package:get/get.dart';
+
+class InitialScreenBindings implements Bindings {
+  @override
+  void dependencies() async{
+    Get.lazyPut<SplashController>(() => SplashController(), fenix: true);
+    // Get.lazyPut<DashboardController>(() => DashboardController());
+    // Get.lazyPut<MoltenGoldController>(
+    //   () => MoltenGoldController(),
+    //   fenix: true,
+    // );
+    // Get.lazyPut<HistoryController>(() => HistoryController(), fenix: true);
+    // Get.lazyPut<ProfileController>(() => ProfileController(), fenix: true);
+    // Get.lazyPut<EWalletController>(() => EWalletController(), fenix: true);
+
+    Get.find<SplashController>();
+
+    if (await StorageUtils.getToken() is String) {
+
+    }
+  }
+}
