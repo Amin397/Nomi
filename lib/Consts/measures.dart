@@ -68,7 +68,7 @@ List<BoxShadow> shadow({
   return [
     BoxShadow(
       color: color,
-      blurRadius: 5.0,
+      blurRadius: 12.0,
       spreadRadius: 2.0,
       offset: offset,
     ),

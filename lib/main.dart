@@ -1,3 +1,4 @@
+import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Translations/app_translations.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Views/Splash/splash_screen.dart';
@@ -64,6 +65,7 @@ class MyApp extends StatelessWidget {
         home: SplashScreen(),
         theme: ThemeData(
           fontFamily: 'SFPro',
+          scaffoldBackgroundColor: mainBgColor,
           brightness: Brightness.light,
           useMaterial3: false,
         ),
