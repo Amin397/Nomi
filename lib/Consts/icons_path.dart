@@ -10,9 +10,8 @@ String failedAnim = 'assets/anims/failAnim.json';
 
 
 //SVG
-String loginPattern = 'assets/images/SvgFiles/loginPattern.svg';
-String walletIcon = 'assets/images/Icons/walletIcon.svg';
-String inActiveWalletIcon = 'assets/images/Icons/inActiveWalletIcon.svg';
+String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
+String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
 
 
 

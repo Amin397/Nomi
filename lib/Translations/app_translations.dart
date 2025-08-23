@@ -5,20 +5,20 @@ class AppTranslations extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
     'en_US': {
-      'hello': 'Hello',
-      'welcome': 'Welcome',
+      'Inbox': 'Inbox',
+      'Premium': 'Premium',
     },
     'es_ES': {
-      'hello': '¡Hola!',
-      'welcome': '¡Bienvenido!',
+      'Inbox': '¡Hola!',
+      'Premium': '¡Bienvenido!',
     },
     'ar_AR': {
-      'hello': 'مرحبا',
-      'welcome': 'أهلا بك',
+      'Inbox': 'مرحبا',
+      'Premium': 'أهلا بك',
     },
     'de_DE': {
-      'hello': 'Hallo',
-      'welcome': 'Willkommen',
+      'Inbox': 'Hallo',
+      'Premium': 'Willkommen',
     },
   };
 }
