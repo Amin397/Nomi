@@ -7,11 +7,15 @@ String logOutAnim = 'assets/anims/logOutAnim.json';
 String emptyAnim = 'assets/anims/emptyAnim.json';
 String successAnim = 'assets/anims/success.json';
 String failedAnim = 'assets/anims/failAnim.json';
+String deleteAnim = 'assets/anims/delete.json';
 
 
 //SVG
 String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
 String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
+
+//Icons
+String chatIcon = 'assets/images/Icons/chatIcon.svg';
 
 
 

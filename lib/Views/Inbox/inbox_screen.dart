@@ -1,13 +1,297 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:bestie/Consts/colors.dart';
+import 'package:bestie/Consts/icons_path.dart';
+import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Inbox/inbox_controller.dart';
+import 'package:bestie/Utils/view_utils.dart';
+import 'package:bestie/Utils/widget_utils.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
 
 class InboxScreen extends GetView<InboxController> {
   const InboxScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: Container(
+        padding: paddingAll16,
+        height: Get.height,
+        width: Get.width,
+        child: SafeArea(
+          top: true,
+          child: Column(
+            children: [
+              animationConfig(
+                widget: _buildSettingPart(),
+                index: 2,
+                isVertical: false,
+                fromLeft: false,
+              ),
+              animationConfig(
+                widget: buildTitle(title: 'Inbox'.tr),
+                index: 2,
+                isVertical: false,
+                fromLeft: true,
+              ),
+              animationConfig(
+                widget: buildSubTitle(title: 'inboxDesc'.tr),
+                index: 2,
+                isVertical: false,
+                fromLeft: true,
+              ),
+              SizedBox(height: Get.height * .02),
+              Expanded(
+                child: SizedBox(
+                  height: double.maxFinite,
+                  width: Get.width,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        animationConfig(
+                          widget: _buildButton(),
+                          index: 3,
+                          isVertical: true,
+                        ),
+                        SizedBox(height: Get.height * .02),
+                        animationConfig(
+                          widget: _buildSearchBox(),
+                          index: 4,
+                          isVertical: true,
+                        ),
+                        SizedBox(height: Get.height * .01),
+                        animationConfig(widget: Column(
+                          children: List.generate(
+                            5,
+                                (int index) =>
+                                _buildInboxItem(index.toString()),
+                          ),
+                        ), index: 5, isVertical: false, fromLeft: false,),
+                        SizedBox(height: Get.height * .1),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSettingPart() {
+    return Align(
+      alignment: AlignmentGeometry.centerRight,
+      child: Container(
+        height: Get.height * .045,
+        width: Get.height * .045,
+        decoration: BoxDecoration(
+          gradient: buttonGradiant(),
+          boxShadow: shadow(),
+          borderRadius: radiusAll6,
+        ),
+        child: Center(
+          child: Icon(Icons.settings_rounded, color: Colors.white, size: 25.0),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildButton() {
+    return SizedBox(
+      width: Get.width,
+      height: Get.height * .08,
+      child: Stack(
+        children: [
+          Container(
+            width: Get.width,
+            height: Get.height * .08,
+            decoration: BoxDecoration(
+              gradient: buttonGradiant(),
+              boxShadow: shadow(),
+              borderRadius: radiusAll8,
+            ),
+          ),
+          DottedBorder(
+            options: RoundedRectDottedBorderOptions(
+              dashPattern: [12, 10],
+              color: Colors.white,
+              strokeWidth: 4,
+              radius: Radius.circular(6.0),
+              strokeCap: StrokeCap.round,
+            ),
+            child: Container(
+              margin: paddingAll6,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: paddingSymmetricH8,
+                      height: double.maxFinite,
+                      width: double.maxFinite,
+                      child: Align(
+                        alignment: AlignmentGeometry.centerLeft,
+                        child: AutoSizeText(
+                          'inboxButtonText'.tr,
+                          maxLines: 3,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(color: Colors.white, fontSize: 15.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.add_rounded, color: Colors.white, size: 40.0),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchBox() {
+    return Container(
+      width: Get.width,
+      height: Get.height * .07,
+      decoration: BoxDecoration(
+        borderRadius: radiusAll10,
+        boxShadow: [
+          // This shadow creates the dark, inset effect.
+          BoxShadow(color: accentColor.withOpacity(.3)),
+          // This shadow creates a subtle highlight.
+          BoxShadow(color: Colors.white, blurRadius: 6, spreadRadius: -1),
+        ],
+        color: Colors.white10,
+      ),
+      padding: paddingSymmetricH16,
+      child: Align(
+        alignment: AlignmentGeometry.centerLeft,
+        child: AutoSizeText(
+          'inboxSearchHint'.tr,
+          style: TextStyle(color: Colors.blueGrey, fontSize: 16),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInboxItem(String id) {
+    return Dismissible(
+      key: Key(id),
+      direction: DismissDirection.endToStart,
+      confirmDismiss: (direction) async {
+        // نمایش Alert قبل از حذف
+        return controller.showDeleteConfirmAlert();
+      },
+      background: Center(
+        child: Container(
+          decoration: BoxDecoration(
+            color: wrongColor,
+            borderRadius: radiusAll12,
+          ),
+          alignment: Alignment.centerRight,
+          padding: EdgeInsets.only(right: 20),
+          margin: paddingSymmetricV6,
+          child: Icon(Icons.delete, color: Colors.white),
+        ),
+      ),
+      onDismissed: (direction) {
+        showSuccessSnakeBar(body: 'deleteSuccess'.tr);
+      },
+      child: Container(
+        width: Get.width,
+        height: Get.height * .08,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: radiusAll12,
+        ),
+        margin: EdgeInsets.only(bottom: Get.height * .01),
+        padding: paddingSymmetricH8,
+        child: Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: double.maxFinite,
+                width: double.maxFinite,
+                child: Row(
+                  children: [
+                    Container(
+                      width: Get.height * .05,
+                      height: Get.height * .05,
+                      decoration: BoxDecoration(
+                        borderRadius: radiusAll8,
+                        border: Border.all(color: lightTextColor, width: .7),
+                      ),
+                      child: Center(
+                        child: SvgPicture.asset(chatIcon, height: 23.0),
+                      ),
+                    ),
+                    SizedBox(width: Get.width * .03),
+                    Expanded(
+                      child: SizedBox(
+                        height: double.maxFinite,
+                        width: double.maxFinite,
+                        child: Column(
+                          children: [
+                            Flexible(
+                              flex: 1,
+                              child: SizedBox(
+                                height: double.maxFinite,
+                                width: double.maxFinite,
+                                child: Align(
+                                  alignment: AlignmentGeometry.bottomLeft,
+                                  child: AutoSizeText(
+                                    'Close Friends',
+                                    maxLines: 1,
+                                    maxFontSize: 20.0,
+                                    minFontSize: 10.0,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black,
+                                      fontSize: 16.0,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Flexible(
+                              flex: 1,
+                              child: SizedBox(
+                                height: double.maxFinite,
+                                width: double.maxFinite,
+                                child: Align(
+                                  alignment: AlignmentGeometry.topLeft,
+                                  child: AutoSizeText(
+                                    '22.08.2025',
+                                    maxLines: 1,
+                                    maxFontSize: 20.0,
+                                    minFontSize: 10.0,
+                                    style: TextStyle(color: lightTextColor),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(width: Get.width * .02),
+            Icon(
+              Icons.arrow_forward_rounded,
+              color: lightTextColor,
+              size: 20.0,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

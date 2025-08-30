@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
+import 'package:bestie/Utils/view_utils.dart' show shadow;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -12,7 +13,7 @@ import 'package:lottie/lottie.dart';
 Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
   return SizedBox(
     width: Get.width,
-    height: Get.height * .04,
+    // height: Get.height * .04,
     child: Align(
       alignment: (align is Alignment) ? align : Alignment.centerRight,
       child: Row(
@@ -20,26 +21,41 @@ Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
         children: [
           icon ?? SizedBox(),
           if (icon is Widget) SizedBox(width: Get.width * .02),
-          // AutoSizeText(
-          //   '● ',
-          //   maxLines: 1,
-          //   maxFontSize: 20.0,
-          //   minFontSize: 12.0,
-          //   style: TextStyle(
-          //     color: mainAccentColor,
-          //     fontSize: 16.0,
-          //     fontWeight: FontWeight.bold,
-          //   ),
-          // ),
+          AutoSizeText(
+            title,
+            maxLines: 1,
+            maxFontSize: 60.0,
+            minFontSize: 12.0,
+            style: TextStyle(
+              color: mainTextColor,
+              fontSize: 45.0,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget buildSubTitle({required String title, Alignment? align, Widget? icon}) {
+  return SizedBox(
+    width: Get.width,
+    child: Align(
+      alignment: (align is Alignment) ? align : Alignment.centerRight,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          icon ?? SizedBox(),
+          if (icon is Widget) SizedBox(width: Get.width * .02),
           AutoSizeText(
             title,
             maxLines: 1,
             maxFontSize: 20.0,
-            minFontSize: 12.0,
+            minFontSize: 10.0,
             style: TextStyle(
-              color: accentColor,
+              color: lightTextColor,
               fontSize: 16.0,
-              fontWeight: FontWeight.bold,
             ),
           ),
         ],

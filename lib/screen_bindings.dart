@@ -1,4 +1,6 @@
 import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
+import 'package:bestie/Controllers/Inbox/inbox_controller.dart';
+import 'package:bestie/Controllers/Inbox/inbox_controller.dart';
 import 'package:bestie/Controllers/Splash/splash_controller.dart';
 import 'package:bestie/Utils/storage_utils.dart';
 import 'package:get/get.dart';
@@ -8,6 +10,7 @@ class InitialScreenBindings implements Bindings {
   void dependencies() async{
     Get.lazyPut<SplashController>(() => SplashController(), fenix: true);
     Get.lazyPut<DashboardController>(() => DashboardController());
+    Get.lazyPut<InboxController>(() => InboxController());
     // Get.lazyPut<DashboardController>(() => DashboardController());
     // Get.lazyPut<MoltenGoldController>(
     //   () => MoltenGoldController(),
@@ -19,6 +22,7 @@ class InitialScreenBindings implements Bindings {
 
     Get.find<SplashController>();
     Get.find<DashboardController>();
+    Get.find<InboxController>();
 
     if (await StorageUtils.getToken() is String) {
 

@@ -89,6 +89,20 @@ Widget myTextField({
   );
 }
 
+
+Gradient buttonGradiant(){
+  return LinearGradient(
+    colors: [
+      Color(0XFF03A8FF),
+      Color(0XFF039DFE),
+      Color(0XFF005CFB),
+    ],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    stops: [0.0, 0.0, 1.0],
+  );
+}
+
 Widget emptyListWidget({required String text}) {
   return Center(
     child: Column(

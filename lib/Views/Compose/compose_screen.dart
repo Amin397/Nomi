@@ -8,6 +8,19 @@ class ComposeScreen extends GetView<ComposeController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: SizedBox(
+        height: Get.height,
+        width: Get.width,
+        child: SafeArea(
+          top: true,
+          child: Column(
+            children: [
+
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:bestie/Views/Compose/compose_screen.dart';
 import 'package:bestie/Views/Dashboard/Widgets/build_bottom_navigation_widget.dart';
@@ -42,7 +43,6 @@ class DashboardScreen extends GetView<DashboardController> {
           onTap: () {
             controller.changePage(index: 1);
           },
-
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 300),
             height: 70.0,
@@ -69,7 +69,7 @@ class DashboardScreen extends GetView<DashboardController> {
               child: Icon(
                 Icons.add,
                 color: (controller.currentIndex.value != 1)
-                    ? accentColor
+                    ? Colors.grey
                     : Colors.white,
                 size: 35.0,
               ),

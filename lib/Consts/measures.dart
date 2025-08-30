@@ -16,8 +16,9 @@ const EdgeInsets paddingAll38 = EdgeInsets.all(38.0);
 const EdgeInsets paddingAll42 = EdgeInsets.all(42.0);
 const EdgeInsets paddingAll64 = EdgeInsets.all(64.0);
 const EdgeInsets paddingSymmetricH8 = EdgeInsets.symmetric(horizontal: 8.0);
-const EdgeInsets paddingSymmetricH4 = EdgeInsets.symmetric(horizontal: 4.0);
 const EdgeInsets paddingSymmetricH2 = EdgeInsets.symmetric(horizontal: 2.0);
+const EdgeInsets paddingSymmetricH4 = EdgeInsets.symmetric(horizontal: 4.0);
+const EdgeInsets paddingSymmetricH6 = EdgeInsets.symmetric(horizontal: 6.0);
 const EdgeInsets paddingSymmetricH16 = EdgeInsets.symmetric(horizontal: 16.0);
 const EdgeInsets paddingSymmetricH14 = EdgeInsets.symmetric(horizontal: 14.0);
 const EdgeInsets paddingSymmetricH12 = EdgeInsets.symmetric(horizontal: 12.0);
@@ -60,20 +61,6 @@ const double mediumContentTextSize = 14.0;
 const double smallContentTextSize = 10.0;
 double buttonsHeight = Get.height * .05;
 
-
-List<BoxShadow> shadow({
-  Offset offset = const Offset(0.0, 0.0),
-  Color color = Colors.black12,
-}) {
-  return [
-    BoxShadow(
-      color: color,
-      blurRadius: 12.0,
-      spreadRadius: 2.0,
-      offset: offset,
-    ),
-  ];
-}
 
 List<BoxShadow> itermShadow({
   Offset offset = const Offset(0.0, 0.0),
