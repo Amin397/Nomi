@@ -1,3 +1,4 @@
+import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Views/Inbox/Widgets/build_delete_confirm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,5 +14,12 @@ class InboxController extends GetxController {
           ),
         ) ??
         false;
+  }
+
+  void goToSingleInbox({required int index , required String title}) async{
+    Get.toNamed(NameRouts.singleInbox  ,arguments: {
+      'index':index,
+      'title':title,
+    });
   }
 }

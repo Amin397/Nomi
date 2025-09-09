@@ -13,6 +13,7 @@ String deleteAnim = 'assets/anims/delete.json';
 //SVG
 String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
 String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
+String shareIcon = 'assets/images/Icons/shareIcon.svg';
 
 //Icons
 String chatIcon = 'assets/images/Icons/chatIcon.svg';

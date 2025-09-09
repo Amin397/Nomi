@@ -14,6 +14,8 @@ class AppTranslations extends Translations {
       'delete': 'Delete',
       'cancel': 'Cancel',
       'deleteSuccess': 'Item has been deleted successfully',
+      'shareAll': 'Share All',
+
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -25,6 +27,7 @@ class AppTranslations extends Translations {
       'delete': 'Eliminar',
       'cancel': 'Cancelar',
       'deleteSuccess': 'El elemento ha sido eliminado con éxito',
+      'shareAll': 'Compartir todo',
     },
     'ar_AR': {
       'Inbox': 'مرحبا',
@@ -36,6 +39,7 @@ class AppTranslations extends Translations {
       'delete': 'حذف',
       'cancel': 'إلغاء',
       'deleteSuccess': 'تم حذف العنصر بنجاح',
+      'shareAll': 'مشاركة الكل',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -47,6 +51,7 @@ class AppTranslations extends Translations {
       'delete': 'Löschen',
       'cancel': 'Abbrechen',
       'deleteSuccess': 'Der Artikel wurde erfolgreich gelöscht',
+      'shareAll': 'Alles teilen',
     },
   };
 }

@@ -2,13 +2,12 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
-import 'package:bestie/Utils/view_utils.dart' show shadow;
+import 'package:bestie/Utils/view_utils.dart' show shadow, buttonGradiant;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-
 
 Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
   return SizedBox(
@@ -53,13 +52,98 @@ Widget buildSubTitle({required String title, Alignment? align, Widget? icon}) {
             maxLines: 1,
             maxFontSize: 20.0,
             minFontSize: 10.0,
-            style: TextStyle(
-              color: lightTextColor,
-              fontSize: 16.0,
-            ),
+            style: TextStyle(color: lightTextColor, fontSize: 16.0),
           ),
         ],
       ),
+    ),
+  );
+}
+
+Widget buildAppBar({
+  required String title,
+  Function? onTap,
+  String? actionTitle,
+  Widget? iconWidget,
+  EdgeInsets? buttonMargin,
+}) {
+  return Container(
+    width: Get.width,
+    height: Get.height * .065,
+    padding: paddingSymmetricH12,
+    child: Row(
+      children: [
+        Flexible(
+          flex: 1,
+          child: InkWell(
+            onTap: (){
+              Get.back();
+            },
+            highlightColor: Colors.transparent,
+            splashColor: Colors.transparent,
+            child: SizedBox(
+              height: double.maxFinite,
+              width: double.maxFinite,
+              child: Row(
+                children: [
+                  Icon(Icons.arrow_back, size: 20.0),
+                  SizedBox(width: 4.0),
+                  Expanded(
+                    child: SizedBox(
+                      height: double.maxFinite,
+                      width: double.maxFinite,
+                      child: Align(
+                        alignment: AlignmentGeometry.centerLeft,
+                        child: AutoSizeText(
+                          title,
+                          maxLines: 1,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(color: mainTextColor, fontSize: 18.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (onTap is Function)
+          Flexible(
+            flex: 1,
+            child: SizedBox(
+              width: double.maxFinite,
+              height: double.maxFinite,
+              child: Container(
+                margin: buttonMargin,
+                decoration: BoxDecoration(
+                  gradient: buttonGradiant(),
+                  borderRadius: radiusAll6,
+                  // boxShadow: shadow(),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    iconWidget!,
+                    SizedBox(width: 8.0),
+                    AutoSizeText(
+                      actionTitle!,
+                      maxLines: 1,
+                      maxFontSize: 20.0,
+                      minFontSize: 10.0,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
     ),
   );
 }
@@ -171,7 +255,7 @@ Widget buildButton({
       duration: const Duration(milliseconds: 350),
       width: (width is double) ? width : Get.width,
       height: (height is double) ? height : Get.height * .05,
-      margin:(margin is EdgeInsets)?margin: paddingSymmetricH12,
+      margin: (margin is EdgeInsets) ? margin : paddingSymmetricH12,
       decoration: BoxDecoration(
         color: (fill)
             ? (customColor is Color)
