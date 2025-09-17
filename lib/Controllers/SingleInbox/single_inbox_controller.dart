@@ -20,4 +20,8 @@ class SingleInboxController extends GetxController{
   }
 
   void shareAll() {}
+
+  void switchAnswer() {
+    isAnswer(!isAnswer.value);
+  }
 }

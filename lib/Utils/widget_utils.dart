@@ -28,7 +28,7 @@ Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
             style: TextStyle(
               color: mainTextColor,
               fontSize: 45.0,
-              fontWeight: FontWeight.bold,
+              fontFamily: 'sfBold'
             ),
           ),
         ],

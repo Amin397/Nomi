@@ -192,7 +192,6 @@ class InboxScreen extends GetView<InboxController> {
       key: Key(index.toString()),
       direction: DismissDirection.endToStart,
       confirmDismiss: (direction) async {
-        // نمایش Alert قبل از حذف
         return controller.showDeleteConfirmAlert();
       },
       background: Center(
