@@ -1,10 +1,13 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:bestie/Consts/colors.dart';
+import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleInbox/single_inbox_controller.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
-import 'package:fl_chart/fl_chart.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
@@ -23,83 +26,22 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
               isVertical: true,
             ),
             SizedBox(height: 12.0),
-            SizedBox(
-              height: Get.height * .15,
-              width: Get.width,
-              child: BarChart(
-                BarChartData(
-                  alignment: BarChartAlignment.start,
-                  maxY: 7,
-                  minY: 0,
-                  gridData: FlGridData(show: false),
-                  barTouchData: BarTouchData(enabled: false),
-                  borderData: FlBorderData(
-                    show: true,
-                    border: const Border(
-                      left: BorderSide(color: Colors.blue, width: 2),
-                      bottom: BorderSide(color: Colors.blue, width: 2),
-                    ),
-                  ),
-                  titlesData: FlTitlesData(
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    topTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    rightTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        interval: 1,
-                        getTitlesWidget: (value, meta) {
-                          return Text(
-                            value.toInt().toString(),
-                            style: const TextStyle(color: Colors.blue),
-                          );
-
-                        },
-                      ),
-                    ),
-                  ),
-                  barGroups: [
-                    BarChartGroupData(
-                      x: 0,
-                      barRods: [
-                        BarChartRodData(
-                          toY: 4,
-                          color: Colors.blue,
-                          borderRadius: BorderRadius.circular(8),
-                          width: 20,
-                          rodStackItems: [],
-                        ),
-                      ],
-                    ),
-                    BarChartGroupData(
-                      x: 1,
-                      barRods: [
-                        BarChartRodData(
-                          toY: 5,
-                          color: Colors.pink.shade100,
-                          borderRadius: BorderRadius.circular(8),
-                          width: 20,
-                          rodStackItems: [],
-                        ),
-                      ],
-                    ),
-                  ],
-                  // این کلیدشه 👇
-                  // محور X و Y جاشون عوض میشه → نمودار افقی میشه
-                  // swapAnimationDuration: const Duration(milliseconds: 300),
-                  // swapAnimationCurve: Curves.easeInOut,
-                  // ویژگی اصلی
-                  // barTouchDataAdditions: const BarTouchDataAdditions(
-                  //   swapAxes: true,
-                  // ),
-                ),
-              ),
+            animationConfig(
+              widget: _buildChartPart(text:'favoriteColor'.tr),
+              index: 3,
+              isVertical: true,
+            ),
+            SizedBox(height: 12.0),
+            animationConfig(
+              widget: _buildShareResult(),
+              index: 4,
+              isVertical: true,
+            ),
+            SizedBox(height: 12.0),
+            animationConfig(
+              widget: _buildChartPart(text: 'myWeight'.tr),
+              index: 3,
+              isVertical: true,
             ),
           ],
         ),
@@ -156,6 +98,228 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildChartPart({required String text}) {
+    return Container(
+      height: Get.height * .23,
+      width: Get.width,
+      padding: paddingAll12,
+      decoration: BoxDecoration(color: Colors.white, borderRadius: radiusAll12),
+      child: Obx(
+        () => Column(
+          children: [
+            Expanded(
+              child: SizedBox.expand(
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: AutoSizeText(
+                        text,
+                        maxLines: 1,
+                        maxFontSize: 20.0,
+                        minFontSize: 10.0,
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 4.0),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: AutoSizeText(
+                        'resultText'.tr,
+                        maxLines: 1,
+                        maxFontSize: 20.0,
+                        minFontSize: 10.0,
+                        style: TextStyle(color: accentColor, fontSize: 16.0),
+                      ),
+                    ),
+                    SizedBox(height: 4.0),
+                    Expanded(
+                      child: Container(
+                        height: double.maxFinite,
+                        width: double.maxFinite,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            left: BorderSide(color: accentColor, width: 1.5),
+                            bottom: BorderSide(color: accentColor, width: 1.5),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Flexible(
+                              flex: 1,
+                              child: SizedBox.expand(
+                                child: Center(
+                                  child: Row(
+                                    children: [
+                                      AnimatedContainer(
+                                        duration: const Duration(
+                                          milliseconds: 600,
+                                        ),
+                                        height: Get.height * .025,
+                                        width: controller.fChartWidth.value,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.horizontal(
+                                            right: Radius.circular(8.0),
+                                          ),
+                                          color: accentColor,
+                                        ),
+                                      ),
+                                      SizedBox(width: Get.width * .01),
+                                      Expanded(
+                                        child: SizedBox.expand(
+                                          child: Align(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              '7',
+                                              style: TextStyle(
+                                                color: accentColor,
+                                                fontSize: 16.0,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Flexible(
+                              flex: 1,
+                              child: SizedBox.expand(
+                                child: Center(
+                                  child: Row(
+                                    children: [
+                                      AnimatedContainer(
+                                        duration: const Duration(
+                                          milliseconds: 600,
+                                        ),
+                                        height: Get.height * .025,
+                                        width: controller.sChartWidth.value,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.horizontal(
+                                            right: Radius.circular(8.0),
+                                          ),
+                                          color: wrongBgColor,
+                                        ),
+                                      ),
+                                      SizedBox(width: Get.width * .01),
+                                      Expanded(
+                                        child: SizedBox.expand(
+                                          child: Align(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              '4',
+                                              style: TextStyle(
+                                                color: accentColor,
+                                                fontSize: 16.0,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 4.0),
+                    SizedBox(
+                      width: double.maxFinite,
+                      height: Get.height * .025,
+                      child: Row(
+                        children: List.generate(
+                          11,
+                          (int index) => Flexible(
+                            flex: 1,
+                            child: SizedBox.expand(
+                              child: Align(
+                                alignment: (index == 0)
+                                    ? Alignment.centerLeft
+                                    : (index == 10)
+                                    ? Alignment.centerRight
+                                    : Alignment.center,
+                                child: Text(index.toString()),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildShareResult() {
+    return Container(
+      margin: paddingSymmetricV8,
+      width: Get.width,
+      height: Get.height * .08,
+      child: Stack(
+        children: [
+          Container(
+            width: Get.width,
+            height: Get.height * .08,
+            decoration: BoxDecoration(
+              gradient: buttonGradiant(),
+              boxShadow: shadow(),
+              borderRadius: radiusAll8,
+            ),
+          ),
+          DottedBorder(
+            options: RoundedRectDottedBorderOptions(
+              dashPattern: [12, 10],
+              color: Colors.white,
+              strokeWidth: 4,
+              radius: Radius.circular(6.0),
+              strokeCap: StrokeCap.round,
+            ),
+            child: Container(
+              margin: paddingAll6,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: paddingSymmetricH8,
+                      height: double.maxFinite,
+                      width: double.maxFinite,
+                      child: Align(
+                        alignment: AlignmentGeometry.centerLeft,
+                        child: AutoSizeText(
+                          'shareAllResult'.tr,
+                          maxLines: 3,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(color: Colors.white, fontSize: 15.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SvgPicture.asset(shareBoxIcon, height: 35.0, width: 35.0),
+                  SizedBox(width: Get.width * .025),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -22,6 +22,10 @@ class AppTranslations extends Translations {
       'overallCorrectAnswers': 'Overall correct answers',
       'currentAnswer': 'Current Answer',
       'currentAnalytics': 'Current Analytics',
+      'favoriteColor': 'What is my favorite color?',
+      'resultText': '4 out of 9 answered correctly',
+      'shareAllResult': 'You can share all the results',
+      'myWeight': 'What is my weight?',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -43,6 +47,10 @@ class AppTranslations extends Translations {
       'overallCorrectAnswers': 'Respuestas correctas en total',
       'currentAnswer': 'Respuesta actual',
       'currentAnalytics': 'Analítica actual',
+      'favoriteColor': 'Cuál es mi color favorito?',
+      'resultText': '4 de 9 respondidas correctamente',
+      'shareAllResult': 'Puedes compartir todos los resultados',
+      'myWeight': 'Cuál es mi peso?',
     },
     'ar_AR': {
       'Inbox': 'مرحبا',
@@ -64,6 +72,10 @@ class AppTranslations extends Translations {
       'overallCorrectAnswers': 'إجمالي الإجابات الصحيحة',
       'currentAnswer': 'الإجابة الحالية',
       'currentAnalytics': 'التحليلات الحالية',
+      'favoriteColor': 'ما هو لوني المفضل؟',
+      'resultText': '٤ من أصل ٩ تمت الإجابة عليها بشكل صحيح',
+      'shareAllResult': 'يمكنك مشاركة جميع النتائج',
+      'myWeight': 'ما هو وزني؟',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -86,6 +98,10 @@ class AppTranslations extends Translations {
       'overallCorrectAnswers': 'Insgesamt richtige Antworten',
       'currentAnswer': 'Aktuelle Antwort',
       'currentAnalytics': 'Aktuelle Analytik',
+      'favoriteColor': 'Was ist meine Lieblingsfarbe?',
+      'resultText': '4 von 9 richtig beantwortet',
+      'shareAllResult': 'Sie können alle Ergebnisse teilen',
+      'myWeight': 'Wie viel wiege ich?',
     },
   };
 }

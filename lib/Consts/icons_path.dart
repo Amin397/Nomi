@@ -14,6 +14,7 @@ String deleteAnim = 'assets/anims/delete.json';
 String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
 String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
 String shareIcon = 'assets/images/Icons/shareIcon.svg';
+String shareBoxIcon = 'assets/images/Icons/shareBoxIcon.svg';
 
 //Icons
 String chatIcon = 'assets/images/Icons/chatIcon.svg';

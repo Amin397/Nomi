@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SingleInboxController extends GetxController{
@@ -6,6 +7,18 @@ class SingleInboxController extends GetxController{
   RxBool isAnswer = true.obs;
   late int index;
   late String title;
+
+
+  final List<ChartData> chartData = [
+    ChartData('Correct', 4, Colors.blue),
+    ChartData('Wrong', 5, Colors.pink.shade100),
+  ];
+
+  RxDouble fChartWidth  = 0.0.obs;
+  RxDouble sChartWidth  = 0.0.obs;
+
+
+
 
   @override
   void onInit() {
@@ -22,6 +35,27 @@ class SingleInboxController extends GetxController{
   void shareAll() {}
 
   void switchAnswer() {
-    isAnswer(!isAnswer.value);
+    if(isAnswer.isTrue){
+      isAnswer(false);
+      Future.delayed(const Duration(milliseconds: 150) , (){
+        fChartWidth(Get.width * .6);
+        sChartWidth(Get.width * .35);
+      });
+    }else{
+      isAnswer(true);
+      Future.delayed(const Duration(milliseconds: 150) , (){
+        fChartWidth(0.0);
+        sChartWidth(0.0);
+      });
+
+    }
   }
 }
+
+class ChartData {
+  final String label;
+  final int value;
+  final Color color;
+  ChartData(this.label, this.value, this.color);
+}
+
