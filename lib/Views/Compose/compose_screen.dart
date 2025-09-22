@@ -1,6 +1,7 @@
 import 'package:bestie/Controllers/Compose/compose_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:model_viewer_plus/model_viewer_plus.dart';
 
 
 class ComposeScreen extends GetView<ComposeController> {
@@ -16,7 +17,19 @@ class ComposeScreen extends GetView<ComposeController> {
           top: true,
           child: Column(
             children: [
-
+              Center(
+                child: Container(
+                  height: 300.0,
+                  width: 300.0,
+                  child: ModelViewer(
+                    src: 'assets/images/Vase.glb',
+                    alt: "A 3D model",
+                    ar: true,
+                    autoRotate: true,
+                    cameraControls: true,
+                  ),
+                ),
+              )
             ],
           ),
         ),

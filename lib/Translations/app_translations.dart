@@ -26,6 +26,11 @@ class AppTranslations extends Translations {
       'resultText': '4 out of 9 answered correctly',
       'shareAllResult': 'You can share all the results',
       'myWeight': 'What is my weight?',
+      'compose': 'Compose',
+      'closeFriend': 'Close Friends',
+      'singleFriendDesc': 'See answer details from Amin',
+      'shareOnlyThis': 'Share Only This',
+      'questions': 'Question',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -51,6 +56,11 @@ class AppTranslations extends Translations {
       'resultText': '4 de 9 respondidas correctamente',
       'shareAllResult': 'Puedes compartir todos los resultados',
       'myWeight': 'Cuál es mi peso?',
+      'compose': 'Redactar',
+      'closeFriend': 'Amigos cercanos',
+      'singleFriendDesc': 'Ver detalles de la respuesta de Amin',
+      'shareOnlyThis': 'Compartir solo esto',
+      'questions': 'Pregunta',
     },
     'ar_AR': {
       'Inbox': 'مرحبا',
@@ -76,6 +86,11 @@ class AppTranslations extends Translations {
       'resultText': '٤ من أصل ٩ تمت الإجابة عليها بشكل صحيح',
       'shareAllResult': 'يمكنك مشاركة جميع النتائج',
       'myWeight': 'ما هو وزني؟',
+      'compose': 'تأليف',
+      'closeFriend': 'الأصدقاء المقربون',
+      'singleFriendDesc': 'عرض تفاصيل الإجابة من أمين',
+      'shareOnlyThis': 'مشاركة هذا فقط',
+      'questions': 'سؤال',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -102,6 +117,11 @@ class AppTranslations extends Translations {
       'resultText': '4 von 9 richtig beantwortet',
       'shareAllResult': 'Sie können alle Ergebnisse teilen',
       'myWeight': 'Wie viel wiege ich?',
+      'compose': 'Komponieren',
+      'closeFriend': 'Enge Freunde',
+      'singleFriendDesc': 'Antwortdetails von Amin ansehen',
+      'shareOnlyThis': 'Nur dies teilen',
+      'questions': 'Frage',
     },
   };
 }

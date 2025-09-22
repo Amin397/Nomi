@@ -43,7 +43,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
       },
       child: (index == 2)
           ? Container(
-        margin: paddingSymmetricV8,
+              margin: paddingSymmetricV8,
               width: Get.width,
               height: Get.height * .08,
               child: Stack(
@@ -94,9 +94,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                             height: 35.0,
                             width: 35.0,
                           ),
-                          SizedBox(
-                            width: Get.width * .025,
-                          ),
+                          SizedBox(width: Get.width * .025),
                         ],
                       ),
                     ),
@@ -104,99 +102,107 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                 ],
               ),
             )
-          : Container(
-              width: Get.width,
-              height: Get.height * .08,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: radiusAll12,
-              ),
-              margin: EdgeInsets.only(bottom: Get.height * .01),
-              padding: paddingSymmetricH8,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: double.maxFinite,
-                      width: double.maxFinite,
-                      child: Row(
-                        children: [
-                          Container(
-                            width: Get.height * .05,
-                            height: Get.height * .05,
-                            decoration: BoxDecoration(
-                              borderRadius: radiusAll8,
-                              border: Border.all(
-                                color: lightTextColor,
-                                width: .7,
+          : InkWell(
+              onTap: () {
+                controller.goToSingleClose();
+              },
+              highlightColor: Colors.transparent,
+              splashColor: Colors.transparent,
+              child: Container(
+                width: Get.width,
+                height: Get.height * .08,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: radiusAll12,
+                ),
+                margin: EdgeInsets.only(bottom: Get.height * .01),
+                padding: paddingSymmetricH8,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: double.maxFinite,
+                        width: double.maxFinite,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: Get.height * .05,
+                              height: Get.height * .05,
+                              decoration: BoxDecoration(
+                                borderRadius: radiusAll8,
+                                border: Border.all(
+                                  color: lightTextColor,
+                                  width: .7,
+                                ),
+                              ),
+                              child: Center(
+                                child: SvgPicture.asset(chatIcon, height: 23.0),
                               ),
                             ),
-                            child: Center(
-                              child: SvgPicture.asset(chatIcon, height: 23.0),
-                            ),
-                          ),
-                          SizedBox(width: Get.width * .03),
-                          Expanded(
-                            child: SizedBox(
-                              height: double.maxFinite,
-                              width: double.maxFinite,
-                              child: Column(
-                                children: [
-                                  Flexible(
-                                    flex: 1,
-                                    child: SizedBox(
-                                      height: double.maxFinite,
-                                      width: double.maxFinite,
-                                      child: Align(
-                                        alignment: AlignmentGeometry.bottomLeft,
-                                        child: AutoSizeText(
-                                          title,
-                                          maxLines: 1,
-                                          maxFontSize: 20.0,
-                                          minFontSize: 10.0,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.black,
-                                            fontSize: 16.0,
+                            SizedBox(width: Get.width * .03),
+                            Expanded(
+                              child: SizedBox(
+                                height: double.maxFinite,
+                                width: double.maxFinite,
+                                child: Column(
+                                  children: [
+                                    Flexible(
+                                      flex: 1,
+                                      child: SizedBox(
+                                        height: double.maxFinite,
+                                        width: double.maxFinite,
+                                        child: Align(
+                                          alignment:
+                                              AlignmentGeometry.bottomLeft,
+                                          child: AutoSizeText(
+                                            title,
+                                            maxLines: 1,
+                                            maxFontSize: 20.0,
+                                            minFontSize: 10.0,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.black,
+                                              fontSize: 16.0,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Flexible(
-                                    flex: 1,
-                                    child: SizedBox(
-                                      height: double.maxFinite,
-                                      width: double.maxFinite,
-                                      child: Align(
-                                        alignment: AlignmentGeometry.topLeft,
-                                        child: AutoSizeText(
-                                          '22.08.2025',
-                                          maxLines: 1,
-                                          maxFontSize: 20.0,
-                                          minFontSize: 10.0,
-                                          style: TextStyle(
-                                            color: lightTextColor,
+                                    Flexible(
+                                      flex: 1,
+                                      child: SizedBox(
+                                        height: double.maxFinite,
+                                        width: double.maxFinite,
+                                        child: Align(
+                                          alignment: AlignmentGeometry.topLeft,
+                                          child: AutoSizeText(
+                                            '22.08.2025',
+                                            maxLines: 1,
+                                            maxFontSize: 20.0,
+                                            minFontSize: 10.0,
+                                            style: TextStyle(
+                                              color: lightTextColor,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: Get.width * .02),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    color: lightTextColor,
-                    size: 20.0,
-                  ),
-                ],
+                    SizedBox(width: Get.width * .02),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      color: lightTextColor,
+                      size: 20.0,
+                    ),
+                  ],
+                ),
               ),
             ),
     );

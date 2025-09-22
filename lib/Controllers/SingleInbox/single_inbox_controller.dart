@@ -1,3 +1,4 @@
+import 'package:bestie/Utils/routs_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -49,6 +50,10 @@ class SingleInboxController extends GetxController{
       });
 
     }
+  }
+
+  Future<void> goToSingleClose() async{
+    Get.toNamed(NameRouts.singleFriend);
   }
 }
 
