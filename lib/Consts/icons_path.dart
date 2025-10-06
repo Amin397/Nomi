@@ -15,6 +15,7 @@ String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
 String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
 String shareIcon = 'assets/images/Icons/shareIcon.svg';
 String shareBoxIcon = 'assets/images/Icons/shareBoxIcon.svg';
+String infoIcon = 'assets/images/Icons/infoIcon.svg';
 
 //Icons
 String chatIcon = 'assets/images/Icons/chatIcon.svg';
@@ -23,3 +24,4 @@ String chatIcon = 'assets/images/Icons/chatIcon.svg';
 
 //png
 String loginLogo = 'assets/images/loginLogo.png';
+String catBgImage = 'assets/images/catBgImage.jpg';

@@ -3,9 +3,11 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Utils/view_utils.dart' show shadow, buttonGradiant;
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
@@ -28,7 +30,7 @@ Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
             style: TextStyle(
               color: mainTextColor,
               fontSize: 45.0,
-              fontFamily: 'sfBold'
+              fontFamily: 'sfBold',
             ),
           ),
         ],
@@ -76,7 +78,7 @@ Widget buildAppBar({
         Flexible(
           flex: 1,
           child: InkWell(
-            onTap: (){
+            onTap: () {
               Get.back();
             },
             highlightColor: Colors.transparent,
@@ -99,7 +101,10 @@ Widget buildAppBar({
                           maxLines: 1,
                           maxFontSize: 20.0,
                           minFontSize: 10.0,
-                          style: TextStyle(color: mainTextColor, fontSize: 18.0),
+                          style: TextStyle(
+                            color: mainTextColor,
+                            fontSize: 18.0,
+                          ),
                         ),
                       ),
                     ),
@@ -289,6 +294,55 @@ Widget buildButton({
           ),
         ),
       ),
+    ),
+  );
+}
+
+Widget buildInfoPart({required String text, String? icon}) {
+  return Container(
+    margin: paddingSymmetricV8,
+    width: Get.width,
+    height: Get.height * .065,
+    child: Stack(
+      children: [
+        DottedBorder(
+          options: RoundedRectDottedBorderOptions(
+            dashPattern: [12, 10],
+            color: accentColor,
+            strokeWidth: 2,
+            radius: Radius.circular(6.0),
+            strokeCap: StrokeCap.round,
+          ),
+          child: Container(
+            margin: paddingAll6,
+            padding: paddingSymmetricH8,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: paddingSymmetricH8,
+                    height: double.maxFinite,
+                    width: double.maxFinite,
+                    child: Align(
+                      alignment: AlignmentGeometry.centerLeft,
+                      child: AutoSizeText(
+                        text,
+                        maxLines: 3,
+                        maxFontSize: 20.0,
+                        minFontSize: 10.0,
+                        style: TextStyle(color: accentColor),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: Get.width * .025),
+                if (icon is String)
+                  SvgPicture.asset(icon, height: 25.0, width: 25.0),
+              ],
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }
