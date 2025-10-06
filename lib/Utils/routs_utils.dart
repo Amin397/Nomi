@@ -2,6 +2,7 @@ import 'package:bestie/Views/Compose/compose_screen.dart';
 import 'package:bestie/Views/Dashboard/dashboard_screen.dart';
 import 'package:bestie/Views/Inbox/inbox_screen.dart';
 import 'package:bestie/Views/Premume/premume_screen.dart';
+import 'package:bestie/Views/SingleCategory/single_category_screen.dart';
 import 'package:bestie/Views/SingleFriend/single_friend_screen.dart';
 import 'package:bestie/Views/SingleInbox/single_inbox_screen.dart';
 import 'package:bestie/Views/Splash/splash_screen.dart';
@@ -16,6 +17,7 @@ class NameRouts{
   static const String premium = '/premium';
   static const String singleInbox = '/singleInbox';
   static const String singleFriend = '/singleFriend';
+  static const String singleCategory = '/singleCategory';
 }
 
 class PageRout {
@@ -59,6 +61,12 @@ class PageRout {
     GetPage(
         name: NameRouts.singleFriend,
         page: () => SingleFriendScreen(),
+        transition: Transition.rightToLeft,
+        transitionDuration: const Duration(milliseconds: 350)
+    ),
+    GetPage(
+        name: NameRouts.singleCategory,
+        page: () => SingleCategoryScreen(),
         transition: Transition.rightToLeft,
         transitionDuration: const Duration(milliseconds: 350)
     ),

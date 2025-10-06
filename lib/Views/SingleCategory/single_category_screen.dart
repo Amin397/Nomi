@@ -1,0 +1,306 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:bestie/Consts/colors.dart';
+import 'package:bestie/Consts/icons_path.dart';
+import 'package:bestie/Consts/measures.dart';
+import 'package:bestie/Controllers/SingleCategory/single_category_controller.dart';
+import 'package:bestie/Models/Question/question_model.dart';
+import 'package:bestie/Utils/view_utils.dart';
+import 'package:bestie/Utils/widget_utils.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+
+class SingleCategoryScreen extends StatelessWidget {
+  SingleCategoryScreen({super.key});
+
+  final SingleCategoryController controller = Get.put(
+    SingleCategoryController(),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SizedBox.expand(
+        child: SafeArea(
+          child: Column(
+            children: [
+              buildAppBar(title: 'compose'.tr),
+              Expanded(
+                child: Container(
+                  height: double.maxFinite,
+                  width: Get.width,
+                  padding: paddingAll16,
+                  child: Column(
+                    children: [
+                      animationConfig(
+                        widget: buildTitle(title: 'category'.tr),
+                        index: 2,
+                        isVertical: false,
+                        fromLeft: false,
+                      ),
+                      animationConfig(
+                        widget: buildSubTitle(title: 'singleCategorySubText'),
+                        index: 2,
+                        isVertical: false,
+                        fromLeft: false,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      animationConfig(
+                        widget: _buildButton(),
+                        index: 3,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      Align(
+                        alignment: AlignmentGeometry.centerLeft,
+                        child: AutoSizeText(
+                          'questions'.tr,
+                          maxLines: 1,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(
+                            fontFamily: 'sfBold',
+                            fontSize: 14.0,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: Get.height * .01),
+                      animationConfig(
+                        widget: buildInfoPart(
+                          text: 'tapOnQuestions'.tr,
+                          icon: infoIcon,
+                        ),
+                        index: 3,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .01),
+                      Expanded(
+                        child: SizedBox(
+                          height: double.maxFinite,
+                          width: Get.width,
+                          child: ListView.separated(
+                            separatorBuilder:
+                                (BuildContext context, int index) {
+                                  return Divider();
+                                },
+                            itemCount: controller.questionList.length,
+                            physics: const BouncingScrollPhysics(),
+                            itemBuilder: (BuildContext context, int index) {
+                              return _buildItem(
+                                question: controller.questionList[index],
+                                index: index,
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildButton() {
+    return Container(
+      width: Get.width,
+      height: Get.height * .08,
+      padding: paddingSymmetricH16,
+      decoration: BoxDecoration(
+        gradient: buttonGradiant(),
+        boxShadow: shadow(),
+        borderRadius: radiusAll8,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 40.0,
+            height: 40.0,
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.white),
+              borderRadius: radiusAll4,
+            ),
+            padding: paddingAll8,
+            child: SvgPicture.asset(chatIcon, color: Colors.white),
+          ),
+          SizedBox(width: 12.0),
+          Expanded(
+            child: SizedBox.expand(
+              child: Column(
+                children: [
+                  Flexible(
+                    flex: 1,
+                    child: SizedBox.expand(
+                      child: Align(
+                        alignment: Alignment.bottomLeft,
+                        child: AutoSizeText(
+                          'createOwnQuestion'.tr,
+                          maxLines: 1,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18.0,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Flexible(
+                    flex: 1,
+                    child: SizedBox.expand(
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: AutoSizeText(
+                          'premiumOnly'.tr,
+                          maxLines: 1,
+                          maxFontSize: 20.0,
+                          minFontSize: 10.0,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Icon(Icons.arrow_forward_rounded, size: 20.0, color: Colors.white),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildItem({required QuestionModel question, required int index}) {
+    return SizedBox(
+      width: Get.width,
+      child: Obx(
+        () => Column(
+          children: [
+            InkWell(
+              onTap: () {
+                if (question.isExpanded.isTrue) {
+                  for (var o in controller.questionList) {
+                    o.isExpanded(false);
+                  }
+                } else {
+                  for (var o in controller.questionList) {
+                    o.isExpanded(false);
+                  }
+                  question.isExpanded.toggle();
+                }
+              },
+              child: Container(
+                width: Get.width,
+                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
+                decoration: BoxDecoration(
+                  color: lightBgColor,
+                  borderRadius: radiusAll4,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        width: double.maxFinite,
+                        child: Align(
+                          alignment: AlignmentGeometry.centerLeft,
+                          child: AutoSizeText(
+                            question.title,
+                            maxFontSize: 22.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      (question.isExpanded.isTrue)
+                          ? Icons.arrow_drop_up
+                          : Icons.arrow_drop_down,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: lightBgColor,
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(6.0),
+                ),
+              ),
+              child: AnimatedCrossFade(
+                duration: const Duration(milliseconds: 250),
+                firstChild: const SizedBox.shrink(),
+                secondChild: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      childAspectRatio: 1.8,
+                    ),
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (BuildContext context, int index) {
+                      AnswerModel answer = question.answers[index];
+                      return InkWell(
+                        onTap: () {
+                          for (var o in question.answers) {
+                            o.isCorrect(false);
+                          }
+                          answer.isCorrect.toggle();
+                        },
+                        child: Obx(
+                          () => AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            decoration: BoxDecoration(
+                              borderRadius: radiusAll6,
+                              color: (answer.isCorrect.isTrue)
+                                  ? accentColor
+                                  : Colors.white,
+                            ),
+                            margin: paddingAll4,
+                            child: Center(
+                              child: AutoSizeText(
+                                answer.title,
+                                maxLines: 2,
+                                maxFontSize: 20.0,
+                                minFontSize: 10.0,
+                                style: TextStyle(
+                                  color: (answer.isCorrect.isTrue)
+                                      ? Colors.white
+                                      : lightTextColor,
+                                  fontSize: 16.0,
+                                  fontWeight: (answer.isCorrect.isTrue)
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                    itemCount: question.answers.length,
+                  ),
+                ),
+                crossFadeState: question.isExpanded.isTrue
+                    ? CrossFadeState.showSecond
+                    : CrossFadeState.showFirst,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

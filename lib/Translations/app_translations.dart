@@ -37,6 +37,11 @@ class AppTranslations extends Translations {
       'myOwn': 'My Own',
       'someCategory': 'Some Category',
       'composeInfoText': 'Checkout all the categories and pick your questions',
+      'category': 'Category',
+      'singleCategorySubText': 'Select and answer questions',
+      'createOwnQuestion': 'Create your own questions!',
+      'premiumOnly': 'Premium Only',
+      'tapOnQuestions': 'Tap on a question to see the answers',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -73,6 +78,11 @@ class AppTranslations extends Translations {
       'sessionNameText': 'Agrega un nombre de sesión (solo visible para ti)',
       'myOwn': 'Mi propio',
       'composeInfoText': 'Revisa todas las categorías y elige tus preguntas',
+      'category': 'Categoría',
+      'singleCategorySubText': 'Selecciona y responde preguntas',
+      'createOwnQuestion': 'Crea tus propias preguntas!',
+      'premiumOnly': 'Solo premium',
+      'tapOnQuestions': 'Toca una pregunta para ver las respuestas',
     },
     'ar_AR': {
       'someCategory': 'فئة ما',
@@ -109,6 +119,11 @@ class AppTranslations extends Translations {
       'sessionNameText': 'أضف اسم جلسة (مرئي لك فقط)',
       'myOwn': 'خاص بي',
       'composeInfoText': 'تفقد جميع الفئات واختر أسئلتك',
+      'category': 'فئة',
+      'singleCategorySubText': 'اختر وأجب على الأسئلة',
+      'createOwnQuestion': 'أنشئ أسئلتك الخاصة!',
+      'premiumOnly': 'خاص بالمميزين فقط',
+      'tapOnQuestions': 'اضغط على سؤال لعرض الإجابات',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -146,6 +161,11 @@ class AppTranslations extends Translations {
       'sessionNameText': 'Füge einen Sitzungsnamen hinzu (nur für dich sichtbar)',
       'myOwn': 'Mein Eigenes',
       'composeInfoText': 'Sieh dir alle Kategorien an und wähle deine Fragen aus',
+      'category': 'Kategorie',
+      'singleCategorySubText': 'Wähle und beantworte Fragen',
+      'createOwnQuestion': 'Erstelle deine eigenen Fragen!',
+      'premiumOnly': 'Nur für Premium-Nutzer',
+      'tapOnQuestions': 'Tippe auf eine Frage, um die Antworten zu sehen',
     },
   };
 }

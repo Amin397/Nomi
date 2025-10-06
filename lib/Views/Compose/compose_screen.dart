@@ -160,7 +160,10 @@ class ComposeScreen extends GetView<ComposeController> {
         children: [
           Flexible(
             flex: 1,
-            child: SizedBox.expand(
+            child: InkWell(
+              onTap: (){
+                controller.goToSingleCategory();
+              },
               child: Container(
                 height: double.maxFinite,
                 width: double.maxFinite,
@@ -207,7 +210,10 @@ class ComposeScreen extends GetView<ComposeController> {
           SizedBox(width: 16.0),
           Flexible(
             flex: 1,
-            child: SizedBox.expand(
+            child: InkWell(
+              onTap: (){
+                controller.goToSingleCategory();
+              },
               child: Container(
                 height: double.maxFinite,
                 width: double.maxFinite,
