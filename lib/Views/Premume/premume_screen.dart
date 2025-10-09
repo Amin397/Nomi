@@ -8,6 +8,12 @@ class PremiumScreen extends GetView<PremiumController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: SizedBox.expand(
+        child: Center(
+          child: Text('Developing'),
+        ),
+      ),
+    );
   }
 }
