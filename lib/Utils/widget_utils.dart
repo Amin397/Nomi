@@ -39,25 +39,36 @@ Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
   );
 }
 
-Widget buildSubTitle({required String title, Alignment? align, Widget? icon}) {
+Widget buildSubTitle({
+  required String title,
+  Alignment? align,
+  Widget? icon,
+  int? maxLine,
+}) {
   return SizedBox(
     width: Get.width,
     child: Align(
       alignment: (align is Alignment) ? align : Alignment.centerRight,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          icon ?? SizedBox(),
-          if (icon is Widget) SizedBox(width: Get.width * .02),
-          AutoSizeText(
-            title,
-            maxLines: 1,
-            maxFontSize: 20.0,
-            minFontSize: 10.0,
-            style: TextStyle(color: lightTextColor, fontSize: 16.0),
-          ),
-        ],
-      ),
+      child: (icon is Widget)
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                icon,
+                SizedBox(width: Get.width * .02),
+                Text(
+                  title,
+                  maxLines: maxLine is int ? maxLine : 1,
+                  style: TextStyle(color: lightTextColor, fontSize: 16.0),
+                ),
+              ],
+            )
+          : AutoSizeText(
+              title,
+              maxLines: maxLine is int ? maxLine : 1,
+              maxFontSize: 20.0,
+              minFontSize: 10.0,
+              style: TextStyle(color: lightTextColor, fontSize: 16.0),
+            ),
     ),
   );
 }
@@ -95,7 +106,7 @@ Widget buildAppBar({
                       height: double.maxFinite,
                       width: double.maxFinite,
                       child: Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           title,
                           maxLines: 1,
@@ -324,7 +335,7 @@ Widget buildInfoPart({required String text, String? icon}) {
                     height: double.maxFinite,
                     width: double.maxFinite,
                     child: Align(
-                      alignment: AlignmentGeometry.centerLeft,
+                      alignment: Alignment.centerLeft,
                       child: AutoSizeText(
                         text,
                         maxLines: 3,

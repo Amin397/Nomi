@@ -92,7 +92,7 @@ class InboxScreen extends GetView<InboxController> {
 
   Widget _buildSettingPart() {
     return Align(
-      alignment: AlignmentGeometry.centerRight,
+      alignment: Alignment.centerRight,
       child: Container(
         height: Get.height * .045,
         width: Get.height * .045,
@@ -141,7 +141,7 @@ class InboxScreen extends GetView<InboxController> {
                       height: double.maxFinite,
                       width: double.maxFinite,
                       child: Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           'inboxButtonText'.tr,
                           maxLines: 3,
@@ -178,7 +178,7 @@ class InboxScreen extends GetView<InboxController> {
       ),
       padding: paddingSymmetricH16,
       child: Align(
-        alignment: AlignmentGeometry.centerLeft,
+        alignment: Alignment.centerLeft,
         child: AutoSizeText(
           'inboxSearchHint'.tr,
           style: TextStyle(color: Colors.blueGrey, fontSize: 16),
@@ -254,7 +254,7 @@ class InboxScreen extends GetView<InboxController> {
                                   height: double.maxFinite,
                                   width: double.maxFinite,
                                   child: Align(
-                                    alignment: AlignmentGeometry.bottomLeft,
+                                    alignment: Alignment.bottomLeft,
                                     child: Hero(
                                       tag: 'inboxTitle-$index',
                                       child: Material(
@@ -281,7 +281,7 @@ class InboxScreen extends GetView<InboxController> {
                                   height: double.maxFinite,
                                   width: double.maxFinite,
                                   child: Align(
-                                    alignment: AlignmentGeometry.topLeft,
+                                    alignment: Alignment.topLeft,
                                     child: AutoSizeText(
                                       '22.08.2025',
                                       maxLines: 1,

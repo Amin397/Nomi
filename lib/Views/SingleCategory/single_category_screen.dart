@@ -52,7 +52,7 @@ class SingleCategoryScreen extends StatelessWidget {
                       ),
                       SizedBox(height: Get.height * .02),
                       Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           'questions'.tr,
                           maxLines: 1,
@@ -106,72 +106,77 @@ class SingleCategoryScreen extends StatelessWidget {
   }
 
   Widget _buildButton() {
-    return Container(
-      width: Get.width,
-      height: Get.height * .08,
-      padding: paddingSymmetricH16,
-      decoration: BoxDecoration(
-        gradient: buttonGradiant(),
-        boxShadow: shadow(),
-        borderRadius: radiusAll8,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40.0,
-            height: 40.0,
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.white),
-              borderRadius: radiusAll4,
+    return InkWell(
+      onTap: (){
+        controller.goToCreateOwnQuestion();
+      },
+      child: Container(
+        width: Get.width,
+        height: Get.height * .08,
+        padding: paddingSymmetricH16,
+        decoration: BoxDecoration(
+          gradient: buttonGradiant(),
+          boxShadow: shadow(),
+          borderRadius: radiusAll8,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40.0,
+              height: 40.0,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.white),
+                borderRadius: radiusAll4,
+              ),
+              padding: paddingAll8,
+              child: SvgPicture.asset(chatIcon, color: Colors.white),
             ),
-            padding: paddingAll8,
-            child: SvgPicture.asset(chatIcon, color: Colors.white),
-          ),
-          SizedBox(width: 12.0),
-          Expanded(
-            child: SizedBox.expand(
-              child: Column(
-                children: [
-                  Flexible(
-                    flex: 1,
-                    child: SizedBox.expand(
-                      child: Align(
-                        alignment: Alignment.bottomLeft,
-                        child: AutoSizeText(
-                          'createOwnQuestion'.tr,
-                          maxLines: 1,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18.0,
+            SizedBox(width: 12.0),
+            Expanded(
+              child: SizedBox.expand(
+                child: Column(
+                  children: [
+                    Flexible(
+                      flex: 1,
+                      child: SizedBox.expand(
+                        child: Align(
+                          alignment: Alignment.bottomLeft,
+                          child: AutoSizeText(
+                            'createOwnQuestion'.tr,
+                            maxLines: 1,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18.0,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Flexible(
-                    flex: 1,
-                    child: SizedBox.expand(
-                      child: Align(
-                        alignment: Alignment.topLeft,
-                        child: AutoSizeText(
-                          'premiumOnly'.tr,
-                          maxLines: 1,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(color: Colors.white),
+                    Flexible(
+                      flex: 1,
+                      child: SizedBox.expand(
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: AutoSizeText(
+                            'premiumOnly'.tr,
+                            maxLines: 1,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          Icon(Icons.arrow_forward_rounded, size: 20.0, color: Colors.white),
-        ],
+            Icon(Icons.arrow_forward_rounded, size: 20.0, color: Colors.white),
+          ],
+        ),
       ),
     );
   }
@@ -208,7 +213,7 @@ class SingleCategoryScreen extends StatelessWidget {
                       child: SizedBox(
                         width: double.maxFinite,
                         child: Align(
-                          alignment: AlignmentGeometry.centerLeft,
+                          alignment: Alignment.centerLeft,
                           child: AutoSizeText(
                             question.title,
                             maxFontSize: 22.0,

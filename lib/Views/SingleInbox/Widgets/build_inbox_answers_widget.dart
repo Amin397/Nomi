@@ -75,7 +75,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                               height: double.maxFinite,
                               width: double.maxFinite,
                               child: Align(
-                                alignment: AlignmentGeometry.centerLeft,
+                                alignment: Alignment.centerLeft,
                                 child: AutoSizeText(
                                   'singleInboxButtonText'.tr,
                                   maxLines: 3,
@@ -153,7 +153,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                                         width: double.maxFinite,
                                         child: Align(
                                           alignment:
-                                              AlignmentGeometry.bottomLeft,
+                                              Alignment.bottomLeft,
                                           child: AutoSizeText(
                                             title,
                                             maxLines: 1,
@@ -174,7 +174,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                                         height: double.maxFinite,
                                         width: double.maxFinite,
                                         child: Align(
-                                          alignment: AlignmentGeometry.topLeft,
+                                          alignment: Alignment.topLeft,
                                           child: AutoSizeText(
                                             '22.08.2025',
                                             maxLines: 1,

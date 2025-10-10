@@ -62,7 +62,7 @@ class SingleInboxScreen extends StatelessWidget {
                         ),
                         SizedBox(height: Get.height * .02),
                         Align(
-                          alignment: AlignmentGeometry.centerLeft,
+                          alignment: Alignment.centerLeft,
                           child: Obx(
                             () => AutoSizeText(
                                 (controller.isAnswer.isTrue)

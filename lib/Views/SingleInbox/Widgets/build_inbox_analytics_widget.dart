@@ -302,7 +302,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                       height: double.maxFinite,
                       width: double.maxFinite,
                       child: Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           'shareAllResult'.tr,
                           maxLines: 3,
