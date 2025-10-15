@@ -1,4 +1,5 @@
 import 'package:bestie/Views/Compose/compose_screen.dart';
+import 'package:bestie/Views/CreateQuestion/create_question_screen.dart';
 import 'package:bestie/Views/Dashboard/dashboard_screen.dart';
 import 'package:bestie/Views/Inbox/inbox_screen.dart';
 import 'package:bestie/Views/Premume/premume_screen.dart';
@@ -18,6 +19,7 @@ class NameRouts{
   static const String singleInbox = '/singleInbox';
   static const String singleFriend = '/singleFriend';
   static const String singleCategory = '/singleCategory';
+  static const String createQuestion = '/createQuestion';
 }
 
 class PageRout {
@@ -67,6 +69,12 @@ class PageRout {
     GetPage(
         name: NameRouts.singleCategory,
         page: () => SingleCategoryScreen(),
+        transition: Transition.rightToLeft,
+        transitionDuration: const Duration(milliseconds: 350)
+    ),
+    GetPage(
+        name: NameRouts.createQuestion,
+        page: () => CreateQuestionScreen(),
         transition: Transition.rightToLeft,
         transitionDuration: const Duration(milliseconds: 350)
     ),

@@ -1,4 +1,5 @@
 import 'package:bestie/Models/Question/question_model.dart';
+import 'package:bestie/Utils/routs_utils.dart';
 import 'package:get/get.dart';
 
 class SingleCategoryController extends GetxController {
@@ -26,4 +27,8 @@ class SingleCategoryController extends GetxController {
       ],
     ),
   ];
+
+  Future<void> goToCreateQuestion() async{
+    Get.toNamed(NameRouts.createQuestion);
+  }
 }

@@ -51,7 +51,7 @@ Widget buildSubTitle({required String title, Alignment? align, Widget? icon}) {
           if (icon is Widget) SizedBox(width: Get.width * .02),
           AutoSizeText(
             title,
-            maxLines: 1,
+            maxLines: 2,
             maxFontSize: 20.0,
             minFontSize: 10.0,
             style: TextStyle(color: lightTextColor, fontSize: 16.0),
@@ -245,7 +245,7 @@ Widget filledTextFormField({
 Widget buildButton({
   required GestureTapCallback func,
   required String text,
-  required bool fill,
+  required bool filled,
   double? width,
   double? height,
   bool? hasShadow,
@@ -262,19 +262,7 @@ Widget buildButton({
       height: (height is double) ? height : Get.height * .05,
       margin: (margin is EdgeInsets) ? margin : paddingSymmetricH12,
       decoration: BoxDecoration(
-        color: (fill)
-            ? (customColor is Color)
-                  ? customColor
-                  : accentColor
-            : Colors.white,
-        border: Border.all(
-          color: (fill)
-              ? Colors.transparent
-              : (customColor is Color)
-              ? customColor
-              : accentColor,
-          width: (fill) ? 0.0 : 1.0,
-        ),
+        gradient: (filled)? buttonGradiant():null,
         borderRadius: radiusAll10,
         boxShadow: (hasShadow is bool && hasShadow) ? shadow() : [],
       ),
@@ -285,11 +273,7 @@ Widget buildButton({
           maxFontSize: 18.0,
           minFontSize: 10.0,
           style: TextStyle(
-            color: (fill)
-                ? Colors.white
-                : (textColor is Color)
-                ? textColor
-                : accentColor,
+            color: Colors.white,
             fontSize: 16.0,
           ),
         ),
