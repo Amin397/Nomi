@@ -143,7 +143,7 @@ class ComposeScreen extends GetView<ComposeController> {
       ),
       padding: paddingSymmetricH16,
       child: Align(
-        alignment: AlignmentGeometry.centerLeft,
+        alignment: Alignment.centerLeft,
         child: AutoSizeText(
           'sessionNameText'.tr,
           style: TextStyle(color: Colors.blueGrey, fontSize: 16),
@@ -185,7 +185,7 @@ class ComposeScreen extends GetView<ComposeController> {
                       ),
                     ),
                     Align(
-                      alignment: AlignmentGeometry.bottomLeft,
+                      alignment: Alignment.bottomLeft,
                       child: Padding(
                         padding: paddingAll8,
                         child: AutoSizeText(
@@ -235,7 +235,7 @@ class ComposeScreen extends GetView<ComposeController> {
                       ),
                     ),
                     Align(
-                      alignment: AlignmentGeometry.bottomLeft,
+                      alignment: Alignment.bottomLeft,
                       child: Padding(
                         padding: paddingAll8,
                         child: AutoSizeText(

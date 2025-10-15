@@ -52,7 +52,7 @@ class SingleCategoryScreen extends StatelessWidget {
                       ),
                       SizedBox(height: Get.height * .02),
                       Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           'questions'.tr,
                           maxLines: 1,
@@ -108,7 +108,7 @@ class SingleCategoryScreen extends StatelessWidget {
   Widget _buildButton() {
     return InkWell(
       onTap: (){
-        controller.goToCreateQuestion();
+        controller.goToCreateOwnQuestion();
       },
       child: Container(
         width: Get.width,
@@ -213,7 +213,7 @@ class SingleCategoryScreen extends StatelessWidget {
                       child: SizedBox(
                         width: double.maxFinite,
                         child: Align(
-                          alignment: AlignmentGeometry.centerLeft,
+                          alignment: Alignment.centerLeft,
                           child: AutoSizeText(
                             question.title,
                             maxFontSize: 22.0,

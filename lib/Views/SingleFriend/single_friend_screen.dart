@@ -108,7 +108,7 @@ class SingleFriendScreen extends StatelessWidget {
                       height: double.maxFinite,
                       width: double.maxFinite,
                       child: Align(
-                        alignment: AlignmentGeometry.centerLeft,
+                        alignment: Alignment.centerLeft,
                         child: AutoSizeText(
                           'questionAnswerInfo'.tr,
                           maxLines: 3,

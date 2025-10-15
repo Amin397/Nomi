@@ -28,7 +28,7 @@ class SingleCategoryController extends GetxController {
     ),
   ];
 
-  Future<void> goToCreateQuestion() async{
-    Get.toNamed(NameRouts.createQuestion);
+  Future<void> goToCreateOwnQuestion() async{
+    Get.toNamed(NameRouts.createOwnQuestion);
   }
 }
