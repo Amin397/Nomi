@@ -56,22 +56,39 @@ class SingleFriendScreen extends StatelessWidget {
                         fromLeft: true,
                       ),
                       SizedBox(height: Get.height * .02),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: AutoSizeText(
-                          'questions'.tr,
-                          maxLines: 1,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(
-                            fontFamily: 'sfBold',
-                            fontSize: 14.0,
+                      animationConfig(
+                        widget: Align(
+                          alignment: Alignment.centerLeft,
+                          child: AutoSizeText(
+                            'questions'.tr,
+                            maxLines: 1,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(
+                              fontFamily: 'sfBold',
+                              fontSize: 14.0,
+                            ),
                           ),
+                        ),
+                        index: 3,
+                        isVertical: false,
+                        fromLeft: true,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      animationConfig(
+                        widget: buildInfoPart(
+                          text: 'Tap on a question to see the answers',
+                          icon: infoIcon,
+                        ),
+                        index: 4,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      Expanded(
+                        child: SizedBox.expand(
 
                         ),
                       ),
-                      SizedBox(height: Get.height * .02),
-                      _buildInfoPart(),
                     ],
                   ),
                 ),
@@ -82,53 +99,4 @@ class SingleFriendScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildInfoPart() {
-    return Container(
-      margin: paddingSymmetricV8,
-      width: Get.width,
-      height: Get.height * .08,
-      child: Stack(
-        children: [
-          DottedBorder(
-            options: RoundedRectDottedBorderOptions(
-              dashPattern: [12, 10],
-              color: accentColor,
-              strokeWidth: 3,
-              radius: Radius.circular(6.0),
-              strokeCap: StrokeCap.round,
-            ),
-            child: Container(
-              margin: paddingAll6,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: paddingSymmetricH8,
-                      height: double.maxFinite,
-                      width: double.maxFinite,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: AutoSizeText(
-                          'questionAnswerInfo'.tr,
-                          maxLines: 3,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(color: Colors.white, fontSize: 15.0),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SvgPicture.asset(shareBoxIcon, height: 35.0, width: 35.0),
-                  SizedBox(width: Get.width * .025),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-
 }

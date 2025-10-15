@@ -69,7 +69,7 @@ class CreateQuestionScreen extends StatelessWidget {
                         text: 'Save',
                         margin: EdgeInsets.zero,
                         hasShadow: true,
-                        filled: true,
+                        fill: true,
                       ),
                     ],
                   ),
