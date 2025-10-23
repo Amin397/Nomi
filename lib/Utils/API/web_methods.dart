@@ -1,4 +1,7 @@
 enum WebMethods {
   init,
   me,
+  get_token,
+  inbox,
+  category,
 }

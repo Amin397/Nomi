@@ -216,7 +216,7 @@ class ComposeScreen extends GetView<ComposeController> {
             flex: 1,
             child: InkWell(
               onTap: () {
-                controller.goToSingleCategory();
+                controller.goToSingleCategory(cat: cat1);
               },
               child: Container(
                 height: double.maxFinite,
@@ -266,7 +266,7 @@ class ComposeScreen extends GetView<ComposeController> {
             flex: 1,
             child: InkWell(
               onTap: () {
-                controller.goToSingleCategory();
+                controller.goToSingleCategory(cat: cat1);
               },
               child: Container(
                 height: double.maxFinite,
@@ -317,45 +317,50 @@ class ComposeScreen extends GetView<ComposeController> {
   }
 
   Widget _buildCategoryItem({required CategoryModel cat, required int index}) {
-    return Container(
-      height: double.maxFinite,
-      width: double.maxFinite,
-      decoration: BoxDecoration(borderRadius: radiusAll8),
-      child: Stack(
-        children: [
-          SizedBox.expand(
-            child: ClipRRect(
-              borderRadius: radiusAll8,
-              child: Image.asset(catBgImage, fit: BoxFit.cover),
+    return InkWell(
+      onTap: () {
+        controller.goToSingleCategory(cat: cat);
+      },
+      child: Container(
+        height: double.maxFinite,
+        width: double.maxFinite,
+        decoration: BoxDecoration(borderRadius: radiusAll8),
+        child: Stack(
+          children: [
+            SizedBox.expand(
+              child: ClipRRect(
+                borderRadius: radiusAll8,
+                child: Image.asset(catBgImage, fit: BoxFit.cover),
+              ),
             ),
-          ),
-          Container(
-            height: double.maxFinite,
-            width: double.maxFinite,
-            decoration: BoxDecoration(
-              borderRadius: radiusAll8,
-              color: Colors.white60,
+            Container(
+              height: double.maxFinite,
+              width: double.maxFinite,
+              decoration: BoxDecoration(
+                borderRadius: radiusAll8,
+                color: Colors.white60,
+              ),
             ),
-          ),
-          Align(
-            alignment: Alignment.bottomLeft,
-            child: Padding(
-              padding: paddingAll8,
-              child: AutoSizeText(
-                cat.title ?? '',
-                maxLines: 2,
-                maxFontSize: 60.0,
-                minFontSize: 12.0,
-                textAlign: TextAlign.left,
-                style: TextStyle(
-                  color: mainTextColor,
-                  fontSize: 35.0,
-                  fontFamily: 'sfBold',
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: paddingAll8,
+                child: AutoSizeText(
+                  cat.title ?? '',
+                  maxLines: 2,
+                  maxFontSize: 60.0,
+                  minFontSize: 12.0,
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    color: mainTextColor,
+                    fontSize: 35.0,
+                    fontFamily: 'sfBold',
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

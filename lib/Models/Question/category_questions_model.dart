@@ -1,0 +1,56 @@
+import 'package:get/get.dart';
+
+class CategoryQuestionsModel {
+  String? id;
+  String? categoryId;
+  String? questionText;
+  List<String>? options;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  RxBool isExpanded;
+  int? v;
+
+  CategoryQuestionsModel({
+    this.id,
+    this.categoryId,
+    this.questionText,
+    this.options,
+    this.createdAt,
+    required this.isExpanded,
+    this.updatedAt,
+    this.v,
+  });
+
+  static List<CategoryQuestionsModel> listFromJson(List data) =>
+      data.map((e) => CategoryQuestionsModel.fromJson(e)).toList();
+
+  factory CategoryQuestionsModel.fromJson(Map<String, dynamic> json) =>
+      CategoryQuestionsModel(
+        id: json["_id"],
+        isExpanded: false.obs,
+        categoryId: json["categoryId"],
+        questionText: json["questionText"],
+        options: json["options"] == null
+            ? []
+            : List<String>.from(json["options"]!.map((x) => x)),
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
+      );
+
+  Map<String, dynamic> toJson() => {
+    "_id": id,
+    "categoryId": categoryId,
+    "questionText": questionText,
+    "options": options == null
+        ? []
+        : List<dynamic>.from(options!.map((x) => x)),
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
+    "__v": v,
+  };
+}

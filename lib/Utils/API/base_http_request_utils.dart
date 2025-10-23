@@ -1,4 +1,5 @@
 import 'package:bestie/Blocs/blocs.dart';
+import 'package:bestie/Controllers/Splash/splash_controller.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
@@ -39,7 +40,8 @@ class BaseHttpRequest {
           final token = await StorageUtils.getToken();
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
-            options.headers['x-language'] = await StorageUtils.getLangActive()??'en';
+            options.headers['x-language'] =
+                await StorageUtils.getLangActive() ?? 'en';
           }
           print('➡️ [${options.method}] ${options.uri}');
           print('➡️ Body: ${options.data}');
@@ -51,21 +53,44 @@ class BaseHttpRequest {
         },
         onError: (DioException e, handler) async {
           print('❌ [${e.response?.statusCode}] ${e.requestOptions.uri}');
-          if (e.response?.statusCode == 401) {
-            StorageUtils.deleteToken();
-            bool canStart = await Blocs.infoBlock.initDevice();
-            if(canStart){
-              Get.offAllNamed(NameRouts.splash);
 
+          // وقتی 401 گرفتیم
+          if (e.response?.statusCode == 401) {
+
+            bool canStart = await Blocs.infoBlock.updateToken();
+            if (canStart) {
+              // ری‌تایم همان درخواست با توکن جدید
+              final opts = e.requestOptions;
+              final newOptions = Options(
+                method: opts.method,
+                headers: opts.headers,
+                contentType: opts.contentType,
+                responseType: opts.responseType,
+              );
+
+              try {
+                final response = await dio.request(
+                  opts.path,
+                  data: opts.data,
+                  queryParameters: opts.queryParameters,
+                  options: newOptions,
+                  cancelToken: opts.cancelToken,
+                  onReceiveProgress: opts.onReceiveProgress,
+                  onSendProgress: opts.onSendProgress,
+                );
+                return handler.resolve(response);
+              } on DioException catch (e) {
+                return handler.next(e);
+              }
             }
           }
+
           handler.next(e);
         },
       ),
     );
   }
 
-  /// مدیریت CancelToken: درخواست قبلی رو لغو کن و توکن جدید بساز
   CancelToken _getNewToken(String key) {
     cancelRequest(key);
     final token = CancelToken();
@@ -73,7 +98,6 @@ class BaseHttpRequest {
     return token;
   }
 
-  /// لغو درخواست با کلید
   void cancelRequest(String key) {
     if (_cancelTokens.containsKey(key)) {
       _cancelTokens[key]?.cancel("لغو شد توسط کاربر");
@@ -81,7 +105,6 @@ class BaseHttpRequest {
     }
   }
 
-  /// چک اتصال اینترنت و نمایش دیالوگ در صورت قطع
   Future<bool> _hasConnection() async {
     final connectivity = await Connectivity().checkConnectivity();
     if (connectivity == ConnectivityResult.none) {
@@ -101,8 +124,8 @@ class BaseHttpRequest {
 
   bool _isTimeout(DioException e) =>
       e.type == DioExceptionType.connectionTimeout ||
-      e.type == DioExceptionType.receiveTimeout ||
-      e.type == DioExceptionType.sendTimeout;
+          e.type == DioExceptionType.receiveTimeout ||
+          e.type == DioExceptionType.sendTimeout;
 
   Future<ApiResult?> makeHttpRequest({
     WebMethods? webMethod,
@@ -117,8 +140,6 @@ class BaseHttpRequest {
     String? requestKey,
     int retryCount = 1,
   }) async {
-    // FocusManager.instance.primaryFocus?.unfocus();
-
     if (!await _hasConnection()) return null;
 
     final Uri pathUri = makePath(
@@ -128,9 +149,10 @@ class BaseHttpRequest {
       pathVariable: pathVariable,
       queryParameters: queryParameters,
     );
-    if(withToken){
+
+    if (withToken) {
       headers = {
-        'Authorization':'Bearer ${await StorageUtils.getToken()}',
+        'Authorization': 'Bearer ${await StorageUtils.getToken()}',
       };
     }
 
@@ -193,14 +215,11 @@ class BaseHttpRequest {
         }
 
         print('[RESPONSE] : ${response.data}');
-
         _cancelTokens.remove(key);
-        ApiResult? result = ApiResult(
+        return ApiResult(
           statusCode: response.statusCode,
           body: response.data,
         );
-        // result.message = result.body!['message'];
-        return result;
       } on DioException catch (e) {
         if (CancelToken.isCancel(e)) {
           print("⛔ درخواست لغو شد: ${e.message}");
@@ -222,7 +241,6 @@ class BaseHttpRequest {
     return null;
   }
 
-  /// ارسال فایل
   Future<ApiResult?> makeFileHttpRequest({
     required WebController webController,
     WebMethods? webMethod,
@@ -265,7 +283,6 @@ class BaseHttpRequest {
         );
 
         _cancelTokens.remove(key);
-
         return ApiResult(statusCode: response.statusCode, body: response.data);
       } on DioException catch (e) {
         if (CancelToken.isCancel(e)) {
@@ -286,7 +303,6 @@ class BaseHttpRequest {
     return null;
   }
 
-  /// دانلود فایل با progress و ذخیره در حافظه
   Future<ApiResult?> downloadFile({
     required String url,
     String? saveAs,
@@ -349,7 +365,6 @@ class BaseHttpRequest {
     return null;
   }
 
-  /// ساخت آدرس API
   Uri makePath({
     required WebController webController,
     WebMethods? webMethod,

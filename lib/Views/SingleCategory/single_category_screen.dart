@@ -3,6 +3,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleCategory/single_category_controller.dart';
+import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
@@ -33,13 +34,18 @@ class SingleCategoryScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       animationConfig(
-                        widget: buildTitle(title: 'category'.tr),
+                        widget: buildTitle(
+                          title: controller.category.title ?? '',
+                        ),
                         index: 2,
                         isVertical: false,
                         fromLeft: false,
                       ),
                       animationConfig(
-                        widget: buildSubTitle(title: 'singleCategorySubText'),
+                        widget: buildSubTitle(
+                          title: 'singleCategorySubText'.tr,
+                          align: Alignment.centerLeft,
+                        ),
                         index: 2,
                         isVertical: false,
                         fromLeft: false,
@@ -78,19 +84,37 @@ class SingleCategoryScreen extends StatelessWidget {
                         child: SizedBox(
                           height: double.maxFinite,
                           width: Get.width,
-                          child: ListView.separated(
-                            separatorBuilder:
-                                (BuildContext context, int index) {
-                                  return Divider();
-                                },
-                            itemCount: controller.questionList.length,
-                            physics: const BouncingScrollPhysics(),
-                            itemBuilder: (BuildContext context, int index) {
-                              return _buildItem(
-                                question: controller.questionList[index],
-                                index: index,
-                              );
-                            },
+                          child: Obx(
+                            () => (controller.isLoaded.isTrue)
+                                ? (controller.questionList.isNotEmpty)
+                                      ? ListView.separated(
+                                          separatorBuilder:
+                                              (
+                                                BuildContext context,
+                                                int index,
+                                              ) {
+                                                return Divider();
+                                              },
+                                          itemCount:
+                                              controller.questionList.length,
+                                          physics:
+                                              const BouncingScrollPhysics(),
+                                          itemBuilder:
+                                              (
+                                                BuildContext context,
+                                                int index,
+                                              ) {
+                                                return _buildItem(
+                                                  question: controller
+                                                      .questionList[index],
+                                                  index: index,
+                                                );
+                                              },
+                                        )
+                                      : emptyListWidget(
+                                          text: 'There is no question',
+                                        )
+                                : apiLoading(),
                           ),
                         ),
                       ),
@@ -107,7 +131,7 @@ class SingleCategoryScreen extends StatelessWidget {
 
   Widget _buildButton() {
     return InkWell(
-      onTap: (){
+      onTap: () {
         controller.goToCreateOwnQuestion();
       },
       child: Container(
@@ -181,7 +205,10 @@ class SingleCategoryScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildItem({required QuestionModel question, required int index}) {
+  Widget _buildItem({
+    required CategoryQuestionsModel question,
+    required int index,
+  }) {
     return SizedBox(
       width: Get.width,
       child: Obx(
@@ -189,16 +216,10 @@ class SingleCategoryScreen extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                if (question.isExpanded.isTrue) {
-                  for (var o in controller.questionList) {
-                    o.isExpanded(false);
-                  }
-                } else {
-                  for (var o in controller.questionList) {
-                    o.isExpanded(false);
-                  }
-                  question.isExpanded.toggle();
+                for (var o in controller.questionList) {
+                  o.isExpanded(false);
                 }
+                question.isExpanded.toggle();
               },
               child: Container(
                 width: Get.width,
@@ -215,7 +236,7 @@ class SingleCategoryScreen extends StatelessWidget {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: AutoSizeText(
-                            question.title,
+                            question.questionText ?? '',
                             maxFontSize: 22.0,
                             minFontSize: 10.0,
                             style: TextStyle(
@@ -256,46 +277,42 @@ class SingleCategoryScreen extends StatelessWidget {
                     ),
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (BuildContext context, int index) {
-                      AnswerModel answer = question.answers[index];
+                      String answer = question.options![index];
                       return InkWell(
                         onTap: () {
-                          for (var o in question.answers) {
-                            o.isCorrect(false);
-                          }
-                          answer.isCorrect.toggle();
+                          controller.setCorrectAnswer(
+                            answer: answer,
+                            question: question,
+                          );
+                          // for (var o in question.answers) {
+                          //   o.isCorrect(false);
+                          // }
+                          // answer.isCorrect.toggle();
                         },
-                        child: Obx(
-                          () => AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            decoration: BoxDecoration(
-                              borderRadius: radiusAll6,
-                              color: (answer.isCorrect.isTrue)
-                                  ? accentColor
-                                  : Colors.white,
-                            ),
-                            margin: paddingAll4,
-                            child: Center(
-                              child: AutoSizeText(
-                                answer.title,
-                                maxLines: 2,
-                                maxFontSize: 20.0,
-                                minFontSize: 10.0,
-                                style: TextStyle(
-                                  color: (answer.isCorrect.isTrue)
-                                      ? Colors.white
-                                      : lightTextColor,
-                                  fontSize: 16.0,
-                                  fontWeight: (answer.isCorrect.isTrue)
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
-                                ),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          decoration: BoxDecoration(
+                            borderRadius: radiusAll6,
+                            color: Colors.white,
+                          ),
+                          margin: paddingAll4,
+                          child: Center(
+                            child: AutoSizeText(
+                              answer,
+                              maxLines: 2,
+                              maxFontSize: 20.0,
+                              minFontSize: 10.0,
+                              style: TextStyle(
+                                color: lightTextColor,
+                                fontSize: 16.0,
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ),
                         ),
                       );
                     },
-                    itemCount: question.answers.length,
+                    itemCount: question.options!.length,
                   ),
                 ),
                 crossFadeState: question.isExpanded.isTrue

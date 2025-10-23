@@ -17,6 +17,9 @@ class SplashController extends GetxController {
   }
 
   Future<void> initData() async {
+
+    print(await StorageUtils.getUserId());
+    print(await StorageUtils.getDeviceId());
     Future.delayed(const Duration(seconds: 2), () async {
       isStart(true);
     });
@@ -27,6 +30,7 @@ class SplashController extends GetxController {
         Blocs.infoBlock.setDeviceData(
           newDeviceModel: DeviceModel.fromJson(result.body!),
         );
+
         InitialScreenBindings().callControllers();
         await Future.delayed(const Duration(seconds: 2));
         Get.offAllNamed(NameRouts.dashboard);

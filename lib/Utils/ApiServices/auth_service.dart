@@ -1,5 +1,4 @@
-
-
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/API/base_http_request_utils.dart';
 import 'package:bestie/Utils/API/web_controllers.dart';
@@ -16,7 +15,6 @@ class AuthService {
     );
   }
 
-
   static Future<ApiResult?> getInfo() async {
     return await BaseHttpRequest.instance.makeHttpRequest(
       webController: WebController.device,
@@ -24,6 +22,17 @@ class AuthService {
       type: 'get',
       requestKey: 'getInfo',
       withToken: true,
+    );
+  }
+
+  static Future<ApiResult?> updateToken() async {
+    return await BaseHttpRequest.instance.makeHttpRequest(
+      webController: WebController.device,
+      webMethod: WebMethods.get_token,
+      type: 'post',
+      body: {"deviceId": Blocs.infoBlock.deviceModel!.deviceId},
+      requestKey: 'updateToken',
+      withToken: false,
     );
   }
 

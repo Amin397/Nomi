@@ -34,6 +34,22 @@ class StorageUtils {
 
 
 
+  static Future<void> setDeviceId({required String deviceId}) async {
+    await box.write('deviceId', deviceId);
+  }
+
+  static Future<dynamic> getDeviceId() async {
+    return await box.read('deviceId');
+  }
+
+  static Future<void> deleteDeviceId() async {
+    await box.remove('deviceId');
+  }
+
+
+
+
+
    static Future<void> setLangActive({required String lang}) async {
      await box.write('lang', lang);
    }

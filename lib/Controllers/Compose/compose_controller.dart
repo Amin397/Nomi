@@ -36,8 +36,10 @@ class ComposeController extends GetxController{
     }
   }
 
-  Future<void> goToSingleCategory() async{
-    Get.toNamed(NameRouts.singleCategory);
+  Future<void> goToSingleCategory({required CategoryModel cat}) async{
+    Get.toNamed(NameRouts.singleCategory , arguments: {
+      'cat':cat,
+    });
   }
 
 

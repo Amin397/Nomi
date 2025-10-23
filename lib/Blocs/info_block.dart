@@ -21,13 +21,28 @@ class InfoBlock {
     sync();
   }
 
-  void setDeviceData({required DeviceModel newDeviceModel}) {
+  void setDeviceData({required DeviceModel newDeviceModel}) async{
+    await StorageUtils.setDeviceId(deviceId: newDeviceModel.deviceId);
     deviceModel = newDeviceModel;
     sync();
   }
 
   Future<bool> initDevice() async {
     ApiResult? result = await AuthService.initDevice();
+    if (result is ApiResult && result.statusCode == 201) {
+      await StorageUtils.setToken(token: result.body!['token']);
+      await StorageUtils.setUserId(userId: result.body!['device']['_id']);
+      await StorageUtils.setDeviceId(deviceId: result.body!['device']['deviceId']);
+      setData(model: InitModel.fromJson(result.body!));
+      await Future.delayed(const Duration(seconds: 2));
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future<bool> updateToken() async {
+    ApiResult? result = await AuthService.updateToken();
     if (result is ApiResult && result.statusCode == 201) {
       await StorageUtils.setToken(token: result.body!['token']);
       await StorageUtils.setUserId(userId: result.body!['device']['_id']);

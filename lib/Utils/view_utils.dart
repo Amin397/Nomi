@@ -108,7 +108,7 @@ Widget emptyListWidget({required String text}) {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Lottie.asset(emptyAnim),
+        Lottie.asset(emptyAnim , height: 100.0),
         Text(
           text,
           style: TextStyle(

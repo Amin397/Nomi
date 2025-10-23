@@ -1,9 +1,88 @@
+import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Utils/ApiServices/inbox_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Views/Inbox/Widgets/build_delete_confirm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InboxController extends GetxController {
+
+  RxBool isLoaded = false.obs;
+  RxBool isLoadMore = false.obs;
+  int page = 1;
+  bool hasNext = false;
+
+  late ScrollController scrollController;
+
+  @override
+  void onInit() {
+
+    scrollController = ScrollController();
+    initData();
+    super.onInit();
+  }
+
+
+
+  Future<void> initData()async{
+    getAllInbox();
+  }
+
+
+  Future<void> getAllInbox()async{
+    ApiResult? result = await InboxService.getAllInbox(
+      page: page.toString(),
+    );
+
+    if(result is ApiResult && result.statusCode == 200){
+      Future.delayed(const Duration(seconds: 2), () {
+        if (page == 1 && !scrollController.hasListeners) {
+          scrollController.addListener(_onScroll);
+        }
+      });
+      isLoaded(true);
+    }
+  }
+
+
+
+
+  void _onScroll() {
+    if (scrollController.position.pixels >=
+        scrollController.position.maxScrollExtent - 200 &&
+        isLoadMore.isFalse &&
+        hasNext) {
+      loadMoreInboxes();
+    }
+  }
+
+
+  Future<void> loadMoreInboxes() async {
+    page = page + 1;
+    isLoadMore(true);
+    ApiResult? apiResult = await InboxService.getAllInbox(
+      page: page.toString(),
+    );
+
+    if (apiResult is ApiResult && apiResult.statusCode == 200) {
+
+      // update(['customerList']);
+      isLoadMore(false);
+    } else {
+      showErrorSnakeBar(body: 'Something Went Wrong');
+    }
+  }
+
+
+
+
+
+
+
+
+
+
   Future<bool>? showDeleteConfirmAlert() async {
     return await showDialog(
           context: Get.context!,
@@ -27,4 +106,7 @@ class InboxController extends GetxController {
 
     Get.toNamed(NameRouts.setting);
   }
+
+
+
 }

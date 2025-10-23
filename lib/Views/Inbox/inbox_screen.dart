@@ -9,6 +9,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class InboxScreen extends GetView<InboxController> {
   const InboxScreen({super.key});
@@ -37,49 +38,104 @@ class InboxScreen extends GetView<InboxController> {
                 fromLeft: true,
               ),
               animationConfig(
-                widget: buildSubTitle(title: 'inboxDesc'.tr,align: Alignment.centerLeft),
+                widget: buildSubTitle(
+                  title: 'inboxDesc'.tr,
+                  align: Alignment.centerLeft,
+                ),
                 index: 2,
                 isVertical: false,
                 fromLeft: true,
               ),
               SizedBox(height: Get.height * .02),
               Expanded(
-                child: SizedBox(
-                  height: double.maxFinite,
-                  width: Get.width,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        animationConfig(
-                          widget: _buildButton(),
-                          index: 3,
-                          isVertical: true,
-                        ),
-                        SizedBox(height: Get.height * .02),
-                        animationConfig(
-                          widget: _buildSearchBox(),
-                          index: 4,
-                          isVertical: true,
-                        ),
-                        SizedBox(height: Get.height * .01),
-                        animationConfig(
-                          widget: ListView.builder(
-                            itemCount: 5,
-                            shrinkWrap: true,
-                            itemBuilder: (BuildContext context, int index) {
-                              return _buildInboxItem(
-                                index: index,
-                                title: 'Close Friend',
-                              );
-                            },
+                child: SizedBox.expand(
+                  child: Column(
+                    children: [
+                      animationConfig(
+                        widget: _buildButton(),
+                        index: 3,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      animationConfig(
+                        widget: _buildSearchBox(),
+                        index: 4,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .01),
+                      Expanded(
+                        child: SizedBox.expand(
+                          child: Obx(
+                            () => (controller.isLoaded.isTrue)
+                                ? Column(
+                                    children: [
+                                      Expanded(
+                                        child: SizedBox.expand(
+                                          child: ListView.builder(
+                                            itemCount: 15,
+                                            controller: controller.scrollController,
+                                            itemBuilder:
+                                                (
+                                                  BuildContext context,
+                                                  int index,
+                                                ) {
+                                                  return _buildInboxItem(
+                                                    index: index,
+                                                    title: 'Close Friend',
+                                                  );
+                                                },
+                                          ),
+                                        ),
+                                      ),
+                                      Obx(
+                                        () => AnimatedSwitcher(
+                                          duration: const Duration(
+                                            milliseconds: 300,
+                                          ),
+                                          transitionBuilder:
+                                              (child, animation) =>
+                                                  ScaleTransition(
+                                                    scale: animation,
+                                                    child: FadeTransition(
+                                                      opacity: animation,
+                                                      child: child,
+                                                    ),
+                                                  ),
+                                          child: controller.isLoadMore.isTrue
+                                              ? SizedBox(
+                                                  width: Get.width,
+                                                  height: Get.height * .05,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Lottie.asset(
+                                                        loadMoreAnim,
+                                                      ),
+                                                      Text(
+                                                        'loading more ...',
+                                                        style: TextStyle(
+                                                          color: Colors
+                                                              .grey
+                                                              .shade600,
+                                                          fontSize: 12.0,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              : SizedBox(),
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : apiLoading(),
                           ),
-                          index: 5,
-                          isVertical: false,
-                          fromLeft: false,
                         ),
-                        SizedBox(height: Get.height * .1),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: Get.height * .1),
+                    ],
                   ),
                 ),
               ),
@@ -94,7 +150,7 @@ class InboxScreen extends GetView<InboxController> {
     return Align(
       alignment: Alignment.centerRight,
       child: InkWell(
-        onTap: (){
+        onTap: () {
           controller.goToSetting();
         },
         child: Container(
@@ -106,7 +162,11 @@ class InboxScreen extends GetView<InboxController> {
             borderRadius: radiusAll6,
           ),
           child: Center(
-            child: Icon(Icons.settings_rounded, color: Colors.white, size: 25.0),
+            child: Icon(
+              Icons.settings_rounded,
+              color: Colors.white,
+              size: 25.0,
+            ),
           ),
         ),
       ),
