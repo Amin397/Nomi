@@ -1,3 +1,4 @@
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
@@ -14,7 +15,7 @@ import 'web_methods.dart';
 class BaseHttpRequest {
   static final BaseHttpRequest instance = BaseHttpRequest._internal();
 
-  static const String baseRequestUrl = 'https://api.hanzaei.gold/api/v1/';
+  static const String baseRequestUrl = 'http://91.98.199.84:3000/api/';
   static const String baseFileRequestUrl = 'https://api.hanzaei.gold/donya/';
 
   late Dio dio;
@@ -52,7 +53,11 @@ class BaseHttpRequest {
           print('❌ [${e.response?.statusCode}] ${e.requestOptions.uri}');
           if (e.response?.statusCode == 401) {
             StorageUtils.deleteToken();
-            Get.offAllNamed(NameRouts.splash);
+            bool canStart = await Blocs.infoBlock.initDevice();
+            if(canStart){
+              Get.offAllNamed(NameRouts.splash);
+
+            }
           }
           handler.next(e);
         },
@@ -194,7 +199,7 @@ class BaseHttpRequest {
           statusCode: response.statusCode,
           body: response.data,
         );
-        result.message = result.body!['message'];
+        // result.message = result.body!['message'];
         return result;
       } on DioException catch (e) {
         if (CancelToken.isCancel(e)) {

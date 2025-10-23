@@ -81,25 +81,21 @@ class DashboardScreen extends GetView<DashboardController> {
   }
 
   Widget _buildContentPageView() {
-    return GetBuilder(
-      init: controller,
-      id: 'changePages',
-      builder: (ctx) {
-        switch (controller.currentIndex.value) {
-          case 0:
-            {
-              return InboxScreen();
-            }
-          case 1:
-            {
-              return ComposeScreen();
-            }
-          default:
-            {
-              return PremiumScreen();
-            }
-        }
-      },
-    );
+    return Obx(() {
+      switch (controller.currentIndex.value) {
+        case 0:
+          {
+            return InboxScreen();
+          }
+        case 1:
+          {
+            return ComposeScreen();
+          }
+        default:
+          {
+            return PremiumScreen();
+          }
+      }
+    });
   }
 }

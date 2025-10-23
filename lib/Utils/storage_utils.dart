@@ -16,6 +16,24 @@ class StorageUtils {
   }
 
 
+
+
+  static Future<void> setUserId({required String userId}) async {
+    await box.write('userId', userId);
+  }
+
+  static Future<dynamic> getUserId() async {
+    return await box.read('userId');
+  }
+
+  static Future<void> deleteUserId() async {
+    await box.remove('userId');
+  }
+
+
+
+
+
    static Future<void> setLangActive({required String lang}) async {
      await box.write('lang', lang);
    }

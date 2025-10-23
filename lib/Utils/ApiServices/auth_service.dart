@@ -1,16 +1,31 @@
 
 
+import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Utils/API/base_http_request_utils.dart';
+import 'package:bestie/Utils/API/web_controllers.dart';
+import 'package:bestie/Utils/API/web_methods.dart';
+
 class AuthService {
-  // static Future<ApiResult?> sendOtp({required String phone}) async {
-  //   return await BaseHttpRequest.instance.makeHttpRequest(
-  //     webController: WebController.auth,
-  //     webMethod: WebMethods.send_otp,
-  //     type: 'post',
-  //     body: {'phone': phone},
-  //     requestKey: 'sendOtp',
-  //     withToken: false,
-  //   );
-  // }
+  static Future<ApiResult?> initDevice() async {
+    return await BaseHttpRequest.instance.makeHttpRequest(
+      webController: WebController.device,
+      webMethod: WebMethods.init,
+      type: 'post',
+      requestKey: 'initDevice',
+      withToken: false,
+    );
+  }
+
+
+  static Future<ApiResult?> getInfo() async {
+    return await BaseHttpRequest.instance.makeHttpRequest(
+      webController: WebController.device,
+      webMethod: WebMethods.me,
+      type: 'get',
+      requestKey: 'getInfo',
+      withToken: true,
+    );
+  }
 
   // BaseHttpRequest.instance.cancelRequest('auth_login');
 

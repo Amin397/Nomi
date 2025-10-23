@@ -3,6 +3,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Compose/compose_controller.dart';
+import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:flutter/material.dart';
@@ -20,107 +21,157 @@ class ComposeScreen extends GetView<ComposeController> {
         height: Get.height,
         width: Get.width,
         child: SafeArea(
-          top: true,
-          child: Column(
-            children: [
-              animationConfig(
-                widget: buildTitle(title: 'compose'.tr),
-                index: 2,
-                isVertical: false,
-                fromLeft: true,
-              ),
-              animationConfig(
-                widget: buildSubTitle(title: 'answerQuestion'.tr),
-                index: 3,
-                isVertical: false,
-                fromLeft: true,
-              ),
-
-              SizedBox(height: Get.height * .03),
-              animationConfig(
-                widget: Container(
-                  width: Get.width,
-                  height: Get.height * .055,
-                  decoration: BoxDecoration(
-                    gradient: buttonGradiant(),
-                    borderRadius: radiusAll6,
-                    // boxShadow: shadow(),
-                  ),
-                  child: Center(
-                    child: AutoSizeText(
-                      'composeSendText'.tr,
-                      maxLines: 1,
-                      maxFontSize: 20.0,
-                      minFontSize: 10.0,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.bold,
+          child: Obx(
+            () => (controller.isLoaded.isTrue)
+                ? Column(
+                    children: [
+                      animationConfig(
+                        widget: buildTitle(title: 'compose'.tr),
+                        index: 2,
+                        isVertical: false,
+                        fromLeft: true,
                       ),
-                    ),
-                  ),
-                ),
-                index: 4,
-                isVertical: true,
-              ),
-              SizedBox(height: Get.height * .01),
-              animationConfig(
-                widget: _buildSessionNameTextWidget(),
-                index: 4,
-                isVertical: true,
-              ),
-              SizedBox(height: Get.height * .01),
-              Expanded(
-                child: SizedBox.expand(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    child: Column(
-                      children: [
-                        animationConfig(
-                          widget: _buildTopCategory(
-                            value1: 'myOwn'.tr,
-                            value2: 'someCategory'.tr,
+                      animationConfig(
+                        widget: buildSubTitle(
+                          title: 'answerQuestion'.tr,
+                          align: Alignment.centerLeft,
+                        ),
+                        index: 3,
+                        isVertical: false,
+                        fromLeft: true,
+                      ),
+
+                      SizedBox(height: Get.height * .03),
+                      animationConfig(
+                        widget: Container(
+                          width: Get.width,
+                          height: Get.height * .055,
+                          decoration: BoxDecoration(
+                            gradient: buttonGradiant(),
+                            borderRadius: radiusAll6,
+                            // boxShadow: shadow(),
                           ),
-                          index: 4,
-                          isVertical: true,
-                        ),
-                        SizedBox(height: Get.height * .01),
-                        animationConfig(
-                          widget: buildInfoPart(
-                            text: 'composeInfoText'.tr,
-                            icon: infoIcon,
+                          child: Center(
+                            child: AutoSizeText(
+                              'composeSendText'.tr,
+                              maxLines: 1,
+                              maxFontSize: 20.0,
+                              minFontSize: 10.0,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
-                          index: 5,
-                          isVertical: true,
                         ),
-                        SizedBox(height: Get.height * .01),
-                        animationConfig(
-                          widget: _buildTopCategory(value1: 'Cars' , value2: 'Category',),
-                          index: 4,
-                          isVertical: true,
-                        ),
-                        SizedBox(height: Get.height * .01),
-                        animationConfig(
-                          widget: _buildTopCategory(value2: 'Category' , value1: 'Category',),
-                          index: 4,
-                          isVertical: true,
-                        ),
-                        SizedBox(height: Get.height * .01),
-                        animationConfig(
-                          widget: _buildTopCategory(
-                            value1: 'Category',
-                            value2: 'Category',
+                        index: 4,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .01),
+                      animationConfig(
+                        widget: _buildSessionNameTextWidget(),
+                        index: 4,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: Get.height * .01),
+                      Expanded(
+                        child: SizedBox.expand(
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            child: Column(
+                              children: [
+                                if (controller.categoryList.length >= 2)
+                                  animationConfig(
+                                    widget: _buildTopCategory(
+                                      cat1: controller.categoryList.first,
+                                      cat2: controller.categoryList[1],
+                                    ),
+                                    index: 4,
+                                    isVertical: true,
+                                  ),
+                                SizedBox(height: Get.height * .01),
+                                animationConfig(
+                                  widget: buildInfoPart(
+                                    text: 'composeInfoText'.tr,
+                                    icon: infoIcon,
+                                  ),
+                                  index: 5,
+                                  isVertical: true,
+                                ),
+                                SizedBox(height: Get.height * .01),
+                                if (controller.categoryList.length > 2)
+                                  animationConfig(
+                                    widget: GridView.builder(
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: 2,
+                                            crossAxisSpacing: 16.0,
+                                            mainAxisSpacing: 16.0,
+                                          ),
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: controller.categoryList
+                                          .getRange(
+                                            2,
+                                            controller.categoryList.length,
+                                          )
+                                          .toList()
+                                          .length,
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                            return _buildCategoryItem(
+                                              cat: controller.categoryList
+                                                  .getRange(
+                                                    2,
+                                                    controller.categoryList
+                                                        .toList()
+                                                        .length,
+                                                  )
+                                                  .toList()[index],
+                                              index: index,
+                                            );
+                                          },
+                                    ),
+                                    index: 5,
+                                    isVertical: true,
+                                  ),
+                                // animationConfig(
+                                //   widget: _buildTopCategory(
+                                //     value1: 'Cars',
+                                //     value2: 'Category',
+                                //   ),
+                                //   index: 4,
+                                //   isVertical: true,
+                                // ),
+                                // SizedBox(height: Get.height * .01),
+                                // animationConfig(
+                                //   widget: _buildTopCategory(
+                                //     value2: 'Category',
+                                //     value1: 'Category',
+                                //   ),
+                                //   index: 4,
+                                //   isVertical: true,
+                                // ),
+                                // SizedBox(height: Get.height * .01),
+                                // animationConfig(
+                                //   widget: _buildTopCategory(
+                                //     value1: 'Category',
+                                //     value2: 'Category',
+                                //   ),
+                                //   index: 4,
+                                //   isVertical: true,
+                                // ),
+                                SizedBox(height: Get.height * .15),
+                              ],
+                            ),
                           ),
-                          index: 4,
-                          isVertical: true,
                         ),
-                        SizedBox(height: Get.height * .15),
-                      ],
-                    ),
-                  ),
-                ),
-              )
-            ],
+                      ),
+                    ],
+                  )
+                : Center(child: apiLoading()),
           ),
         ),
       ),
@@ -152,7 +203,10 @@ class ComposeScreen extends GetView<ComposeController> {
     );
   }
 
-  Widget _buildTopCategory({required String value1,required String value2,}) {
+  Widget _buildTopCategory({
+    required CategoryModel cat1,
+    required CategoryModel cat2,
+  }) {
     return SizedBox(
       width: Get.width,
       height: Get.height * .2,
@@ -161,7 +215,7 @@ class ComposeScreen extends GetView<ComposeController> {
           Flexible(
             flex: 1,
             child: InkWell(
-              onTap: (){
+              onTap: () {
                 controller.goToSingleCategory();
               },
               child: Container(
@@ -189,7 +243,7 @@ class ComposeScreen extends GetView<ComposeController> {
                       child: Padding(
                         padding: paddingAll8,
                         child: AutoSizeText(
-                          value1,
+                          cat1.title ?? '',
                           maxLines: 2,
                           maxFontSize: 60.0,
                           minFontSize: 12.0,
@@ -211,7 +265,7 @@ class ComposeScreen extends GetView<ComposeController> {
           Flexible(
             flex: 1,
             child: InkWell(
-              onTap: (){
+              onTap: () {
                 controller.goToSingleCategory();
               },
               child: Container(
@@ -239,7 +293,7 @@ class ComposeScreen extends GetView<ComposeController> {
                       child: Padding(
                         padding: paddingAll8,
                         child: AutoSizeText(
-                          value2,
+                          cat2.title ?? '',
                           maxLines: 2,
                           maxFontSize: 60.0,
                           minFontSize: 12.0,
@@ -253,6 +307,50 @@ class ComposeScreen extends GetView<ComposeController> {
                       ),
                     ),
                   ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryItem({required CategoryModel cat, required int index}) {
+    return Container(
+      height: double.maxFinite,
+      width: double.maxFinite,
+      decoration: BoxDecoration(borderRadius: radiusAll8),
+      child: Stack(
+        children: [
+          SizedBox.expand(
+            child: ClipRRect(
+              borderRadius: radiusAll8,
+              child: Image.asset(catBgImage, fit: BoxFit.cover),
+            ),
+          ),
+          Container(
+            height: double.maxFinite,
+            width: double.maxFinite,
+            decoration: BoxDecoration(
+              borderRadius: radiusAll8,
+              color: Colors.white60,
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Padding(
+              padding: paddingAll8,
+              child: AutoSizeText(
+                cat.title ?? '',
+                maxLines: 2,
+                maxFontSize: 60.0,
+                minFontSize: 12.0,
+                textAlign: TextAlign.left,
+                style: TextStyle(
+                  color: mainTextColor,
+                  fontSize: 35.0,
+                  fontFamily: 'sfBold',
                 ),
               ),
             ),

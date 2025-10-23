@@ -1,7 +1,7 @@
 class ApiResult {
   int? statusCode;
   int? statusResponse;
-  Map<String, dynamic>? body;
+  dynamic body;
   String? message;
 
   ApiResult({

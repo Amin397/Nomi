@@ -50,7 +50,7 @@ class SingleFriendScreen extends StatelessWidget {
                         isVertical: true,
                       ),
                       animationConfig(
-                        widget: buildSubTitle(title: 'singleFriendDesc'.tr),
+                        widget: buildSubTitle(title: 'singleFriendDesc'.tr,align: Alignment.centerLeft),
                         index: 2,
                         isVertical: false,
                         fromLeft: true,

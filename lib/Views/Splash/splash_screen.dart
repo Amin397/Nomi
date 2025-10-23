@@ -1,3 +1,4 @@
+
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Controllers/Splash/splash_controller.dart';
@@ -5,18 +6,22 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
-class SplashScreen extends GetView<SplashController> {
-  const SplashScreen({super.key});
+
+
+class SplashScreen extends StatelessWidget {
+  SplashScreen({super.key});
+
+
+  final SplashController controller = Get.put(SplashController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: mainBgColor,
       body: SizedBox(
         width: Get.width,
         height: Get.height,
         child: Obx(
-          () => Stack(
+              () => Stack(
             children: [
               AnimatedOpacity(
                 opacity: (controller.isStart.isTrue) ? 1.0 : 0.0,

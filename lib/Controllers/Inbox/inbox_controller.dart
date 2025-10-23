@@ -22,4 +22,9 @@ class InboxController extends GetxController {
       'title':title,
     });
   }
+
+  void goToSetting() {
+
+    Get.toNamed(NameRouts.setting);
+  }
 }

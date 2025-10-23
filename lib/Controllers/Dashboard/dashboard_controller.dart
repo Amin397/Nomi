@@ -18,6 +18,5 @@ class DashboardController extends GetxController {
 
   void changePage({required int index}) {
     currentIndex(index);
-    update(['changePages']);
   }
 }

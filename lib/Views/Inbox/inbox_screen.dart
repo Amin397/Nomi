@@ -37,7 +37,7 @@ class InboxScreen extends GetView<InboxController> {
                 fromLeft: true,
               ),
               animationConfig(
-                widget: buildSubTitle(title: 'inboxDesc'.tr),
+                widget: buildSubTitle(title: 'inboxDesc'.tr,align: Alignment.centerLeft),
                 index: 2,
                 isVertical: false,
                 fromLeft: true,
@@ -93,16 +93,21 @@ class InboxScreen extends GetView<InboxController> {
   Widget _buildSettingPart() {
     return Align(
       alignment: Alignment.centerRight,
-      child: Container(
-        height: Get.height * .045,
-        width: Get.height * .045,
-        decoration: BoxDecoration(
-          gradient: buttonGradiant(),
-          boxShadow: shadow(),
-          borderRadius: radiusAll6,
-        ),
-        child: Center(
-          child: Icon(Icons.settings_rounded, color: Colors.white, size: 25.0),
+      child: InkWell(
+        onTap: (){
+          controller.goToSetting();
+        },
+        child: Container(
+          height: Get.height * .045,
+          width: Get.height * .045,
+          decoration: BoxDecoration(
+            gradient: buttonGradiant(),
+            boxShadow: shadow(),
+            borderRadius: radiusAll6,
+          ),
+          child: Center(
+            child: Icon(Icons.settings_rounded, color: Colors.white, size: 25.0),
+          ),
         ),
       ),
     );

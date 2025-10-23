@@ -1,10 +1,45 @@
+import 'dart:convert';
+
+import 'package:bestie/Models/Category/category_model.dart';
+import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Utils/ApiServices/compose_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:get/get.dart';
 
 class ComposeController extends GetxController{
+
+
+  RxBool isLoaded = false.obs;
+  List<CategoryModel> categoryList = [];
+
+
+  @override
+  void onInit() {
+    initData();
+    super.onInit();
+  }
+
+
+  Future<void> initData()async{
+    await getAllCategory();
+  }
+
+
+  Future<void> getAllCategory()async{
+    ApiResult? result = await ComposeService.getAllCategory();
+
+
+
+    if(result is ApiResult && result.statusCode == 200){
+      categoryList = CategoryModel.listFromJson((result.body));
+      isLoaded(true);
+    }
+  }
+
   Future<void> goToSingleCategory() async{
     Get.toNamed(NameRouts.singleCategory);
   }
+
 
 
 }

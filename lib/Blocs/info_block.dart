@@ -1,0 +1,46 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:bestie/Models/Auth/device_model.dart';
+import 'package:bestie/Models/Auth/init_model.dart';
+import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Utils/ApiServices/auth_service.dart';
+import 'package:bestie/Utils/storage_utils.dart';
+
+class InfoBlock {
+  final streamController = StreamController.broadcast();
+
+  /// The [getStream] getter would be used to expose our stream to other classes
+  Stream get getStream => streamController.stream;
+
+  InitModel? info;
+  DeviceModel? deviceModel;
+
+  void setData({required InitModel model}) {
+    info = model;
+    sync();
+  }
+
+  void setDeviceData({required DeviceModel newDeviceModel}) {
+    deviceModel = newDeviceModel;
+    sync();
+  }
+
+  Future<bool> initDevice() async {
+    ApiResult? result = await AuthService.initDevice();
+    if (result is ApiResult && result.statusCode == 201) {
+      await StorageUtils.setToken(token: result.body!['token']);
+      await StorageUtils.setUserId(userId: result.body!['device']['_id']);
+      setData(model: InitModel.fromJson(result.body!));
+      await Future.delayed(const Duration(seconds: 2));
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  void sync() {
+    streamController.sink.add(info);
+    streamController.sink.add(deviceModel);
+  }
+}
