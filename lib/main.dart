@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'screen_bindings.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 
@@ -43,7 +42,6 @@ class MyApp extends StatelessWidget {
         themeMode: ThemeMode.light,
         debugShowCheckedModeBanner: false,
         getPages: PageRout.pages,
-        initialBinding: InitialScreenBindings(),
         unknownRoute: GetPage(
           name: NameRouts.splash,
           page: () => SplashScreen(),

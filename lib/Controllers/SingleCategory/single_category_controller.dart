@@ -1,9 +1,11 @@
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/compose_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:get/get.dart';
 
 class SingleCategoryController extends GetxController {
@@ -69,7 +71,11 @@ class SingleCategoryController extends GetxController {
   // ];
 
   Future<void> goToCreateOwnQuestion() async{
-    Get.toNamed(NameRouts.createOwnQuestion);
+    if(Blocs.infoBlock.info!.device!.isSubscribed!){
+      Get.toNamed(NameRouts.createOwnQuestion);
+    }else{
+      showErrorSnackBar(body: 'You must buy premium account to create your own question');
+    }
   }
 
   Future<void> setCorrectAnswer({required String answer, required CategoryQuestionsModel question}) async{

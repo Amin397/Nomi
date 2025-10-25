@@ -272,7 +272,7 @@ class InboxScreen extends GetView<InboxController> {
         ),
       ),
       onDismissed: (direction) {
-        showSuccessSnakeBar(body: 'deleteSuccess'.tr);
+        showSuccessSnackBar(body: 'deleteSuccess'.tr);
       },
       child: InkWell(
         onTap: () {

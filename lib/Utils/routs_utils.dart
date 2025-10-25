@@ -1,3 +1,5 @@
+import 'package:bestie/Controllers/Compose/compose_binfing.dart';
+import 'package:bestie/Controllers/Inbox/inbox_binding.dart';
 import 'package:bestie/Views/Compose/compose_screen.dart';
 import 'package:bestie/Views/CreateOwnQuestion/create_own_question_screen.dart';
 import 'package:bestie/Views/Dashboard/dashboard_screen.dart';
@@ -42,12 +44,14 @@ class PageRout {
         name: NameRouts.inbox,
         page: () => InboxScreen(),
         transition: Transition.topLevel,
+        binding: InboxBinding(),
         transitionDuration: const Duration(milliseconds: 500)
     ),
     GetPage(
         name: NameRouts.compose,
         page: () => ComposeScreen(),
         transition: Transition.topLevel,
+        binding: ComposeBinding(),
         transitionDuration: const Duration(milliseconds: 500)
     ),
     GetPage(

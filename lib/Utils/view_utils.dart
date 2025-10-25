@@ -122,37 +122,26 @@ Widget emptyListWidget({required String text}) {
   );
 }
 
-void showSuccessSnakeBar({required String body}) async {
-  ScaffoldMessenger.of(Get.context!).showSnackBar(
-    SnackBar(
-      behavior: SnackBarBehavior.floating,
-      elevation: 10.0,
-      showCloseIcon: true,
-      backgroundColor: Colors.green.shade800,
-      closeIconColor: Colors.white,
-      duration: const Duration(seconds: 3),
-      content: Row(
-        children: [
-          Lottie.asset(
-            successAnim,
-            height: Get.height * .03,
-            width: Get.height * .03,
-          ),
-          SizedBox(width: Get.width * .02),
-          Expanded(
-            child: SizedBox(
-              width: double.maxFinite,
-              child: AutoSizeText(
-                body,
-                maxLines: 2,
-                maxFontSize: 16.0,
-                minFontSize: 12.0,
-              ),
-            ),
-          ),
-        ],
-      ),
+void showSuccessSnackBar({required String body}) {
+  Get.snackbar(
+    '', // عنوان خالی تا فقط پیام نمایش داده بشه
+    body,
+    snackPosition: SnackPosition.TOP,
+    backgroundColor: Colors.green.shade800,
+    colorText: Colors.white,
+    margin: const EdgeInsets.all(10),
+    borderRadius: 12,
+    duration: const Duration(seconds: 3),
+    icon: Lottie.asset(
+      'assets/anims/success.json',
+      height: Get.height * .035,
+      width: Get.height * .035,
     ),
+    shouldIconPulse: false,
+    isDismissible: true,
+    dismissDirection: DismissDirection.horizontal,
+    forwardAnimationCurve: Curves.easeOutBack,
+    animationDuration: const Duration(milliseconds: 350),
   );
 }
 
@@ -211,37 +200,20 @@ void showSuccessSnakeBarTop({
 
 
 
-void showErrorSnakeBar({required String body}) async {
-  ScaffoldMessenger.of(Get.context!).showSnackBar(
-    SnackBar(
-      behavior: SnackBarBehavior.floating,
-      elevation: 10.0,
-      showCloseIcon: true,
-      backgroundColor: redColor.withOpacity(.8),
-      closeIconColor: Colors.white,
-      duration: const Duration(seconds: 3),
-      content: Row(
-        children: [
-          Lottie.asset(
-            failedAnim,
-            height: Get.height * .04,
-            width: Get.height * .04,
-          ),
-          SizedBox(width: Get.width * .02),
-          Expanded(
-            child: SizedBox(
-              width: double.maxFinite,
-              child: AutoSizeText(
-                body,
-                maxLines: 2,
-                maxFontSize: 16.0,
-                minFontSize: 12.0,
-                style: TextStyle(fontFamily: 'Yekan'),
-              ),
-            ),
-          ),
-        ],
-      ),
+void showErrorSnackBar({String? body}) {
+  Get.snackbar(
+    'OOhhh...',
+    body ?? 'Something Went Wrong',
+    snackPosition: SnackPosition.TOP,
+    backgroundColor: Colors.orangeAccent,
+    colorText: Colors.black,
+    margin: const EdgeInsets.all(10),
+    borderRadius: 12,
+    duration: const Duration(seconds: 3),
+    icon: Lottie.asset(
+      'assets/anims/failAnim.json',
+      height: Get.height * .03,
+      width: Get.height * .03,
     ),
   );
 }

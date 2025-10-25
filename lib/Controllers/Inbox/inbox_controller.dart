@@ -8,6 +8,11 @@ import 'package:get/get.dart';
 
 class InboxController extends GetxController {
 
+  final InboxService _inboxService;
+  InboxController(this._inboxService);
+
+
+
   RxBool isLoaded = false.obs;
   RxBool isLoadMore = false.obs;
   int page = 1;
@@ -70,7 +75,7 @@ class InboxController extends GetxController {
       // update(['customerList']);
       isLoadMore(false);
     } else {
-      showErrorSnakeBar(body: 'Something Went Wrong');
+      showErrorSnackBar();
     }
   }
 
@@ -109,4 +114,7 @@ class InboxController extends GetxController {
 
 
 
+  void onTabResumed() {
+
+  }
 }

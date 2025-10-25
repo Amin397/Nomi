@@ -7,7 +7,8 @@ import 'package:bestie/Utils/routs_utils.dart';
 import 'package:get/get.dart';
 
 class ComposeController extends GetxController{
-
+  final ComposeService _composeService;
+  ComposeController(this._composeService);
 
   RxBool isLoaded = false.obs;
   List<CategoryModel> categoryList = [];
@@ -31,7 +32,11 @@ class ComposeController extends GetxController{
 
 
     if(result is ApiResult && result.statusCode == 200){
-      categoryList = CategoryModel.listFromJson((result.body));
+
+
+      for (var o in result.body!) {
+        categoryList.insert(0, CategoryModel.fromJson(o));
+      }
       isLoaded(true);
     }
   }
@@ -41,7 +46,9 @@ class ComposeController extends GetxController{
       'cat':cat,
     });
   }
+  void onTabResumed() {
 
+  }
 
 
 }

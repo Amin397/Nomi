@@ -6,9 +6,11 @@ import 'package:bestie/Controllers/Compose/compose_controller.dart';
 import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class ComposeScreen extends GetView<ComposeController> {
   const ComposeScreen({super.key});
@@ -227,7 +229,25 @@ class ComposeScreen extends GetView<ComposeController> {
                     SizedBox.expand(
                       child: ClipRRect(
                         borderRadius: radiusAll8,
-                        child: Image.asset(catBgImage, fit: BoxFit.cover),
+                        child: (cat1.image is String)
+                            ? CachedNetworkImage(
+                                imageUrl:
+                                    'http://91.98.199.84:3000${cat1.image!}',
+                                fit: BoxFit.cover,
+                                errorWidget: (c, x, f) {
+                                  return Center(
+                                    child: Image.asset(
+                                      'assets/images/logo1.png',
+                                      // height: Get.height * .1,
+                                      // width: Get.height * .1,
+                                    ),
+                                  );
+                                },
+                                placeholder: (context, url) => Lottie.asset(
+                                  'assets/anims/imageLoading.json',
+                                ),
+                              )
+                            : Image.asset(catBgImage, fit: BoxFit.cover),
                       ),
                     ),
                     Container(
@@ -277,7 +297,25 @@ class ComposeScreen extends GetView<ComposeController> {
                     SizedBox.expand(
                       child: ClipRRect(
                         borderRadius: radiusAll8,
-                        child: Image.asset(catBgImage, fit: BoxFit.cover),
+                        child: (cat2.image is String)
+                            ? CachedNetworkImage(
+                                imageUrl:
+                                    'http://91.98.199.84:3000${cat2.image!}',
+                                fit: BoxFit.cover,
+                                errorWidget: (c, x, f) {
+                                  return Center(
+                                    child: Image.asset(
+                                      'assets/images/logo1.png',
+                                      // height: Get.height * .1,
+                                      // width: Get.height * .1,
+                                    ),
+                                  );
+                                },
+                                placeholder: (context, url) => Lottie.asset(
+                                  'assets/anims/imageLoading.json',
+                                ),
+                              )
+                            : Image.asset(catBgImage, fit: BoxFit.cover),
                       ),
                     ),
                     Container(
@@ -330,7 +368,23 @@ class ComposeScreen extends GetView<ComposeController> {
             SizedBox.expand(
               child: ClipRRect(
                 borderRadius: radiusAll8,
-                child: Image.asset(catBgImage, fit: BoxFit.cover),
+                child: (cat.image is String)
+                    ? CachedNetworkImage(
+                        imageUrl: 'http://91.98.199.84:3000${cat.image!}',
+                        fit: BoxFit.cover,
+                        errorWidget: (c, x, f) {
+                          return Center(
+                            child: Image.asset(
+                              'assets/images/logo1.png',
+                              // height: Get.height * .1,
+                              // width: Get.height * .1,
+                            ),
+                          );
+                        },
+                        placeholder: (context, url) =>
+                            Lottie.asset('assets/anims/imageLoading.json'),
+                      )
+                    : Image.asset(catBgImage, fit: BoxFit.cover),
               ),
             ),
             Container(

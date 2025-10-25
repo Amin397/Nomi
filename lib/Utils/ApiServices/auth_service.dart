@@ -3,6 +3,7 @@ import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/API/base_http_request_utils.dart';
 import 'package:bestie/Utils/API/web_controllers.dart';
 import 'package:bestie/Utils/API/web_methods.dart';
+import 'package:bestie/Utils/storage_utils.dart';
 
 class AuthService {
   static Future<ApiResult?> initDevice() async {
@@ -30,7 +31,7 @@ class AuthService {
       webController: WebController.device,
       webMethod: WebMethods.get_token,
       type: 'post',
-      body: {"deviceId": Blocs.infoBlock.deviceModel!.deviceId},
+      body: {"deviceId": await StorageUtils.getDeviceId()},
       requestKey: 'updateToken',
       withToken: false,
     );

@@ -1,6 +1,9 @@
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/measures.dart';
+import 'package:bestie/Controllers/Compose/compose_binfing.dart';
 import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
+import 'package:bestie/Controllers/Inbox/inbox_binding.dart';
+import 'package:bestie/Controllers/Premium/premium_binding.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:bestie/Views/Compose/compose_screen.dart';
@@ -11,11 +14,27 @@ import 'package:bestie/Views/Premume/premume_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class DashboardScreen extends GetView<DashboardController> {
-  const DashboardScreen({super.key});
+class DashboardScreen extends StatelessWidget {
+  DashboardScreen({super.key});
+
+  // Controller اصلی Dashboard
+  final DashboardController controller = Get.put(DashboardController());
+
+  _initBindings() {
+    ComposeBinding().dependencies();
+    InboxBinding().dependencies();
+    PremiumBinding().dependencies();}
+
+  // صفحات BottomNavigation
+  final List<Widget> pages = const [
+    InboxScreen(),
+    ComposeScreen(),
+    PremiumScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
+    _initBindings();
     return Scaffold(
       body: SizedBox(
         height: Get.height,
