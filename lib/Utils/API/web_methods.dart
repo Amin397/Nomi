@@ -4,4 +4,5 @@ enum WebMethods {
   get_token,
   inbox,
   category,
+  device,
 }

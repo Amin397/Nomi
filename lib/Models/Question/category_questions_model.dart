@@ -4,7 +4,7 @@ class CategoryQuestionsModel {
   String? id;
   String? categoryId;
   String? questionText;
-  List<String>? options;
+  List<OptionModel>? options;
   DateTime? createdAt;
   DateTime? updatedAt;
   RxBool isExpanded;
@@ -32,7 +32,7 @@ class CategoryQuestionsModel {
         questionText: json["questionText"],
         options: json["options"] == null
             ? []
-            : List<String>.from(json["options"]!.map((x) => x)),
+            : List<OptionModel>.from(json["options"]!.map((x) => OptionModel.fromJson(x))),
         createdAt: json["createdAt"] == null
             ? null
             : DateTime.parse(json["createdAt"]),
@@ -53,4 +53,24 @@ class CategoryQuestionsModel {
     "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,
   };
+}
+
+class OptionModel{
+  String? option;
+  RxBool isCorrect;
+
+  OptionModel({required this.option, required this.isCorrect});
+
+
+  factory OptionModel.fromJson(String data) =>
+      OptionModel(
+        option: data,
+        isCorrect: false.obs,
+      );
+
+
+
+
+
+
 }

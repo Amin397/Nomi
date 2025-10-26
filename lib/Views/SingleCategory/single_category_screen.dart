@@ -5,6 +5,7 @@ import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleCategory/single_category_controller.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
+import 'package:bestie/Utils/ApiServices/compose_service.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,7 @@ class SingleCategoryScreen extends StatelessWidget {
   SingleCategoryScreen({super.key});
 
   final SingleCategoryController controller = Get.put(
-    SingleCategoryController(),
+    SingleCategoryController(ComposeService()),
   );
 
   @override
@@ -216,9 +217,6 @@ class SingleCategoryScreen extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                for (var o in controller.questionList) {
-                  o.isExpanded(false);
-                }
                 question.isExpanded.toggle();
               },
               child: Container(
@@ -277,33 +275,36 @@ class SingleCategoryScreen extends StatelessWidget {
                     ),
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (BuildContext context, int index) {
-                      String answer = question.options![index];
+                      OptionModel answer = question.options![index];
                       return InkWell(
                         onTap: () {
                           controller.setCorrectAnswer(
-                            answer: answer,
+                            answer: answer.option!,
                             question: question,
                           );
-                          // for (var o in question.answers) {
-                          //   o.isCorrect(false);
-                          // }
-                          // answer.isCorrect.toggle();
                         },
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            borderRadius: radiusAll6,
-                            color: Colors.white,
-                          ),
+                          decoration: (answer.isCorrect.isTrue)
+                              ? BoxDecoration(
+                                  borderRadius: radiusAll6,
+                                  gradient: buttonGradiant(),
+                                )
+                              : BoxDecoration(
+                                  borderRadius: radiusAll6,
+                                  color: Colors.white,
+                                ),
                           margin: paddingAll4,
                           child: Center(
                             child: AutoSizeText(
-                              answer,
+                              answer.option ?? '--',
                               maxLines: 2,
                               maxFontSize: 20.0,
                               minFontSize: 10.0,
                               style: TextStyle(
-                                color: lightTextColor,
+                                color: (answer.isCorrect.isTrue)
+                                    ? Colors.white
+                                    : lightTextColor,
                                 fontSize: 16.0,
                                 fontWeight: FontWeight.normal,
                               ),

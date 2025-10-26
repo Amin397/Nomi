@@ -5,8 +5,15 @@ import 'package:bestie/Utils/API/web_controllers.dart';
 import 'package:bestie/Utils/API/web_methods.dart';
 
 class ComposeService {
-  static Future<ApiResult?> getAllCategory() async {
-    return await BaseHttpRequest.instance.makeHttpRequest(
+
+
+  final BaseHttpRequest _http = BaseHttpRequest.instance;
+
+
+
+
+  Future<ApiResult?> getAllCategory() async {
+    return await _http.makeHttpRequest(
       webController: WebController.categories,
       type: 'get',
       requestKey: 'getAllCategory',
@@ -14,8 +21,8 @@ class ComposeService {
     );
   }
 
-  static Future<ApiResult?> getQuestions({required String catId}) async {
-    return await BaseHttpRequest.instance.makeHttpRequest(
+  Future<ApiResult?> getQuestions({required String catId}) async {
+    return await _http.makeHttpRequest(
       webController: WebController.questions,
       webMethod: WebMethods.category,
       pathVariable: catId,
@@ -25,11 +32,22 @@ class ComposeService {
     );
   }
 
-  static Future<ApiResult?> changeCorrectAnswer({
+  Future<ApiResult?> getQuizLinks() async {
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      webMethod: WebMethods.device,
+      pathVariable: 'me',
+      type: 'get',
+      requestKey: 'getQuestionsLinks',
+      withToken: true,
+    );
+  }
+
+  Future<ApiResult?> changeCorrectAnswer({
     required CategoryQuestionsModel questionModel,
     required String answer,
   }) async {
-    return await BaseHttpRequest.instance.makeHttpRequest(
+    return await _http.makeHttpRequest(
       webController: WebController.quiz_links,
       type: 'post',
       body: {

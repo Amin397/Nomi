@@ -27,7 +27,7 @@ class ComposeController extends GetxController{
 
 
   Future<void> getAllCategory()async{
-    ApiResult? result = await ComposeService.getAllCategory();
+    ApiResult? result = await _composeService.getAllCategory();
 
 
 

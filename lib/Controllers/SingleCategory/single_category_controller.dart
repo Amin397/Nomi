@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
+import 'package:bestie/Models/Question/quiz_links_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/compose_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
@@ -9,12 +12,15 @@ import 'package:bestie/Utils/view_utils.dart';
 import 'package:get/get.dart';
 
 class SingleCategoryController extends GetxController {
+  final ComposeService _composeService;
+
+  SingleCategoryController(this._composeService);
 
   RxBool isLoaded = false.obs;
 
   late CategoryModel category;
   List<CategoryQuestionsModel> questionList = [];
-
+  List<QuizSessionModel> quizSessionList = [];
 
   @override
   void onInit() {
@@ -22,27 +28,42 @@ class SingleCategoryController extends GetxController {
     super.onInit();
   }
 
-
-  initData(){
+  initData() {
     getSingleCategory();
   }
 
-
-  Future<void> getSingleCategory()async{
-
+  Future<void> getSingleCategory() async {
     category = Get.arguments['cat'];
 
     getQuestions();
   }
 
-  Future<void> getQuestions()async{
-    ApiResult? result = await ComposeService.getQuestions(catId:category.id.toString(),);
-    if(result  is ApiResult && result.statusCode == 200){
+  Future<void> getQuestions() async {
+    ApiResult? result = await _composeService.getQuestions(
+      catId: category.id.toString(),
+    );
+    if (result is ApiResult && result.statusCode == 200) {
       questionList = CategoryQuestionsModel.listFromJson(result.body);
-      isLoaded(true);
+
+      ApiResult? result2 = await _composeService.getQuizLinks();
+      if (result2 is ApiResult && result2.statusCode == 200) {
+        quizSessionList = QuizSessionModel.listFromJson(result2.body);
+        for (final session in quizSessionList) {
+          session.correctAnswers?.forEach((questionId, correctAnswer) {
+            CategoryQuestionsModel? question = questionList.firstWhere(
+                  (q) => q.id == questionId,
+            );
+            questionList
+                .singleWhere((e) => e.id == question.id)
+                .options!
+                .singleWhere((s) => s.option == correctAnswer)
+                .isCorrect(true);
+          });
+        }
+        isLoaded(true);
+      }
     }
   }
-
 
   //
   // List<QuestionModel> questionList = [
@@ -70,25 +91,29 @@ class SingleCategoryController extends GetxController {
   //   ),
   // ];
 
-  Future<void> goToCreateOwnQuestion() async{
-    if(Blocs.infoBlock.info!.device!.isSubscribed!){
+  Future<void> goToCreateOwnQuestion() async {
+    if (Blocs.infoBlock.info!.device!.isSubscribed!) {
       Get.toNamed(NameRouts.createOwnQuestion);
-    }else{
-      showErrorSnackBar(body: 'You must buy premium account to create your own question');
+    } else {
+      showErrorSnackBar(
+        body: 'You must buy premium account to create your own question',
+      );
     }
   }
 
-  Future<void> setCorrectAnswer({required String answer, required CategoryQuestionsModel question}) async{
-
-
-
-    ApiResult? result = await ComposeService.changeCorrectAnswer(
+  Future<void> setCorrectAnswer({
+    required String answer,
+    required CategoryQuestionsModel question,
+  }) async {
+    ApiResult? result = await _composeService.changeCorrectAnswer(
       questionModel: question,
-      answer:answer,
+      answer: answer,
     );
-
   }
 
-
-
+  Future<void> getCorrectAnswer({
+    required CategoryQuestionsModel question,
+  }) async {
+    // ApiResult? result = await _composeService.getCorrectAnswer();
+  }
 }
