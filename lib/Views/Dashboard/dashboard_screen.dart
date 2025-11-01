@@ -23,7 +23,8 @@ class DashboardScreen extends StatelessWidget {
   _initBindings() {
     ComposeBinding().dependencies();
     InboxBinding().dependencies();
-    PremiumBinding().dependencies();}
+    PremiumBinding().dependencies();
+  }
 
   // صفحات BottomNavigation
   final List<Widget> pages = const [
@@ -34,6 +35,8 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
+
     _initBindings();
     return Scaffold(
       body: SizedBox(
@@ -42,12 +45,12 @@ class DashboardScreen extends StatelessWidget {
         child: Stack(
           children: [
             _buildContentPageView(),
-            animationConfig(
-              widget: BuildBottomNavigationWidget(),
-              index: 8,
-              isVertical: true,
-            ),
-            animationConfig(widget: _buildFAB(), index: 9, isVertical: true),
+             if(!isKeyboardOpen) animationConfig(
+                widget: BuildBottomNavigationWidget(),
+                index: 8,
+                isVertical: true,
+              ),
+            if(!isKeyboardOpen)animationConfig(widget: _buildFAB(), index: 9, isVertical: true),
           ],
         ),
       ),

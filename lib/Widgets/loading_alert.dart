@@ -30,25 +30,25 @@ class LoadingAlertWidget extends StatelessWidget {
               ),
               SizedBox(height: Get.height * .01),
               Text(
-                'لطفا منتظر باشید...',
+                'Please Wait...',
                 style: TextStyle(color: Colors.white, fontSize: 16.0),
               ),
               SizedBox(height: Get.height * .03),
-              // (isShowCancel.isTrue)
-              //     ? buildButton(
-              //         func: () {
-              //           if (cancelTag is String) {
-              //             BaseHttpRequest.instance.cancelRequest(cancelTag!);
-              //           }
-              //           Get.back();
-              //         },
-              //         text: 'لغو',
-              //         fill: true,
-              //         width: Get.width * .5,
-              //         height: Get.height * .04,
-              //         customColor: redColor,
-              //       )
-              //     : SizedBox(),
+              (isShowCancel.isTrue)
+                  ? buildButton(
+                      func: () {
+                        if (cancelTag is String) {
+                          BaseHttpRequest.instance.cancelRequest(cancelTag!);
+                        }
+                        Get.back();
+                      },
+                      text: 'لغو',
+                      fill: true,
+                      width: Get.width * .5,
+                      height: Get.height * .04,
+                      customColor: redColor,
+                    )
+                  : SizedBox(),
             ],
           ),
         ),

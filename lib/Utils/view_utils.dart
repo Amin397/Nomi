@@ -13,79 +13,31 @@ import '../Consts/colors.dart';
 import '../Consts/measures.dart';
 
 Widget myTextField({
-  required double width,
-  required double height,
   required String hint,
-  Widget suffix = const SizedBox(),
-  Widget prefix = const SizedBox(),
-  bool enable = true,
-  int? maxLine,
-  int? maxLength,
-  // TextInputAction? inputAction = TextInputAction.newline,
   ValueChanged<String>? onChange,
   required TextEditingController controller,
   required TextStyle textStyle,
   EdgeInsets margin = EdgeInsets.zero,
   EdgeInsets padding = EdgeInsets.zero,
   TextAlign textAlign = TextAlign.left,
-  GestureTapCallback? onTap,
   TextInputAction inputAction = TextInputAction.done,
   TextInputType inputType = TextInputType.text,
-  bool autoFocus = false,
-  bool obscureText = false,
-  List<TextInputFormatter>? textMask,
 }) {
-  return Container(
-    width: width,
-    height: height,
-    margin: margin,
-    padding: padding,
-    child: TextField(
-      inputFormatters: textMask ?? [],
-      obscureText: obscureText,
-      controller: controller,
-      style: const TextStyle(color: Colors.black),
-      maxLines: maxLine ?? 1,
-      enabled: enable,
-      onTap: onTap,
-      maxLength: maxLength,
-      onChanged: onChange,
-      textInputAction: inputAction,
-      textAlign: textAlign,
-      keyboardType: inputType,
-      autofocus: autoFocus,
-      textAlignVertical: TextAlignVertical.center,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: Colors.white.withOpacity(.1),
-        counter: const SizedBox(),
-        border: const OutlineInputBorder(),
-        labelStyle: TextStyle(
-          fontSize: 16.0,
-          color: Colors.grey.withOpacity(.4),
-        ),
-        hintText: hint,
-        hintStyle: TextStyle(
-          fontSize: 16.0,
-          color: Colors.grey.withOpacity(.4),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: radiusAll12,
-          borderSide: BorderSide(width: 2.0),
-        ),
-        // focusedBorder: OutlineInputBorder(
-        //   borderRadius: radiusAll12,
-        //   borderSide: BorderSide(width: 2.0, color: mainColor),
-        // ),
-        // disabledBorder: OutlineInputBorder(
-        //   borderRadius: radiusAll12,
-        //   borderSide: BorderSide(width: 2.0, color: mainColor.withOpacity(.2)),
-        // ),
-        enabled: enable,
-        suffixIcon: suffix,
-        prefixIcon: prefix,
-      ),
+  return TextField(
+    controller: controller,
+    textAlign: textAlign,
+    keyboardType: inputType,
+    textInputAction: inputAction,
+    // textAlignVertical: TextAlignVertical.center, // عمودی وسط
+    decoration: InputDecoration(
+      hintText: hint,
+      border: InputBorder.none, // بدون بردر
+      enabledBorder: InputBorder.none,
+      focusedBorder: InputBorder.none,
+      disabledBorder: InputBorder.none,
+      contentPadding: EdgeInsets.zero, // حذف فاصله اضافی
     ),
+    style: textStyle,
   );
 }
 
@@ -142,6 +94,15 @@ void showSuccessSnackBar({required String body}) {
     dismissDirection: DismissDirection.horizontal,
     forwardAnimationCurve: Curves.easeOutBack,
     animationDuration: const Duration(milliseconds: 350),
+    messageText: Text(
+      body ,
+      textAlign: TextAlign.left,
+      style: const TextStyle(
+        fontSize: 16,
+        color: Colors.white,
+        height: 1.4,
+      ),
+    ),
   );
 }
 
@@ -207,13 +168,22 @@ void showErrorSnackBar({String? body}) {
     snackPosition: SnackPosition.TOP,
     backgroundColor: Colors.orangeAccent,
     colorText: Colors.black,
-    margin: const EdgeInsets.all(10),
-    borderRadius: 12,
+    margin: paddingAll8,
+    borderRadius: 14,
     duration: const Duration(seconds: 3),
     icon: Lottie.asset(
       'assets/anims/failAnim.json',
       height: Get.height * .03,
       width: Get.height * .03,
+    ),
+    messageText: Text(
+      body ?? 'Something Went Wrong',
+      textAlign: TextAlign.left,
+      style: const TextStyle(
+        fontSize: 16,
+        color: Colors.black,
+        height: 1.4,
+      ),
     ),
   );
 }

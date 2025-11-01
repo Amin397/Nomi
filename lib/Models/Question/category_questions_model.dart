@@ -8,6 +8,7 @@ class CategoryQuestionsModel {
   DateTime? createdAt;
   DateTime? updatedAt;
   RxBool isExpanded;
+  RxBool isAdded;
   int? v;
 
   CategoryQuestionsModel({
@@ -17,6 +18,7 @@ class CategoryQuestionsModel {
     this.options,
     this.createdAt,
     required this.isExpanded,
+    required this.isAdded,
     this.updatedAt,
     this.v,
   });
@@ -28,6 +30,7 @@ class CategoryQuestionsModel {
       CategoryQuestionsModel(
         id: json["_id"],
         isExpanded: false.obs,
+        isAdded: false.obs,
         categoryId: json["categoryId"],
         questionText: json["questionText"],
         options: json["options"] == null
@@ -67,10 +70,4 @@ class OptionModel{
         option: data,
         isCorrect: false.obs,
       );
-
-
-
-
-
-
 }

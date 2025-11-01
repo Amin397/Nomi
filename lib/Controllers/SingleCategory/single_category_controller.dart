@@ -44,20 +44,28 @@ class SingleCategoryController extends GetxController {
     );
     if (result is ApiResult && result.statusCode == 200) {
       questionList = CategoryQuestionsModel.listFromJson(result.body);
+      for (var o in questionList) {
+        if(Blocs.sessionBloc.sessionQuiz.any((e)=>e.id == o.id)){
+          o.isAdded(true);
+        }
+      }
 
       ApiResult? result2 = await _composeService.getQuizLinks();
       if (result2 is ApiResult && result2.statusCode == 200) {
         quizSessionList = QuizSessionModel.listFromJson(result2.body);
         for (final session in quizSessionList) {
           session.correctAnswers?.forEach((questionId, correctAnswer) {
-            CategoryQuestionsModel? question = questionList.firstWhere(
-                  (q) => q.id == questionId,
-            );
-            questionList
-                .singleWhere((e) => e.id == question.id)
-                .options!
-                .singleWhere((s) => s.option == correctAnswer)
-                .isCorrect(true);
+            if(questionList.any((q)=>q.id == questionId)){
+              CategoryQuestionsModel? question = questionList.firstWhere(
+                    (q) => q.id == questionId,
+              );
+              questionList
+                  .singleWhere((e) => e.id == question.id)
+                  .options!
+                  .singleWhere((s) => s.option == correctAnswer)
+                  .isCorrect(true);
+            }
+
           });
         }
         isLoaded(true);
@@ -105,10 +113,10 @@ class SingleCategoryController extends GetxController {
     required String answer,
     required CategoryQuestionsModel question,
   }) async {
-    ApiResult? result = await _composeService.changeCorrectAnswer(
-      questionModel: question,
-      answer: answer,
-    );
+    // ApiResult? result = await _composeService.changeCorrectAnswer(
+    //   questionModel: question,
+    //   answer: answer,
+    // );
   }
 
   Future<void> getCorrectAnswer({

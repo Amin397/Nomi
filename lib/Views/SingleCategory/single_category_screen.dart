@@ -1,4 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
@@ -215,28 +216,43 @@ class SingleCategoryScreen extends StatelessWidget {
       child: Obx(
         () => Column(
           children: [
-            InkWell(
-              onTap: () {
-                question.isExpanded.toggle();
-              },
-              child: Container(
-                width: Get.width,
-                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
-                decoration: BoxDecoration(
-                  color: lightBgColor,
-                  borderRadius: radiusAll4,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
+            Container(
+              width: Get.width,
+              padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
+              decoration: BoxDecoration(
+                color: lightBgColor,
+                borderRadius: radiusAll4,
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    height: 40.0,
+                    width: 40.0,
+                    child: Checkbox(
+                      value: question.isAdded.value,
+                      onChanged: (newValue) {
+                        if(question.isAdded.isTrue){
+                          question.isAdded.toggle();
+                          Blocs.sessionBloc.removeQuiz(quiz: question);
+                        }else{
+                          question.isAdded.toggle();
+                          Blocs.sessionBloc.addQuiz(newQuiz: question);
+                        }
+                      },
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: (){
+                        question.isExpanded.toggle();
+                      },
                       child: SizedBox(
                         width: double.maxFinite,
                         child: Align(
                           alignment: Alignment.centerLeft,
-                          child: AutoSizeText(
+                          child: Text(
                             question.questionText ?? '',
-                            maxFontSize: 22.0,
-                            minFontSize: 10.0,
+                            textAlign: TextAlign.left,
                             style: TextStyle(
                               color: Colors.black,
                               fontWeight: FontWeight.bold,
@@ -246,13 +262,18 @@ class SingleCategoryScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Icon(
+                  ),
+                  InkWell(
+                    onTap: (){
+                      question.isExpanded.toggle();
+                    },
+                    child: Icon(
                       (question.isExpanded.isTrue)
                           ? Icons.arrow_drop_up
                           : Icons.arrow_drop_down,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             Container(

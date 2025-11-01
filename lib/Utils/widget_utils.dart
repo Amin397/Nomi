@@ -273,35 +273,20 @@ Widget buildButton({
       height: (height is double) ? height : Get.height * .05,
       margin: (margin is EdgeInsets) ? margin : paddingSymmetricH12,
       decoration: BoxDecoration(
-        color: (fill)
-            ? (customColor is Color)
-                  ? customColor
-                  : accentColor
-            : Colors.white,
-        border: Border.all(
-          color: (fill)
-              ? Colors.transparent
-              : (customColor is Color)
-              ? customColor
-              : accentColor,
-          width: (fill) ? 0.0 : 1.0,
-        ),
-        borderRadius: radiusAll10,
+        gradient: buttonGradiant(),
+        borderRadius: radiusAll8,
         boxShadow: (hasShadow is bool && hasShadow) ? shadow() : [],
       ),
       child: Center(
         child: AutoSizeText(
           text,
           maxLines: 1,
-          maxFontSize: 18.0,
+          maxFontSize: 20.0,
           minFontSize: 10.0,
           style: TextStyle(
-            color: (fill)
-                ? Colors.white
-                : (textColor is Color)
-                ? textColor
-                : accentColor,
-            fontSize: 16.0,
+            color: Colors.white,
+            fontSize: 18.0,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

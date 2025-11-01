@@ -1,8 +1,10 @@
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/API/base_http_request_utils.dart';
 import 'package:bestie/Utils/API/web_controllers.dart';
 import 'package:bestie/Utils/API/web_methods.dart';
+import 'package:get/get.dart';
 
 class ComposeService {
 
@@ -56,6 +58,31 @@ class ComposeService {
         "correctAnswers": {questionModel.id: answer},
       },
       requestKey: 'getCategoryQuestions',
+      withToken: true,
+    );
+  }
+
+  Future<ApiResult?> composeSession({
+    required String sessionTitle,
+  }) async {
+    final Map<String, String> correctAnswers = {};
+
+    for (var q in Blocs.sessionBloc.sessionQuiz) {
+      final selected = q.options?.firstWhereOrNull((o) => o.isCorrect.value);
+      if (selected != null && q.id != null && selected.option != null) {
+        correctAnswers[q.id!] = selected.option!;
+      }
+    }
+
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      type: 'post',
+      body: {
+        "title": sessionTitle,
+        'questionIds':Blocs.sessionBloc.sessionQuiz.map((e)=>e.id).toList(),
+        'correctAnswers':correctAnswers
+      },
+      requestKey: 'createQuizLink',
       withToken: true,
     );
   }

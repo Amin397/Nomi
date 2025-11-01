@@ -9,6 +9,7 @@ String emptyAnim = 'assets/anims/emptyList.json';
 String successAnim = 'assets/anims/success.json';
 String failedAnim = 'assets/anims/failAnim.json';
 String deleteAnim = 'assets/anims/delete.json';
+String successfullyAnim = 'assets/anims/successfullyAnim.json';
 
 
 //SVG

@@ -19,6 +19,7 @@ const EdgeInsets paddingSymmetricH8 = EdgeInsets.symmetric(horizontal: 8.0);
 const EdgeInsets paddingSymmetricH2 = EdgeInsets.symmetric(horizontal: 2.0);
 const EdgeInsets paddingSymmetricH4 = EdgeInsets.symmetric(horizontal: 4.0);
 const EdgeInsets paddingSymmetricH6 = EdgeInsets.symmetric(horizontal: 6.0);
+const EdgeInsets paddingSymmetricH10 = EdgeInsets.symmetric(horizontal: 10.0);
 const EdgeInsets paddingSymmetricH16 = EdgeInsets.symmetric(horizontal: 16.0);
 const EdgeInsets paddingSymmetricH14 = EdgeInsets.symmetric(horizontal: 14.0);
 const EdgeInsets paddingSymmetricH12 = EdgeInsets.symmetric(horizontal: 12.0);

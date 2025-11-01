@@ -1,12 +1,15 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Compose/compose_controller.dart';
 import 'package:bestie/Models/Category/category_model.dart';
+import 'package:bestie/Utils/API/base_http_request_utils.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -18,8 +21,7 @@ class ComposeScreen extends GetView<ComposeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        padding: paddingAll16,
+      body: SizedBox(
         height: Get.height,
         width: Get.width,
         child: SafeArea(
@@ -27,16 +29,23 @@ class ComposeScreen extends GetView<ComposeController> {
             () => (controller.isLoaded.isTrue)
                 ? Column(
                     children: [
+                      SizedBox(height: 16.0),
                       animationConfig(
-                        widget: buildTitle(title: 'compose'.tr),
+                        widget: Padding(
+                          padding: paddingSymmetricH16,
+                          child: buildTitle(title: 'compose'.tr),
+                        ),
                         index: 2,
                         isVertical: false,
                         fromLeft: true,
                       ),
                       animationConfig(
-                        widget: buildSubTitle(
-                          title: 'answerQuestion'.tr,
-                          align: Alignment.centerLeft,
+                        widget: Padding(
+                          padding: paddingSymmetricH16,
+                          child: buildSubTitle(
+                            title: 'answerQuestion'.tr,
+                            align: Alignment.centerLeft,
+                          ),
                         ),
                         index: 3,
                         isVertical: false,
@@ -45,27 +54,13 @@ class ComposeScreen extends GetView<ComposeController> {
 
                       SizedBox(height: Get.height * .03),
                       animationConfig(
-                        widget: Container(
-                          width: Get.width,
+                        widget: buildButton(
+                          func: () {
+                            controller.composeQuestion();
+                          },
                           height: Get.height * .055,
-                          decoration: BoxDecoration(
-                            gradient: buttonGradiant(),
-                            borderRadius: radiusAll6,
-                            // boxShadow: shadow(),
-                          ),
-                          child: Center(
-                            child: AutoSizeText(
-                              'composeSendText'.tr,
-                              maxLines: 1,
-                              maxFontSize: 20.0,
-                              minFontSize: 10.0,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 18.0,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
+                          text: 'composeSendText'.tr,
+                          fill: true,
                         ),
                         index: 4,
                         isVertical: true,
@@ -77,68 +72,53 @@ class ComposeScreen extends GetView<ComposeController> {
                         isVertical: true,
                       ),
                       SizedBox(height: Get.height * .01),
+
                       Expanded(
                         child: SizedBox.expand(
                           child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
                             child: Column(
                               children: [
-                                if (controller.categoryList.length >= 2)
-                                  animationConfig(
-                                    widget: _buildTopCategory(
-                                      cat1: controller.categoryList.first,
-                                      cat2: controller.categoryList[1],
-                                    ),
-                                    index: 4,
-                                    isVertical: true,
-                                  ),
                                 SizedBox(height: Get.height * .01),
                                 animationConfig(
-                                  widget: buildInfoPart(
-                                    text: 'composeInfoText'.tr,
-                                    icon: infoIcon,
+                                  widget: Padding(
+                                    padding: paddingSymmetricH16,
+                                    child: buildInfoPart(
+                                      text: 'composeInfoText'.tr,
+                                      icon: infoIcon,
+                                    ),
                                   ),
                                   index: 5,
                                   isVertical: true,
                                 ),
                                 SizedBox(height: Get.height * .01),
-                                if (controller.categoryList.length > 2)
-                                  animationConfig(
-                                    widget: GridView.builder(
+                                animationConfig(
+                                  widget: Padding(
+                                    padding: paddingSymmetricH10,
+                                    child: GridView.builder(
                                       gridDelegate:
                                           SliverGridDelegateWithFixedCrossAxisCount(
                                             crossAxisCount: 2,
-                                            crossAxisSpacing: 16.0,
-                                            mainAxisSpacing: 16.0,
+                                            crossAxisSpacing: 14.0,
+                                            mainAxisSpacing: 14.0,
                                           ),
                                       shrinkWrap: true,
                                       physics:
                                           const NeverScrollableScrollPhysics(),
-                                      itemCount: controller.categoryList
-                                          .getRange(
-                                            2,
-                                            controller.categoryList.length,
-                                          )
-                                          .toList()
-                                          .length,
+                                      itemCount: controller.categoryList.length,
                                       itemBuilder:
                                           (BuildContext context, int index) {
                                             return _buildCategoryItem(
-                                              cat: controller.categoryList
-                                                  .getRange(
-                                                    2,
-                                                    controller.categoryList
-                                                        .toList()
-                                                        .length,
-                                                  )
-                                                  .toList()[index],
+                                              cat: controller
+                                                  .categoryList[index],
                                               index: index,
                                             );
                                           },
                                     ),
-                                    index: 5,
-                                    isVertical: true,
                                   ),
+                                  index: 5,
+                                  isVertical: true,
+                                ),
                                 // animationConfig(
                                 //   widget: _buildTopCategory(
                                 //     value1: 'Cars',
@@ -184,6 +164,7 @@ class ComposeScreen extends GetView<ComposeController> {
     return Container(
       width: Get.width,
       height: Get.height * .06,
+      margin: paddingSymmetricH12,
       decoration: BoxDecoration(
         borderRadius: radiusAll10,
         boxShadow: [
@@ -195,11 +176,11 @@ class ComposeScreen extends GetView<ComposeController> {
         color: Colors.white10,
       ),
       padding: paddingSymmetricH16,
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: AutoSizeText(
-          'sessionNameText'.tr,
-          style: TextStyle(color: Colors.blueGrey, fontSize: 16),
+      child: Center(
+        child: myTextField(
+          controller: controller.sessionTitleTextController,
+          hint: 'sessionNameText'.tr,
+          textStyle: TextStyle(),
         ),
       ),
     );
@@ -232,7 +213,8 @@ class ComposeScreen extends GetView<ComposeController> {
                         child: (cat1.image is String)
                             ? CachedNetworkImage(
                                 imageUrl:
-                                    'http://91.98.199.84:3000${cat1.image!}',
+                                    BaseHttpRequest.baseFileRequestUrl +
+                                    cat1.image!,
                                 fit: BoxFit.cover,
                                 errorWidget: (c, x, f) {
                                   return Center(
@@ -300,7 +282,8 @@ class ComposeScreen extends GetView<ComposeController> {
                         child: (cat2.image is String)
                             ? CachedNetworkImage(
                                 imageUrl:
-                                    'http://91.98.199.84:3000${cat2.image!}',
+                                    BaseHttpRequest.baseFileRequestUrl +
+                                    cat2.image!,
                                 fit: BoxFit.cover,
                                 errorWidget: (c, x, f) {
                                   return Center(
@@ -363,57 +346,93 @@ class ComposeScreen extends GetView<ComposeController> {
         height: double.maxFinite,
         width: double.maxFinite,
         decoration: BoxDecoration(borderRadius: radiusAll8),
-        child: Stack(
-          children: [
-            SizedBox.expand(
-              child: ClipRRect(
-                borderRadius: radiusAll8,
-                child: (cat.image is String)
-                    ? CachedNetworkImage(
-                        imageUrl: 'http://91.98.199.84:3000${cat.image!}',
-                        fit: BoxFit.cover,
-                        errorWidget: (c, x, f) {
-                          return Center(
-                            child: Image.asset(
-                              'assets/images/logo1.png',
-                              // height: Get.height * .1,
-                              // width: Get.height * .1,
-                            ),
-                          );
-                        },
-                        placeholder: (context, url) =>
-                            Lottie.asset('assets/anims/imageLoading.json'),
-                      )
-                    : Image.asset(catBgImage, fit: BoxFit.cover),
-              ),
-            ),
-            Container(
-              height: double.maxFinite,
-              width: double.maxFinite,
-              decoration: BoxDecoration(
-                borderRadius: radiusAll8,
-                color: Colors.white60,
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomLeft,
-              child: Padding(
-                padding: paddingAll8,
-                child: AutoSizeText(
-                  cat.title ?? '',
-                  maxLines: 2,
-                  maxFontSize: 60.0,
-                  minFontSize: 12.0,
-                  textAlign: TextAlign.left,
-                  style: TextStyle(
-                    color: mainTextColor,
-                    fontSize: 35.0,
-                    fontFamily: 'sfBold',
+        child: StreamBuilder(
+          stream: Blocs.sessionBloc.getStream,
+          builder: (c, x) {
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                SizedBox.expand(
+                  child: ClipRRect(
+                    borderRadius: radiusAll8,
+                    child: (cat.image is String)
+                        ? CachedNetworkImage(
+                            imageUrl: 'http://91.98.199.84:3000${cat.image!}',
+                            fit: BoxFit.cover,
+                            errorWidget: (c, x, f) {
+                              return Center(
+                                child: Image.asset(
+                                  'assets/images/logo1.png',
+                                  // height: Get.height * .1,
+                                  // width: Get.height * .1,
+                                ),
+                              );
+                            },
+                            placeholder: (context, url) =>
+                                Lottie.asset('assets/anims/imageLoading.json'),
+                          )
+                        : Image.asset(catBgImage, fit: BoxFit.cover),
                   ),
                 ),
-              ),
-            ),
-          ],
+                Container(
+                  height: double.maxFinite,
+                  width: double.maxFinite,
+                  decoration: BoxDecoration(
+                    borderRadius: radiusAll8,
+                    color: Colors.white60,
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Padding(
+                    padding: paddingAll8,
+                    child: AutoSizeText(
+                      cat.title ?? '',
+                      maxLines: 2,
+                      maxFontSize: 60.0,
+                      minFontSize: 12.0,
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                        color: mainTextColor,
+                        fontSize: 35.0,
+                        fontFamily: 'sfBold',
+                      ),
+                    ),
+                  ),
+                ),
+                if (Blocs.sessionBloc.sessionQuiz.isNotEmpty &&
+                    Blocs.sessionBloc.sessionQuiz.any(
+                      (e) => e.categoryId == cat.id,
+                    ))
+                  Positioned(
+                    top: -8.0,
+                    right: -8.0,
+                    child: Container(
+                      height: 30.0,
+                      width: 30.0,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: wrongColor,
+                        boxShadow: shadow(),
+                      ),
+                      child: Center(
+                        child: Text(
+                          Blocs.sessionBloc.sessionQuiz
+                              .where((e) => e.categoryId == cat.id)
+                              .toList()
+                              .length
+                              .toString(),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );

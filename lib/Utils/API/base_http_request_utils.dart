@@ -17,7 +17,7 @@ class BaseHttpRequest {
   static final BaseHttpRequest instance = BaseHttpRequest._internal();
 
   static const String baseRequestUrl = 'http://91.98.199.84:3000/api/';
-  static const String baseFileRequestUrl = 'https://api.hanzaei.gold/donya/';
+  static const String baseFileRequestUrl = 'http://91.98.199.84:3000';
 
   late Dio dio;
 
