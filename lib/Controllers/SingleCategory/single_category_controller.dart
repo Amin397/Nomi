@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bestie/Blocs/blocs.dart';
+import 'package:bestie/Models/Answers/correct_answers_model.dart';
 import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
@@ -20,7 +21,7 @@ class SingleCategoryController extends GetxController {
 
   late CategoryModel category;
   List<CategoryQuestionsModel> questionList = [];
-  List<QuizSessionModel> quizSessionList = [];
+  List<CorrectAnswersModel> correctAnswers = [];
 
   @override
   void onInit() {
@@ -45,31 +46,30 @@ class SingleCategoryController extends GetxController {
     if (result is ApiResult && result.statusCode == 200) {
       questionList = CategoryQuestionsModel.listFromJson(result.body);
       for (var o in questionList) {
-        if(Blocs.sessionBloc.sessionQuiz.any((e)=>e.id == o.id)){
+        if (Blocs.sessionBloc.sessionQuiz.any((e) => e.id == o.id)) {
           o.isAdded(true);
         }
       }
 
-      ApiResult? result2 = await _composeService.getQuizLinks();
+      ApiResult? result2 = await _composeService.getCorrectAnswers();
       if (result2 is ApiResult && result2.statusCode == 200) {
-        quizSessionList = QuizSessionModel.listFromJson(result2.body);
-        for (final session in quizSessionList) {
-          session.correctAnswers?.forEach((questionId, correctAnswer) {
-            if(questionList.any((q)=>q.id == questionId)){
-              CategoryQuestionsModel? question = questionList.firstWhere(
-                    (q) => q.id == questionId,
-              );
-              questionList
-                  .singleWhere((e) => e.id == question.id)
-                  .options!
-                  .singleWhere((s) => s.option == correctAnswer)
-                  .isCorrect(true);
-            }
+        correctAnswers = CorrectAnswersModel.listFromJson(result2.body);
 
-          });
+        for (var o in questionList) {
+          if (correctAnswers.any((e) => e.questionId == o.id)) {
+            o.options!
+                .singleWhere(
+                  (e) =>
+                      e.option ==
+                      correctAnswers
+                          .singleWhere((e) => e.questionId == o.id)
+                          .selectedOption,
+                )
+                .isCorrect(true);
+          }
         }
-        isLoaded(true);
       }
+      isLoaded(true);
     }
   }
 
@@ -113,15 +113,19 @@ class SingleCategoryController extends GetxController {
     required String answer,
     required CategoryQuestionsModel question,
   }) async {
-    // ApiResult? result = await _composeService.changeCorrectAnswer(
-    //   questionModel: question,
-    //   answer: answer,
-    // );
-  }
-
-  Future<void> getCorrectAnswer({
-    required CategoryQuestionsModel question,
-  }) async {
-    // ApiResult? result = await _composeService.getCorrectAnswer();
+    showLoadingAlert();
+    ApiResult? result = await _composeService.changeCorrectAnswer(
+      questionModel: question,
+      answer: answer,
+    );
+    Get.back();
+    if (result is ApiResult && result.statusCode == 201) {
+      for (var o in question.options!) {
+        o.isCorrect(false);
+      }
+      question.options!.singleWhere((e) => e.option == answer).isCorrect(true);
+    } else {
+      showErrorSnackBar();
+    }
   }
 }

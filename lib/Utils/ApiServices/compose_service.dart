@@ -34,6 +34,16 @@ class ComposeService {
     );
   }
 
+  Future<ApiResult?> getCorrectAnswers() async {
+    return await _http.makeHttpRequest(
+      webController: WebController.answers,
+      webMethod: WebMethods.device,
+      type: 'get',
+      requestKey: 'getCorrectAnswers',
+      withToken: false,
+    );
+  }
+
   Future<ApiResult?> getQuizLinks() async {
     return await _http.makeHttpRequest(
       webController: WebController.quiz_links,
@@ -50,14 +60,19 @@ class ComposeService {
     required String answer,
   }) async {
     return await _http.makeHttpRequest(
-      webController: WebController.quiz_links,
+      webController: WebController.answers,
+      webMethod: WebMethods.device,
+
       type: 'post',
       body: {
-        "categoryId": questionModel.categoryId!,
-        "questionIds": [questionModel.id],
-        "correctAnswers": {questionModel.id: answer},
+        "answers": [
+          {
+            'questionId':questionModel.id,
+            'selectedOption':answer,
+          }
+        ],
       },
-      requestKey: 'getCategoryQuestions',
+      requestKey: 'changeCorrectAnswer',
       withToken: true,
     );
   }

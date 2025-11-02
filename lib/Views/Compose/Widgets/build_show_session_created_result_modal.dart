@@ -53,7 +53,7 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
               children: [
                 IconButton(
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: sessionToken));
+                    Clipboard.setData(ClipboardData(text: 'kn://open/#$sessionToken'));
                     closeAllSnackBars();
                     showSuccessSnackBar(body: 'Token Copied!');
                   },
@@ -63,7 +63,7 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
                 IconButton(
                   onPressed: () async{
                     SharePlus.instance.share(
-                        ShareParams(text: '#$sessionToken')
+                        ShareParams(text: 'kn://open/#$sessionToken')
                     );
                   },
                   icon: Icon(Icons.share_outlined, size: 35.0),

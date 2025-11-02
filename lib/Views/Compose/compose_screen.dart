@@ -95,7 +95,7 @@ class ComposeScreen extends GetView<ComposeController> {
                                 animationConfig(
                                   widget: Padding(
                                     padding: paddingSymmetricH10,
-                                    child: GridView.builder(
+                                    child: (controller.categoryList.isNotEmpty)?GridView.builder(
                                       gridDelegate:
                                           SliverGridDelegateWithFixedCrossAxisCount(
                                             crossAxisCount: 2,
@@ -114,37 +114,11 @@ class ComposeScreen extends GetView<ComposeController> {
                                               index: index,
                                             );
                                           },
-                                    ),
+                                    ):emptyListWidget(text: 'There is no category '),
                                   ),
                                   index: 5,
                                   isVertical: true,
                                 ),
-                                // animationConfig(
-                                //   widget: _buildTopCategory(
-                                //     value1: 'Cars',
-                                //     value2: 'Category',
-                                //   ),
-                                //   index: 4,
-                                //   isVertical: true,
-                                // ),
-                                // SizedBox(height: Get.height * .01),
-                                // animationConfig(
-                                //   widget: _buildTopCategory(
-                                //     value2: 'Category',
-                                //     value1: 'Category',
-                                //   ),
-                                //   index: 4,
-                                //   isVertical: true,
-                                // ),
-                                // SizedBox(height: Get.height * .01),
-                                // animationConfig(
-                                //   widget: _buildTopCategory(
-                                //     value1: 'Category',
-                                //     value2: 'Category',
-                                //   ),
-                                //   index: 4,
-                                //   isVertical: true,
-                                // ),
                                 SizedBox(height: Get.height * .15),
                               ],
                             ),

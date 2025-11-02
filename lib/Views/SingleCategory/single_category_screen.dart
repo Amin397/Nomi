@@ -231,19 +231,28 @@ class SingleCategoryScreen extends StatelessWidget {
                     child: Checkbox(
                       value: question.isAdded.value,
                       onChanged: (newValue) {
-                        if(question.isAdded.isTrue){
+                        if (question.isAdded.isTrue) {
                           question.isAdded.toggle();
                           Blocs.sessionBloc.removeQuiz(quiz: question);
-                        }else{
-                          question.isAdded.toggle();
-                          Blocs.sessionBloc.addQuiz(newQuiz: question);
+                        } else {
+                          if (question.options!.any(
+                            (e) => e.isCorrect.isTrue,
+                          )) {
+                            question.isAdded.toggle();
+                            Blocs.sessionBloc.addQuiz(newQuiz: question);
+                          } else {
+                            showErrorSnackBar(
+                              body:
+                                  'To select this question, you must specify the correct answer.',
+                            );
+                          }
                         }
                       },
                     ),
                   ),
                   Expanded(
-                    child: InkWell(
-                      onTap: (){
+                    child: GestureDetector(
+                      onTap: () {
                         question.isExpanded.toggle();
                       },
                       child: SizedBox(
@@ -263,8 +272,8 @@ class SingleCategoryScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: (){
+                  GestureDetector(
+                    onTap: () {
                       question.isExpanded.toggle();
                     },
                     child: Icon(
@@ -304,30 +313,32 @@ class SingleCategoryScreen extends StatelessWidget {
                             question: question,
                           );
                         },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: (answer.isCorrect.isTrue)
-                              ? BoxDecoration(
-                                  borderRadius: radiusAll6,
-                                  gradient: buttonGradiant(),
-                                )
-                              : BoxDecoration(
-                                  borderRadius: radiusAll6,
-                                  color: Colors.white,
+                        child: Obx(
+                          () => AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            decoration: (answer.isCorrect.isTrue)
+                                ? BoxDecoration(
+                                    borderRadius: radiusAll6,
+                                    gradient: buttonGradiant(),
+                                  )
+                                : BoxDecoration(
+                                    borderRadius: radiusAll6,
+                                    color: Colors.white,
+                                  ),
+                            margin: paddingAll4,
+                            child: Center(
+                              child: AutoSizeText(
+                                answer.option ?? '--',
+                                maxLines: 2,
+                                maxFontSize: 20.0,
+                                minFontSize: 10.0,
+                                style: TextStyle(
+                                  color: (answer.isCorrect.isTrue)
+                                      ? Colors.white
+                                      : lightTextColor,
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.normal,
                                 ),
-                          margin: paddingAll4,
-                          child: Center(
-                            child: AutoSizeText(
-                              answer.option ?? '--',
-                              maxLines: 2,
-                              maxFontSize: 20.0,
-                              minFontSize: 10.0,
-                              style: TextStyle(
-                                color: (answer.isCorrect.isTrue)
-                                    ? Colors.white
-                                    : lightTextColor,
-                                fontSize: 16.0,
-                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ),
