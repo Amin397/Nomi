@@ -3,6 +3,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/Inbox/inbox_controller.dart';
+import 'package:bestie/Models/Inbox/inbox_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -23,7 +24,7 @@ class InboxScreen extends GetView<InboxController> {
         width: Get.width,
         child: SafeArea(
           top: true,
-          child: Column(
+          child: RefreshIndicator(child: Column(
             children: [
               animationConfig(
                 widget: _buildSettingPart(),
@@ -66,70 +67,80 @@ class InboxScreen extends GetView<InboxController> {
                       Expanded(
                         child: SizedBox.expand(
                           child: Obx(
-                            () => (controller.isLoaded.isTrue)
+                                () => (controller.isLoaded.isTrue)
                                 ? Column(
-                                    children: [
-                                      Expanded(
-                                        child: SizedBox.expand(
-                                          child: ListView.builder(
-                                            itemCount: 15,
-                                            controller: controller.scrollController,
-                                            itemBuilder:
-                                                (
-                                                  BuildContext context,
-                                                  int index,
-                                                ) {
-                                                  return _buildInboxItem(
-                                                    index: index,
-                                                    title: 'Close Friend',
-                                                  );
-                                                },
-                                          ),
+                              children: [
+                                Expanded(
+                                  child: GetBuilder(
+                                    init: controller,
+                                    id: 'updateInbox',
+                                    builder: (ctx) {
+                                      return SizedBox.expand(
+                                        child: ListView.builder(
+                                          itemCount: controller.inboxList.length,
+                                          physics:
+                                          const BouncingScrollPhysics(),
+                                          controller: controller
+                                              .scrollController,
+                                          itemBuilder:
+                                              (
+                                              BuildContext context,
+                                              int index,
+                                              ) {
+                                            return _buildInboxItem(
+                                                index: index,
+                                                inbox:controller.inboxList[index]
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                AnimatedSwitcher(
+                                  duration: const Duration(
+                                    milliseconds: 200,
+                                  ),
+                                  transitionBuilder:
+                                      (child, animation) =>
+                                      ScaleTransition(
+                                        scale: animation,
+                                        child: FadeTransition(
+                                          opacity: animation,
+                                          child: child,
                                         ),
                                       ),
-                                      Obx(
-                                        () => AnimatedSwitcher(
-                                          duration: const Duration(
-                                            milliseconds: 300,
-                                          ),
-                                          transitionBuilder:
-                                              (child, animation) =>
-                                                  ScaleTransition(
-                                                    scale: animation,
-                                                    child: FadeTransition(
-                                                      opacity: animation,
-                                                      child: child,
-                                                    ),
-                                                  ),
-                                          child: controller.isLoadMore.isTrue
-                                              ? SizedBox(
-                                                  width: Get.width,
-                                                  height: Get.height * .05,
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Lottie.asset(
-                                                        loadMoreAnim,
-                                                      ),
-                                                      Text(
-                                                        'loading more ...',
-                                                        style: TextStyle(
-                                                          color: Colors
-                                                              .grey
-                                                              .shade600,
-                                                          fontSize: 12.0,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              : SizedBox(),
+                                  child: controller.isLoadMore.isTrue
+                                      ? SizedBox(
+                                    width: Get.width,
+                                    key: UniqueKey(),
+                                    height: Get.height * .05,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment
+                                          .center,
+                                      children: [
+                                        Lottie.asset(
+                                          loadMoreAnim,
                                         ),
-                                      ),
-                                    ],
+                                        Text(
+                                          'loading more ...',
+                                          style: TextStyle(
+                                            color: Colors
+                                                .grey
+                                                .shade600,
+                                            fontSize: 12.0,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   )
+                                      : SizedBox(
+                                    key: UniqueKey(),
+                                  ),
+                                ),
+                              ],
+                            )
                                 : apiLoading(),
                           ),
                         ),
@@ -140,7 +151,11 @@ class InboxScreen extends GetView<InboxController> {
                 ),
               ),
             ],
-          ),
+          ), onRefresh: ()async{
+            controller.isLoaded(false);
+            controller.page = 1;
+            controller.getAllInbox();
+          }),
         ),
       ),
     );
@@ -252,7 +267,7 @@ class InboxScreen extends GetView<InboxController> {
     );
   }
 
-  Widget _buildInboxItem({required String title, required int index}) {
+  Widget _buildInboxItem({required InboxModel inbox, required int index}) {
     return Dismissible(
       key: Key(index.toString()),
       direction: DismissDirection.endToStart,
@@ -325,7 +340,7 @@ class InboxScreen extends GetView<InboxController> {
                                       child: Material(
                                         type: MaterialType.transparency,
                                         child: AutoSizeText(
-                                          'Close Friends',
+                                          inbox.title??'',
                                           maxLines: 1,
                                           maxFontSize: 20.0,
                                           minFontSize: 10.0,
@@ -348,7 +363,7 @@ class InboxScreen extends GetView<InboxController> {
                                   child: Align(
                                     alignment: Alignment.topLeft,
                                     child: AutoSizeText(
-                                      '22.08.2025',
+                                      "#${inbox.token}",
                                       maxLines: 1,
                                       maxFontSize: 20.0,
                                       minFontSize: 10.0,

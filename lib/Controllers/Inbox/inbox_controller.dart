@@ -1,3 +1,4 @@
+import 'package:bestie/Models/Inbox/inbox_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/inbox_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
@@ -13,6 +14,7 @@ class InboxController extends GetxController {
 
 
 
+  List<InboxModel> inboxList = [];
   RxBool isLoaded = false.obs;
   RxBool isLoadMore = false.obs;
   int page = 1;
@@ -36,13 +38,18 @@ class InboxController extends GetxController {
 
 
   Future<void> getAllInbox()async{
-    ApiResult? result = await InboxService.getAllInbox(
+    ApiResult? result = await _inboxService.getAllInbox(
       page: page.toString(),
     );
 
     if(result is ApiResult && result.statusCode == 200){
+
+      inboxList = InboxModel.listFromJson(result.body!['data']);
+      hasNext = (page < result.body!['totalPages']);
+
       Future.delayed(const Duration(seconds: 2), () {
         if (page == 1 && !scrollController.hasListeners) {
+          print('AAAAAAAAAAAA');
           scrollController.addListener(_onScroll);
         }
       });
@@ -50,12 +57,9 @@ class InboxController extends GetxController {
     }
   }
 
-
-
-
   void _onScroll() {
     if (scrollController.position.pixels >=
-        scrollController.position.maxScrollExtent - 200 &&
+        scrollController.position.maxScrollExtent - 10 &&
         isLoadMore.isFalse &&
         hasNext) {
       loadMoreInboxes();
@@ -66,27 +70,20 @@ class InboxController extends GetxController {
   Future<void> loadMoreInboxes() async {
     page = page + 1;
     isLoadMore(true);
-    ApiResult? apiResult = await InboxService.getAllInbox(
+    ApiResult? apiResult = await _inboxService.getAllInbox(
       page: page.toString(),
     );
 
     if (apiResult is ApiResult && apiResult.statusCode == 200) {
 
-      // update(['customerList']);
+      hasNext = (page < apiResult.body!['totalPages']);
+      inboxList.addAll(InboxModel.listFromJson(apiResult.body!['data']));
+      update(['updateInbox']);
       isLoadMore(false);
     } else {
       showErrorSnackBar();
     }
   }
-
-
-
-
-
-
-
-
-
 
   Future<bool>? showDeleteConfirmAlert() async {
     return await showDialog(
