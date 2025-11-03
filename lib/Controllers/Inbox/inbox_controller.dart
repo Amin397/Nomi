@@ -94,15 +94,17 @@ class InboxController extends GetxController {
         false;
   }
 
-  void goToSingleInbox({required int index, required String title}) async {
-    Get.toNamed(
+  void goToSingleInbox({required int index, required InboxModel inbox}) async {
+    await Get.toNamed(
       NameRouts.singleInbox,
-      arguments: {'index': index, 'title': title},
+      arguments: {'index': index, 'inbox': inbox},
     );
+    closeKeyboard();
   }
 
-  void goToSetting() {
-    Get.toNamed(NameRouts.setting);
+  Future<void> goToSetting() async{
+    await Get.toNamed(NameRouts.setting);
+    closeKeyboard();
   }
 
   void onTabResumed() {}

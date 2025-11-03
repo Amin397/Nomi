@@ -3,6 +3,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleInbox/single_inbox_controller.dart';
+import 'package:bestie/Models/Inbox/inbox_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -21,11 +22,11 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
           context: context,
           removeTop: true,
           child: ListView.builder(
-            itemCount: 8,
+            itemCount: controller.inbox.answeredBy!.length,
             physics: const BouncingScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
-              return _buildInboxItem(index: index, title: 'Amin');
+              return _buildInboxItem(index: index, answerBy:controller.inbox.answeredBy![index]);
             },
           ),
         ),
@@ -36,7 +37,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
     );
   }
 
-  Widget _buildInboxItem({required String title, required int index}) {
+  Widget _buildInboxItem({required AnsweredBy answerBy, required int index}) {
     return GestureDetector(
       onTap: () {
         // controller.goToSingleInbox(index: index, title: 'Close Friends');
@@ -155,10 +156,11 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                                           alignment:
                                               Alignment.bottomLeft,
                                           child: AutoSizeText(
-                                            title,
+                                            answerBy.deviceId??'-',
                                             maxLines: 1,
                                             maxFontSize: 20.0,
                                             minFontSize: 10.0,
+                                            overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.black,

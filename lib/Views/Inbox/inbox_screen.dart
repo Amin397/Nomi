@@ -316,7 +316,7 @@ class InboxScreen extends GetView<InboxController> {
       },
       child: InkWell(
         onTap: () {
-          controller.goToSingleInbox(index: index, title: 'Close Friends');
+          controller.goToSingleInbox(index: index, inbox:inbox,);
         },
         child: Container(
           width: Get.width,

@@ -51,7 +51,7 @@ class SingleInboxScreen extends StatelessWidget {
                           tag: 'inboxTitle-${controller.index}',
                           child: Material(
                             type: MaterialType.transparency,
-                            child: buildTitle(title: controller.title),
+                            child: buildTitle(title: controller.inbox.title??''),
                           ),
                         ),
                         SizedBox(height: Get.height * .01),

@@ -27,16 +27,17 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
             ),
             SizedBox(height: 12.0),
             animationConfig(
-              widget: _buildChartPart(text:'favoriteColor'.tr),
-              index: 3,
-              isVertical: true,
-            ),
-            SizedBox(height: 12.0),
-            animationConfig(
               widget: _buildShareResult(),
               index: 4,
               isVertical: true,
             ),
+            SizedBox(height: 12.0),
+            animationConfig(
+              widget: _buildChartPart(text: 'favoriteColor'.tr),
+              index: 3,
+              isVertical: true,
+            ),
+
             SizedBox(height: 12.0),
             animationConfig(
               widget: _buildChartPart(text: 'myWeight'.tr),
@@ -55,7 +56,10 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
       height: Get.height * .14,
       child: Row(
         children: [
-          _buildReviewItem(title: 'answeredYet'.tr, value: '9'),
+          _buildReviewItem(
+            title: 'answeredYet'.tr,
+            value: controller.inbox.totalParticipants.toString(),
+          ),
           SizedBox(width: Get.width * .05),
           _buildReviewItem(title: 'overallCorrectAnswers'.tr, value: '44%'),
         ],

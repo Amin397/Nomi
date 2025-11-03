@@ -17,23 +17,30 @@ Widget buildTitle({required String title, Alignment? align, Widget? icon}) {
     // height: Get.height * .04,
     child: Align(
       alignment: (align is Alignment) ? align : Alignment.centerRight,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          icon ?? SizedBox(),
-          if (icon is Widget) SizedBox(width: Get.width * .02),
-          AutoSizeText(
-            title,
-            maxLines: 1,
-            maxFontSize: 60.0,
-            minFontSize: 12.0,
-            style: TextStyle(
-              color: mainTextColor,
-              fontSize: 45.0,
-              fontFamily: 'sfBold',
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            icon ?? SizedBox(),
+            if (icon is Widget) SizedBox(width: Get.width * .02),
+            SizedBox(
+              width: Get.width,
+              child: AutoSizeText(
+                title,
+                maxLines: 2,
+                maxFontSize: 60.0,
+                minFontSize: 10.0,
+                style: TextStyle(
+                  color: mainTextColor,
+                  fontSize: 45.0,
+                  fontFamily: 'sfBold',
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

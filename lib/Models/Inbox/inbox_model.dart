@@ -5,7 +5,7 @@ class InboxModel {
   List<String>? questionIds;
   List<CorrectAnswer>? correctAnswers;
   int? totalParticipants;
-  List<dynamic>? answeredBy;
+  List<AnsweredBy>? answeredBy;
 
   InboxModel({
     this.quizLinkId,
@@ -32,10 +32,28 @@ class InboxModel {
         : List<CorrectAnswer>.from(
             json["correctAnswers"]!.map((x) => CorrectAnswer.fromJson(x)),
           ),
-    totalParticipants: json["totalParticipants"],
+    totalParticipants: json["totalParticipants"]??0,
     answeredBy: json["answeredBy"] == null
         ? []
-        : List<dynamic>.from(json["answeredBy"]!.map((x) => x)),
+        : List<AnsweredBy>.from(
+            json["answeredBy"]!.map((x) => AnsweredBy.fromJson(x)),
+          ),
+  );
+}
+
+class AnsweredBy {
+  String? deviceId;
+  List<CorrectAnswer>? answers;
+
+  AnsweredBy({this.deviceId, this.answers});
+
+  factory AnsweredBy.fromJson(Map<String, dynamic> json) => AnsweredBy(
+    deviceId: json["deviceId"],
+    answers: json["answers"] == null
+        ? []
+        : List<CorrectAnswer>.from(
+            json["answers"]!.map((x) => CorrectAnswer.fromJson(x)),
+          ),
   );
 }
 

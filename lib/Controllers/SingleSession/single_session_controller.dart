@@ -36,12 +36,10 @@ class SingleSessionController extends GetxController {
         answers: answersList,
       );
       Get.back();
-      if(result is ApiResult && result.statusCode == 201){
-        Get.back(result: true);
-        Future.delayed(const Duration(seconds: 2) , (){
-          showSuccessSnackBar(body: result.body!['message']);
-        });
-      }else if(result!.statusCode == 400){
+      if (result is ApiResult && result.statusCode == 201) {
+        Get.back();
+        showSuccessSnackBar(body: result.body!['message']);
+      } else if (result!.statusCode == 400) {
         showErrorSnackBar(body: result.body['message']);
       }
     } else {

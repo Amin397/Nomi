@@ -1,3 +1,4 @@
+import 'package:bestie/Models/Inbox/inbox_model.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,7 +8,7 @@ class SingleInboxController extends GetxController{
 
   RxBool isAnswer = true.obs;
   late int index;
-  late String title;
+  late InboxModel inbox;
 
 
   final List<ChartData> chartData = [
@@ -30,7 +31,7 @@ class SingleInboxController extends GetxController{
 
   Future<void> initData()async{
     index = Get.arguments['index'];
-    title = Get.arguments['title'];
+    inbox = Get.arguments['inbox'];
   }
 
   void shareAll() {}
