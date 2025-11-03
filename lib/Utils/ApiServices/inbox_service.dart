@@ -1,3 +1,4 @@
+import 'package:bestie/Controllers/SingleSession/single_session_controller.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/API/base_http_request_utils.dart';
@@ -17,6 +18,35 @@ class InboxService {
       queryParameters: {'page': page, 'perPage': '6'},
       requestKey: 'getAllInbox',
       withToken: true,
+    );
+  }
+
+
+  Future<ApiResult?> submitAnswers({required String quizToken , required List<YourAnswers> answers}) async {
+    return await _http.makeHttpRequest(
+      webController: WebController.answers,
+      webMethod: WebMethods.public,
+      type: 'post',
+      body: {
+        'token':quizToken,
+        'answers':answers.map((e)=>{
+          'questionId':e.questionId,
+          'selectedOption':e.answer,
+        }).toList()
+      },
+      withToken: true,
+      requestKey: 'submitAnswers',
+    );
+  }
+
+  Future<ApiResult?> openSession({required String token}) async {
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      webMethod: WebMethods.public,
+      type: 'get',
+      pathVariable: token,
+      withToken: true,
+      requestKey: 'getSessionByToken',
     );
   }
 }

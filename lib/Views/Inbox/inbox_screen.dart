@@ -17,6 +17,8 @@ class InboxScreen extends GetView<InboxController> {
 
   @override
   Widget build(BuildContext context) {
+
+
     return Scaffold(
       body: Container(
         padding: paddingAll16,
@@ -50,7 +52,7 @@ class InboxScreen extends GetView<InboxController> {
               SizedBox(height: Get.height * .02),
               Expanded(
                 child: SizedBox.expand(
-                  child: Column(
+                  child: Obx(()=>Column(
                     children: [
                       animationConfig(
                         widget: _buildButton(),
@@ -64,6 +66,19 @@ class InboxScreen extends GetView<InboxController> {
                         isVertical: true,
                       ),
                       SizedBox(height: Get.height * .01),
+                      Visibility(
+                        visible: controller.hasError.value,
+                        child: Align(
+                          alignment: AlignmentGeometry.centerLeft,
+                          child: Text(
+                            controller.errorText.value,
+                            style: TextStyle(
+                              color: redColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if(controller.hasError.isTrue)SizedBox(height: Get.height * .01),
                       Expanded(
                         child: SizedBox.expand(
                           child: Obx(
@@ -147,7 +162,7 @@ class InboxScreen extends GetView<InboxController> {
                       ),
                       SizedBox(height: Get.height * .1),
                     ],
-                  ),
+                  ),),
                 ),
               ),
             ],
@@ -192,52 +207,57 @@ class InboxScreen extends GetView<InboxController> {
     return SizedBox(
       width: Get.width,
       height: Get.height * .08,
-      child: Stack(
-        children: [
-          Container(
-            width: Get.width,
-            height: Get.height * .08,
-            decoration: BoxDecoration(
-              gradient: buttonGradiant(),
-              boxShadow: shadow(),
-              borderRadius: radiusAll8,
+      child: InkWell(
+        onTap: (){
+          controller.answerNewQuestion();
+        },
+        child: Stack(
+          children: [
+            Container(
+              width: Get.width,
+              height: Get.height * .08,
+              decoration: BoxDecoration(
+                gradient: buttonGradiant(),
+                boxShadow: shadow(),
+                borderRadius: radiusAll8,
+              ),
             ),
-          ),
-          DottedBorder(
-            options: RoundedRectDottedBorderOptions(
-              dashPattern: [12, 10],
-              color: Colors.white,
-              strokeWidth: 4,
-              radius: Radius.circular(6.0),
-              strokeCap: StrokeCap.round,
-            ),
-            child: Container(
-              margin: paddingAll6,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: paddingSymmetricH8,
-                      height: double.maxFinite,
-                      width: double.maxFinite,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: AutoSizeText(
-                          'inboxButtonText'.tr,
-                          maxLines: 3,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(color: Colors.white, fontSize: 15.0),
+            DottedBorder(
+              options: RoundedRectDottedBorderOptions(
+                dashPattern: [12, 10],
+                color: Colors.white,
+                strokeWidth: 4,
+                radius: Radius.circular(6.0),
+                strokeCap: StrokeCap.round,
+              ),
+              child: Container(
+                margin: paddingAll6,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: paddingSymmetricH8,
+                        height: double.maxFinite,
+                        width: double.maxFinite,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: AutoSizeText(
+                            'inboxButtonText'.tr,
+                            maxLines: 3,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(color: Colors.white, fontSize: 15.0),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Icon(Icons.add_rounded, color: Colors.white, size: 40.0),
-                ],
+                    Icon(Icons.add_rounded, color: Colors.white, size: 40.0),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -257,11 +277,16 @@ class InboxScreen extends GetView<InboxController> {
         color: Colors.white10,
       ),
       padding: paddingSymmetricH16,
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: AutoSizeText(
-          'inboxSearchHint'.tr,
-          style: TextStyle(color: Colors.blueGrey, fontSize: 16),
+      child: Center(
+        child: myTextField(
+          controller: controller.quizTokenTextController,
+          hint: 'inboxSearchHint'.tr,
+          textStyle: TextStyle(),
+          formatter: [],
+          onChange: (text){
+            controller.validateSessionCode(
+            );
+          }
         ),
       ),
     );

@@ -61,13 +61,15 @@ class CategoryQuestionsModel {
 class OptionModel{
   String? option;
   RxBool isCorrect;
+  RxBool? isYourAnswer;
 
-  OptionModel({required this.option, required this.isCorrect});
+  OptionModel({required this.option, required this.isCorrect , this.isYourAnswer});
 
 
   factory OptionModel.fromJson(String data) =>
       OptionModel(
         option: data,
         isCorrect: false.obs,
+        isYourAnswer: false.obs,
       );
 }

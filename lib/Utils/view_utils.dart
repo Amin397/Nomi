@@ -22,16 +22,20 @@ Widget myTextField({
   TextAlign textAlign = TextAlign.left,
   TextInputAction inputAction = TextInputAction.done,
   TextInputType inputType = TextInputType.text,
+  required List<TextInputFormatter>? formatter,
 }) {
   return TextField(
     controller: controller,
     textAlign: textAlign,
     keyboardType: inputType,
+    onChanged: onChange,
     textInputAction: inputAction,
     // textAlignVertical: TextAlignVertical.center, // عمودی وسط
+    inputFormatters: formatter,
     decoration: InputDecoration(
       hintText: hint,
-      border: InputBorder.none, // بدون بردر
+      border: InputBorder.none,
+      // بدون بردر
       enabledBorder: InputBorder.none,
       focusedBorder: InputBorder.none,
       disabledBorder: InputBorder.none,
@@ -41,14 +45,9 @@ Widget myTextField({
   );
 }
 
-
-Gradient buttonGradiant(){
+Gradient buttonGradiant() {
   return LinearGradient(
-    colors: [
-      Color(0XFF03A8FF),
-      Color(0XFF039DFE),
-      Color(0XFF005CFB),
-    ],
+    colors: [Color(0XFF03A8FF), Color(0XFF039DFE), Color(0XFF005CFB)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     stops: [0.0, 0.0, 1.0],
@@ -60,7 +59,7 @@ Widget emptyListWidget({required String text}) {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Lottie.asset(emptyAnim , height: 100.0),
+        Lottie.asset(emptyAnim, height: 100.0),
         Text(
           text,
           style: TextStyle(
@@ -95,21 +94,14 @@ void showSuccessSnackBar({required String body}) {
     forwardAnimationCurve: Curves.easeOutBack,
     animationDuration: const Duration(milliseconds: 350),
     messageText: Text(
-      body ,
+      body,
       textAlign: TextAlign.left,
-      style: const TextStyle(
-        fontSize: 16,
-        color: Colors.white,
-        height: 1.4,
-      ),
+      style: const TextStyle(fontSize: 16, color: Colors.white, height: 1.4),
     ),
   );
 }
 
-
-void showErrorSnakeBarTop({
-  required String body,
-}) async {
+void showErrorSnakeBarTop({required String body}) async {
   Get.snackbar(
     'متاسفیم...',
     body,
@@ -133,9 +125,7 @@ void showErrorSnakeBarTop({
   );
 }
 
-void showSuccessSnakeBarTop({
-  required String body,
-}) async {
+void showSuccessSnakeBarTop({required String body}) async {
   Get.snackbar(
     'Thank You ',
     body,
@@ -146,9 +136,7 @@ void showSuccessSnakeBarTop({
     colorText: Colors.black,
     animationDuration: const Duration(milliseconds: 800),
     duration: const Duration(seconds: 4),
-    icon: Lottie.asset(
-      'assets/anims/success.json',
-    ),
+    icon: Lottie.asset('assets/anims/success.json'),
     leftBarIndicatorColor: Colors.green.shade800,
     barBlur: 3.0,
     borderRadius: 10.0,
@@ -157,9 +145,6 @@ void showSuccessSnakeBarTop({
     // borderColor: Colors.green,
   );
 }
-
-
-
 
 void showErrorSnackBar({String? body}) {
   Get.snackbar(
@@ -179,11 +164,7 @@ void showErrorSnackBar({String? body}) {
     messageText: Text(
       body ?? 'Something Went Wrong',
       textAlign: TextAlign.left,
-      style: const TextStyle(
-        fontSize: 16,
-        color: Colors.black,
-        height: 1.4,
-      ),
+      style: const TextStyle(fontSize: 16, color: Colors.black, height: 1.4),
     ),
   );
 }

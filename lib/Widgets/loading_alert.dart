@@ -42,7 +42,7 @@ class LoadingAlertWidget extends StatelessWidget {
                         }
                         Get.back();
                       },
-                      text: 'لغو',
+                      text: 'Cancel',
                       fill: true,
                       width: Get.width * .5,
                       height: Get.height * .04,

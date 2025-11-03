@@ -12,4 +12,6 @@ Color accentColor = const Color(0xFF0288FA);
 Color wrongBgColor = const Color(0xFFFFE8E7);
 Color wrongColor = const Color(0xFFFF7474);
 Color redColor = Colors.red.shade800;
+Color greenColor = const Color(0XFF3ACD3F);
+
 

@@ -5,4 +5,5 @@ enum WebMethods {
   inbox,
   category,
   device,
+  public,
 }

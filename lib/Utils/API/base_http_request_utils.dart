@@ -216,6 +216,15 @@ class BaseHttpRequest {
 
         print('[RESPONSE] : ${response.data}');
         _cancelTokens.remove(key);
+
+        // ✅ اگر statusCode = 400 بود، داده‌ی API رو مستقیم برگردون
+        if (response.statusCode == 400) {
+          return ApiResult(
+            statusCode: response.statusCode,
+            body: response.data,
+          );
+        }
+
         return ApiResult(
           statusCode: response.statusCode,
           body: response.data,
@@ -232,6 +241,14 @@ class BaseHttpRequest {
           continue;
         }
 
+        // ✅ در صورتی که خطای 400 از سمت سرور باشه
+        if (e.response?.statusCode == 400) {
+          return ApiResult(
+            statusCode: 400,
+            body: e.response?.data,
+          );
+        }
+
         return ApiResult(
           statusCode: e.response?.statusCode ?? 500,
           body: {'message': e.message ?? 'خطا در ارتباط با سرور'},
@@ -240,6 +257,7 @@ class BaseHttpRequest {
     }
     return null;
   }
+
 
   Future<ApiResult?> makeFileHttpRequest({
     required WebController webController,

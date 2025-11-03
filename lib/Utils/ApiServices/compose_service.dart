@@ -95,7 +95,6 @@ class ComposeService {
       body: {
         "title": sessionTitle,
         'questionIds':Blocs.sessionBloc.sessionQuiz.map((e)=>e.id).toList(),
-        'correctAnswers':correctAnswers
       },
       requestKey: 'createQuizLink',
       withToken: true,

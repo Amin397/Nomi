@@ -155,6 +155,7 @@ class ComposeScreen extends GetView<ComposeController> {
           controller: controller.sessionTitleTextController,
           hint: 'sessionNameText'.tr,
           textStyle: TextStyle(),
+          formatter: []
         ),
       ),
     );

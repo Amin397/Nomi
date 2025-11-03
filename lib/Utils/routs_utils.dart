@@ -9,6 +9,7 @@ import 'package:bestie/Views/Setting/setting_screen.dart';
 import 'package:bestie/Views/SingleCategory/single_category_screen.dart';
 import 'package:bestie/Views/SingleFriend/single_friend_screen.dart';
 import 'package:bestie/Views/SingleInbox/single_inbox_screen.dart';
+import 'package:bestie/Views/SingleSession/single_session_screen.dart';
 import 'package:bestie/Views/Splash/splash_screen.dart';
 import 'package:get/get.dart';
 
@@ -24,6 +25,7 @@ class NameRouts{
   static const String singleCategory = '/singleCategory';
   static const String createOwnQuestion = '/createOwnQuestion';
   static const String setting = '/setting';
+  static const String singleSession = '/singleSession';
 }
 
 class PageRout {
@@ -87,6 +89,12 @@ class PageRout {
     GetPage(
         name: NameRouts.setting,
         page: () => SettingScreen(),
+        transition: Transition.downToUp,
+        transitionDuration: const Duration(milliseconds: 350)
+    ),
+    GetPage(
+        name: NameRouts.singleSession,
+        page: () => SingleSessionScreen(),
         transition: Transition.downToUp,
         transitionDuration: const Duration(milliseconds: 350)
     ),
