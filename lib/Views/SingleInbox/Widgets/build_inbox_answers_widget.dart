@@ -26,7 +26,10 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
             physics: const BouncingScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
-              return _buildInboxItem(index: index, answerBy:controller.inbox.answeredBy![index]);
+              return _buildInboxItem(
+                index: index,
+                answerBy: controller.inbox.answeredBy![index],
+              );
             },
           ),
         ),
@@ -40,112 +43,106 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
   Widget _buildInboxItem({required AnsweredBy answerBy, required int index}) {
     return GestureDetector(
       onTap: () {
-        controller.goToSingleParticipants(participant:answerBy.deviceId!);
+        controller.goToSingleParticipants(participant: answerBy.deviceId!);
       },
       child: InkWell(
-              onTap: () {
-                controller.goToSingleParticipants(participant: answerBy.deviceId!,);
-              },
-              highlightColor: Colors.transparent,
-              splashColor: Colors.transparent,
-              child: Container(
-                width: Get.width,
-                height: Get.height * .08,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: radiusAll12,
-                ),
-                margin: EdgeInsets.only(bottom: Get.height * .01),
-                padding: paddingSymmetricH8,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: double.maxFinite,
-                        width: double.maxFinite,
-                        child: Row(
-                          children: [
-                            Container(
-                              width: Get.height * .05,
-                              height: Get.height * .05,
-                              decoration: BoxDecoration(
-                                borderRadius: radiusAll8,
-                                border: Border.all(
-                                  color: lightTextColor,
-                                  width: .7,
-                                ),
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset(chatIcon, height: 23.0),
-                              ),
-                            ),
-                            SizedBox(width: Get.width * .03),
-                            Expanded(
-                              child: SizedBox(
-                                height: double.maxFinite,
-                                width: double.maxFinite,
-                                child: Column(
-                                  children: [
-                                    Flexible(
-                                      flex: 1,
-                                      child: SizedBox(
-                                        height: double.maxFinite,
-                                        width: double.maxFinite,
-                                        child: Align(
-                                          alignment:
-                                              Alignment.bottomLeft,
-                                          child: AutoSizeText(
-                                            answerBy.deviceId??'-',
-                                            maxLines: 1,
-                                            maxFontSize: 20.0,
-                                            minFontSize: 10.0,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black,
-                                              fontSize: 16.0,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      flex: 1,
-                                      child: SizedBox(
-                                        height: double.maxFinite,
-                                        width: double.maxFinite,
-                                        child: Align(
-                                          alignment: Alignment.topLeft,
-                                          child: AutoSizeText(
-                                            '--',
-                                            maxLines: 1,
-                                            maxFontSize: 20.0,
-                                            minFontSize: 10.0,
-                                            style: TextStyle(
-                                              color: lightTextColor,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
+        onTap: () {
+          controller.goToSingleParticipants(participant: answerBy.deviceId!);
+        },
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
+        child: Container(
+          width: Get.width,
+          height: Get.height * .08,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: radiusAll12,
+          ),
+          margin: EdgeInsets.only(bottom: Get.height * .01),
+          padding: paddingSymmetricH8,
+          child: Row(
+            children: [
+              Expanded(
+                child: SizedBox(
+                  height: double.maxFinite,
+                  width: double.maxFinite,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: Get.height * .05,
+                        height: Get.height * .05,
+                        decoration: BoxDecoration(
+                          borderRadius: radiusAll8,
+                          border: Border.all(color: lightTextColor, width: .7),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(chatIcon, height: 23.0),
                         ),
                       ),
-                    ),
-                    SizedBox(width: Get.width * .02),
-                    Icon(
-                      Icons.arrow_forward_rounded,
-                      color: lightTextColor,
-                      size: 20.0,
-                    ),
-                  ],
+                      SizedBox(width: Get.width * .03),
+                      Expanded(
+                        child: SizedBox(
+                          height: double.maxFinite,
+                          width: double.maxFinite,
+                          child: Column(
+                            children: [
+                              Flexible(
+                                flex: 1,
+                                child: SizedBox(
+                                  height: double.maxFinite,
+                                  width: double.maxFinite,
+                                  child: Align(
+                                    alignment: Alignment.bottomLeft,
+                                    child: AutoSizeText(
+                                      answerBy.deviceId ?? '-',
+                                      maxLines: 1,
+                                      maxFontSize: 20.0,
+                                      minFontSize: 10.0,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 16.0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Flexible(
+                                flex: 1,
+                                child: SizedBox(
+                                  height: double.maxFinite,
+                                  width: double.maxFinite,
+                                  child: Align(
+                                    alignment: Alignment.topLeft,
+                                    child: AutoSizeText(
+                                      '${answerBy.lastAnswerAt!.year}-${answerBy.lastAnswerAt!.day}-${answerBy.lastAnswerAt!.month}',
+                                      maxLines: 1,
+                                      maxFontSize: 20.0,
+                                      minFontSize: 10.0,
+                                      style: TextStyle(color: lightTextColor),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+              SizedBox(width: Get.width * .02),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: lightTextColor,
+                size: 20.0,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

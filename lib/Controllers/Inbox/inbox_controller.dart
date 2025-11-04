@@ -48,7 +48,6 @@ class InboxController extends GetxController {
 
       Future.delayed(const Duration(seconds: 2), () {
         if (page == 1 && !scrollController.hasListeners) {
-          print('AAAAAAAAAAAA');
           scrollController.addListener(_onScroll);
         }
       });
@@ -150,6 +149,20 @@ class InboxController extends GetxController {
       return;
     } else {
       hasError(false);
+    }
+  }
+
+  Future<bool> deleteQuizLink({required InboxModel inbox}) async{
+    showLoadingAlert();
+    ApiResult? result = await _inboxService.deleteQuizLink(token:inbox.token!);
+
+    Get.back();
+
+    if(result is ApiResult && result.statusCode == 200){
+
+      return true;
+    }else{
+      return false;
     }
   }
 }

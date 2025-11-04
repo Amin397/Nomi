@@ -1,3 +1,5 @@
+import 'package:bestie/Models/Question/category_questions_model.dart';
+
 class SingleParticipantModel {
   String? quizLinkId;
   String? token;
@@ -5,7 +7,7 @@ class SingleParticipantModel {
   String? participantDeviceId;
   int? totalQuestions;
   int? correctCount;
-  List<ParticipantQuestion>? questions;
+  List<Question>? questions;
 
   SingleParticipantModel({
     this.quizLinkId,
@@ -24,28 +26,61 @@ class SingleParticipantModel {
     participantDeviceId: json["participantDeviceId"],
     totalQuestions: json["totalQuestions"],
     correctCount: json["correctCount"],
-    questions: json["questions"] == null ? [] : List<ParticipantQuestion>.from(json["questions"]!.map((x) => ParticipantQuestion.fromJson(x))),
+    questions: json["questions"] == null ? [] : List<Question>.from(json["questions"]!.map((x) => Question.fromJson(x))),
   );
 }
 
-class ParticipantQuestion {
+class Question {
   String? questionId;
   String? selectedOption;
   String? correctAnswer;
   bool? isCorrect;
+  QuestionFullInfo? questionFullInfo;
 
-  ParticipantQuestion({
+  Question({
     this.questionId,
     this.selectedOption,
     this.correctAnswer,
     this.isCorrect,
+    this.questionFullInfo,
   });
 
-  factory ParticipantQuestion.fromJson(Map<String, dynamic> json) => ParticipantQuestion(
+  factory Question.fromJson(Map<String, dynamic> json) => Question(
     questionId: json["questionId"],
     selectedOption: json["selectedOption"],
     correctAnswer: json["correctAnswer"],
     isCorrect: json["isCorrect"],
+    questionFullInfo: json["questionFullInfo"] == null ? null : QuestionFullInfo.fromJson(json["questionFullInfo"]),
   );
 
+}
+
+class QuestionFullInfo {
+  String? id;
+  String? categoryId;
+  String? questionText;
+  List<OptionModel>? options;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  int? v;
+
+  QuestionFullInfo({
+    this.id,
+    this.categoryId,
+    this.questionText,
+    this.options,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
+
+  factory QuestionFullInfo.fromJson(Map<String, dynamic> json) => QuestionFullInfo(
+    id: json["_id"],
+    categoryId: json["categoryId"],
+    questionText: json["questionText"],
+    options: json["options"] == null ? [] : List<OptionModel>.from(json["options"]!.map((x) => OptionModel.fromJson(x))),
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    v: json["__v"],
+  );
 }

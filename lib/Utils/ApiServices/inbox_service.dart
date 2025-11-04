@@ -63,4 +63,14 @@ class InboxService {
       requestKey: 'getSessionByToken',
     );
   }
+
+  Future<ApiResult?> deleteQuizLink({required String token}) async {
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      type: 'delete',
+      pathVariable: token,
+      requestKey: 'deleteQuizLinks',
+      withToken: true,
+    );
+  }
 }
