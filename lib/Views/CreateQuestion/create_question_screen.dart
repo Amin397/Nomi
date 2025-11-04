@@ -65,7 +65,9 @@ class CreateQuestionScreen extends StatelessWidget {
                         icon: infoIcon,
                       ),
                       buildButton(
-                        func: () {},
+                        func: () {
+                          controller.createQuestion();
+                        },
                         text: 'Save',
                         margin: EdgeInsets.zero,
                         hasShadow: true,
@@ -224,53 +226,47 @@ class CreateQuestionScreen extends StatelessWidget {
         width: Get.width * .06,
         height: Get.height * .06,
         margin: paddingSymmetricV4,
-        child: Obx(
-          () => Row(
-            children: [
-              RadioGroup(
-                onChanged: (newValue) {
-                  controller.radioGroupValue(newValue);
-                },
-                groupValue: controller.radioGroupValue.value,
-                child: Radio(value: answer.id),
-              ),
-              Expanded(
-                child: Container(
-                  width: Get.width,
-                  height: Get.height * .06,
-                  decoration: BoxDecoration(
-                    borderRadius: radiusAll10,
-                    boxShadow: [
-                      BoxShadow(color: accentColor.withOpacity(.3)),
-                      BoxShadow(
-                        color: Colors.white,
-                        blurRadius: 6,
-                        spreadRadius: -1,
-                      ),
-                    ],
-                    color: Colors.white10,
-                  ),
-                  padding: paddingSymmetricH16,
-                  child: Align(
-                    alignment: AlignmentGeometry.centerLeft,
-                    child: AutoSizeText(
-                      'answer ${answer.id}',
-                      style: TextStyle(
-                        color: Colors.blueGrey.withOpacity(.6),
-                        fontSize: 16,
-                      ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                width: Get.width,
+                height: Get.height * .06,
+                decoration: BoxDecoration(
+                  borderRadius: radiusAll10,
+                  boxShadow: [
+                    BoxShadow(color: accentColor.withOpacity(.3)),
+                    BoxShadow(
+                      color: Colors.white,
+                      blurRadius: 6,
+                      spreadRadius: -1,
+                    ),
+                  ],
+                  color: Colors.white10,
+                ),
+                padding: paddingSymmetricH16,
+                child: Align(
+                  alignment: AlignmentGeometry.centerLeft,
+                  child: Center(
+                    child: myTextField(
+                        controller: answer.answerText,
+                        hint: 'answer ${answer.id}',
+                        textStyle: TextStyle(),
+                        formatter: [],
+                        onChange: (text){
+                        }
                     ),
                   ),
                 ),
               ),
-              IconButton(
-                onPressed: () {
-                  controller.deleteItem(answer:answer);
-                },
-                icon: Icon(Icons.delete_forever, color: redColor),
-              ),
-            ],
-          ),
+            ),
+            IconButton(
+              onPressed: () {
+                controller.deleteItem(answer:answer);
+              },
+              icon: Icon(Icons.delete_forever, color: redColor),
+            ),
+          ],
         ),
       );
     }

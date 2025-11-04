@@ -91,7 +91,15 @@ class SingleCategoryController extends GetxController {
 
   Future<void> goToCreateOwnQuestion() async {
     // if (Blocs.infoBlock.info is InitModel && Blocs.infoBlock.info!.device!.isSubscribed!) {
-      Get.toNamed(NameRouts.createQuestion);
+      var wasReload = await Get.toNamed(NameRouts.createQuestion , arguments: {
+        'categoryId':category.id,
+      });
+
+      if(wasReload is bool){
+        isLoaded(false);
+        questionList.clear();
+        getQuestions();
+      }
     // } else {
     //   showErrorSnackBar(
     //     body: 'You must buy premium account to create your own question',
