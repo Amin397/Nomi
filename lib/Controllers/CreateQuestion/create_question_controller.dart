@@ -5,6 +5,9 @@ import 'package:get/get.dart';
 class CreateQuestionController extends GetxController {
   RxInt radioGroupValue = 0.obs;
 
+
+  TextEditingController quizTitleTextController = TextEditingController();
+
   List<CreateAnswerModel> answersList = [
     CreateAnswerModel(id: 0, answerText: TextEditingController()),
   ];

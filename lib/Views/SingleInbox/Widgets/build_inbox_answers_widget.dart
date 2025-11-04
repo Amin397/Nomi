@@ -40,72 +40,11 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
   Widget _buildInboxItem({required AnsweredBy answerBy, required int index}) {
     return GestureDetector(
       onTap: () {
-        // controller.goToSingleInbox(index: index, title: 'Close Friends');
+        controller.goToSingleParticipants(participant:answerBy.deviceId!);
       },
-      child: (index == 2)
-          ? Container(
-              margin: paddingSymmetricV8,
-              width: Get.width,
-              height: Get.height * .08,
-              child: Stack(
-                children: [
-                  Container(
-                    width: Get.width,
-                    height: Get.height * .08,
-                    decoration: BoxDecoration(
-                      gradient: buttonGradiant(),
-                      boxShadow: shadow(),
-                      borderRadius: radiusAll8,
-                    ),
-                  ),
-                  DottedBorder(
-                    options: RoundedRectDottedBorderOptions(
-                      dashPattern: [12, 10],
-                      color: Colors.white,
-                      strokeWidth: 4,
-                      radius: Radius.circular(6.0),
-                      strokeCap: StrokeCap.round,
-                    ),
-                    child: Container(
-                      margin: paddingAll6,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              padding: paddingSymmetricH8,
-                              height: double.maxFinite,
-                              width: double.maxFinite,
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: AutoSizeText(
-                                  'singleInboxButtonText'.tr,
-                                  maxLines: 3,
-                                  maxFontSize: 20.0,
-                                  minFontSize: 10.0,
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 15.0,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          SvgPicture.asset(
-                            shareIcon,
-                            height: 35.0,
-                            width: 35.0,
-                          ),
-                          SizedBox(width: Get.width * .025),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : InkWell(
+      child: InkWell(
               onTap: () {
-                controller.goToSingleClose();
+                controller.goToSingleParticipants(participant: answerBy.deviceId!,);
               },
               highlightColor: Colors.transparent,
               splashColor: Colors.transparent,
@@ -178,7 +117,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
                                         child: Align(
                                           alignment: Alignment.topLeft,
                                           child: AutoSizeText(
-                                            '22.08.2025',
+                                            '--',
                                             maxLines: 1,
                                             maxFontSize: 20.0,
                                             minFontSize: 10.0,

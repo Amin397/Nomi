@@ -15,12 +15,12 @@ class InboxController extends GetxController {
 
   List<InboxModel> inboxList = [];
   RxBool isLoaded = false.obs;
-  RxBool isLoadMore = false.obs;
 
   InboxSessionModel? sessionModel;
   RxBool hasError = false.obs;
   RxString errorText = ''.obs;
 
+  RxBool isLoadMore = false.obs;
   int page = 1;
   bool hasNext = false;
 

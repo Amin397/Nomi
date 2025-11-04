@@ -6,9 +6,7 @@ import 'package:bestie/Utils/API/web_controllers.dart';
 import 'package:bestie/Utils/API/web_methods.dart';
 
 class InboxService {
-
   final BaseHttpRequest _http = BaseHttpRequest.instance;
-
 
   Future<ApiResult?> getAllInbox({required String page}) async {
     return await _http.makeHttpRequest(
@@ -21,21 +19,37 @@ class InboxService {
     );
   }
 
-
-  Future<ApiResult?> submitAnswers({required String quizToken , required List<YourAnswers> answers}) async {
+  Future<ApiResult?> submitAnswers({
+    required String quizToken,
+    required List<YourAnswers> answers,
+  }) async {
     return await _http.makeHttpRequest(
       webController: WebController.answers,
       webMethod: WebMethods.public,
       type: 'post',
       body: {
-        'token':quizToken,
-        'answers':answers.map((e)=>{
-          'questionId':e.questionId,
-          'selectedOption':e.answer,
-        }).toList()
+        'token': quizToken,
+        'answers': answers
+            .map(
+              (e) => {'questionId': e.questionId, 'selectedOption': e.answer},
+            )
+            .toList(),
       },
       withToken: true,
       requestKey: 'submitAnswers',
+    );
+  }
+
+  Future<ApiResult?> getSingleParticipant({
+    required String quizToken,
+    required String participantId,
+  }) async {
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      type: 'get',
+      pathVariable: '$quizToken/participant/$participantId',
+      requestKey: 'getSingleParticipant',
+      withToken: true,
     );
   }
 

@@ -1,7 +1,7 @@
 import 'package:bestie/Controllers/Compose/compose_binfing.dart';
 import 'package:bestie/Controllers/Inbox/inbox_binding.dart';
 import 'package:bestie/Views/Compose/compose_screen.dart';
-import 'package:bestie/Views/CreateOwnQuestion/create_own_question_screen.dart';
+import 'package:bestie/Views/CreateQuestion/create_question_screen.dart';
 import 'package:bestie/Views/Dashboard/dashboard_screen.dart';
 import 'package:bestie/Views/Inbox/inbox_screen.dart';
 import 'package:bestie/Views/Premume/premume_screen.dart';
@@ -23,9 +23,9 @@ class NameRouts{
   static const String singleInbox = '/singleInbox';
   static const String singleFriend = '/singleFriend';
   static const String singleCategory = '/singleCategory';
-  static const String createOwnQuestion = '/createOwnQuestion';
   static const String setting = '/setting';
   static const String singleSession = '/singleSession';
+  static const String createQuestion = '/createQuestion';
 }
 
 class PageRout {
@@ -81,12 +81,6 @@ class PageRout {
         transitionDuration: const Duration(milliseconds: 350)
     ),
     GetPage(
-        name: NameRouts.createOwnQuestion,
-        page: () => CreateOwnQuestionScreen(),
-        transition: Transition.downToUp,
-        transitionDuration: const Duration(milliseconds: 350)
-    ),
-    GetPage(
         name: NameRouts.setting,
         page: () => SettingScreen(),
         transition: Transition.downToUp,
@@ -95,6 +89,12 @@ class PageRout {
     GetPage(
         name: NameRouts.singleSession,
         page: () => SingleSessionScreen(),
+        transition: Transition.downToUp,
+        transitionDuration: const Duration(milliseconds: 350)
+    ),
+    GetPage(
+        name: NameRouts.createQuestion,
+        page: () => CreateQuestionScreen(),
         transition: Transition.downToUp,
         transitionDuration: const Duration(milliseconds: 350)
     ),

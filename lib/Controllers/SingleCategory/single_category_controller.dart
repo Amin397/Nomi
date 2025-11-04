@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Answers/correct_answers_model.dart';
+import 'package:bestie/Models/Auth/init_model.dart';
 import 'package:bestie/Models/Category/category_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
@@ -55,58 +56,47 @@ class SingleCategoryController extends GetxController {
       if (result2 is ApiResult && result2.statusCode == 200) {
         correctAnswers = CorrectAnswersModel.listFromJson(result2.body);
 
+        final Map<String, CorrectAnswersModel> latestByQuestion = {};
+
+        for (var answer in correctAnswers) {
+          final existing = latestByQuestion[answer.questionId];
+          if (existing == null ||
+              (answer.updatedAt != null &&
+                  existing.updatedAt != null &&
+                  answer.updatedAt!.isAfter(existing.updatedAt!))) {
+            latestByQuestion[answer.questionId!] = answer;
+          }
+        }
+
+        correctAnswers = latestByQuestion.values.toList();
+
         for (var o in questionList) {
           if (correctAnswers.any((e) => e.questionId == o.id)) {
             o.options!
                 .singleWhere(
                   (e) =>
-                      e.option ==
-                      correctAnswers
-                          .singleWhere((e) => e.questionId == o.id)
-                          .selectedOption,
-                )
+              e.option ==
+                  correctAnswers
+                      .singleWhere((e) => e.questionId == o.id)
+                      .selectedOption,
+            )
                 .isCorrect(true);
           }
         }
       }
+
       isLoaded(true);
     }
   }
 
-  //
-  // List<QuestionModel> questionList = [
-  //   QuestionModel(
-  //     id: 0,
-  //     title: 'What is my favorite color?',
-  //     isExpanded: false.obs,
-  //     answers: [
-  //       AnswerModel(id: 0, title: 'Red', isCorrect: false.obs),
-  //       AnswerModel(id: 1, title: 'Blue', isCorrect: true.obs),
-  //       AnswerModel(id: 2, title: 'Green', isCorrect: false.obs),
-  //       AnswerModel(id: 3, title: 'Yellow', isCorrect: false.obs),
-  //     ],
-  //   ),
-  //   QuestionModel(
-  //     id: 1,
-  //     title: 'What is my favorite football team?',
-  //     isExpanded: false.obs,
-  //     answers: [
-  //       AnswerModel(id: 0, title: 'Barcelona', isCorrect: false.obs),
-  //       AnswerModel(id: 1, title: 'Chelsie', isCorrect: true.obs),
-  //       AnswerModel(id: 2, title: 'Manchester UTD', isCorrect: false.obs),
-  //       AnswerModel(id: 3, title: 'PSG', isCorrect: false.obs),
-  //     ],
-  //   ),
-  // ];
-
   Future<void> goToCreateOwnQuestion() async {
-    if (Blocs.infoBlock.info!.device!.isSubscribed!) {
-      Get.toNamed(NameRouts.createOwnQuestion);
-    } else {
-      showErrorSnackBar(
-        body: 'You must buy premium account to create your own question',
-      );
-    }
+    // if (Blocs.infoBlock.info is InitModel && Blocs.infoBlock.info!.device!.isSubscribed!) {
+      Get.toNamed(NameRouts.createQuestion);
+    // } else {
+    //   showErrorSnackBar(
+    //     body: 'You must buy premium account to create your own question',
+    //   );
+    // }
   }
 
   Future<void> setCorrectAnswer({

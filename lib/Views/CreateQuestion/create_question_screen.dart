@@ -4,6 +4,7 @@ import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/CreateQuestion/create_question_controller.dart';
 import 'package:bestie/Models/Question/create_answer_model.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,6 +19,7 @@ class CreateQuestionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: SizedBox.expand(
         child: SafeArea(
           child: Column(
@@ -37,13 +39,11 @@ class CreateQuestionScreen extends StatelessWidget {
                         fromLeft: true,
                       ),
                       animationConfig(
-                        widget: SizedBox(
-                          width: Get.width,
-                          height: Get.height * .05,
-                          child: buildSubTitle(
-                            title:
-                                'Add Questions and Answers,only you and your\nfriends can see',
-                          ),
+                        widget: buildSubTitle(
+                          title:
+                              'Add Questions and Answers,only you and your\nfriends can see',
+                          align: Alignment.centerLeft,
+                          maxLine: 2,
                         ),
                         index: 3,
                         isVertical: false,
@@ -139,14 +139,16 @@ class CreateQuestionScreen extends StatelessWidget {
                         color: Colors.white10,
                       ),
                       padding: paddingSymmetricH16,
-                      child: Align(
-                        alignment: AlignmentGeometry.centerLeft,
-                        child: AutoSizeText(
-                          'What is my favorite Color?',
-                          style: TextStyle(
-                            color: Colors.blueGrey.withOpacity(.6),
-                            fontSize: 16,
-                          ),
+                      child: Center(
+                        child: myTextField(
+                            controller: controller.quizTitleTextController,
+                            hint: 'What is my favorite Color?',
+                            textStyle: TextStyle(),
+                            formatter: [],
+                            onChange: (text){
+                              // controller.validateSessionCode(
+                              // );
+                            }
                         ),
                       ),
                     ),
