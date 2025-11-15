@@ -52,38 +52,38 @@ class SingleCategoryController extends GetxController {
         }
       }
 
-      ApiResult? result2 = await _composeService.getCorrectAnswers();
-      if (result2 is ApiResult && result2.statusCode == 200) {
-        correctAnswers = CorrectAnswersModel.listFromJson(result2.body);
-
-        final Map<String, CorrectAnswersModel> latestByQuestion = {};
-
-        for (var answer in correctAnswers) {
-          final existing = latestByQuestion[answer.questionId];
-          if (existing == null ||
-              (answer.updatedAt != null &&
-                  existing.updatedAt != null &&
-                  answer.updatedAt!.isAfter(existing.updatedAt!))) {
-            latestByQuestion[answer.questionId!] = answer;
-          }
-        }
-
-        correctAnswers = latestByQuestion.values.toList();
-
-        for (var o in questionList) {
-          if (correctAnswers.any((e) => e.questionId == o.id)) {
-            o.options!
-                .singleWhere(
-                  (e) =>
-              e.option ==
-                  correctAnswers
-                      .singleWhere((e) => e.questionId == o.id)
-                      .selectedOption,
-            )
-                .isCorrect(true);
-          }
-        }
-      }
+      // ApiResult? result2 = await _composeService.getCorrectAnswers();
+      // if (result2 is ApiResult && result2.statusCode == 200) {
+      //   correctAnswers = CorrectAnswersModel.listFromJson(result2.body);
+      //
+      //   final Map<String, CorrectAnswersModel> latestByQuestion = {};
+      //
+      //   for (var answer in correctAnswers) {
+      //     final existing = latestByQuestion[answer.questionId];
+      //     if (existing == null ||
+      //         (answer.updatedAt != null &&
+      //             existing.updatedAt != null &&
+      //             answer.updatedAt!.isAfter(existing.updatedAt!))) {
+      //       latestByQuestion[answer.questionId!] = answer;
+      //     }
+      //   }
+      //
+      //   correctAnswers = latestByQuestion.values.toList();
+      //
+      //   for (var o in questionList) {
+      //     if (correctAnswers.any((e) => e.questionId == o.id)) {
+      //       o.options!
+      //           .singleWhere(
+      //             (e) =>
+      //         e.option ==
+      //             correctAnswers
+      //                 .singleWhere((e) => e.questionId == o.id)
+      //                 .selectedOption,
+      //       )
+      //           .isCorrect(true);
+      //     }
+      //   }
+      // }
 
       isLoaded(true);
     }
@@ -107,7 +107,7 @@ class SingleCategoryController extends GetxController {
     // }
   }
 
-  Future<void> setCorrectAnswer({
+  Future<bool?> setCorrectAnswer({
     required String answer,
     required CategoryQuestionsModel question,
   }) async {
@@ -122,8 +122,10 @@ class SingleCategoryController extends GetxController {
         o.isCorrect(false);
       }
       question.options!.singleWhere((e) => e.option == answer).isCorrect(true);
+      return true;
     } else {
       showErrorSnackBar();
+      return false;
     }
   }
 }

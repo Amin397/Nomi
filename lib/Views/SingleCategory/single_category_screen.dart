@@ -225,31 +225,54 @@ class SingleCategoryScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  SizedBox(
-                    height: 40.0,
-                    width: 40.0,
-                    child: Checkbox(
-                      value: question.isAdded.value,
-                      onChanged: (newValue) {
-                        if (question.isAdded.isTrue) {
-                          question.isAdded.toggle();
-                          Blocs.sessionBloc.removeQuiz(quiz: question);
-                        } else {
-                          if (question.options!.any(
-                            (e) => e.isCorrect.isTrue,
-                          )) {
-                            question.isAdded.toggle();
-                            Blocs.sessionBloc.addQuiz(newQuiz: question);
-                          } else {
-                            showErrorSnackBar(
-                              body:
-                                  'To select this question, you must specify the correct answer.',
-                            );
-                          }
-                        }
-                      },
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 350),
+                    height: 22.5,
+                    width: 22.5,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: (question.isAdded.isTrue
+                            ? accentColor
+                            : Colors.grey),
+                        width: 2.5,
+                      ),
+                      color: (question.isAdded.isTrue)
+                          ? accentColor
+                          : Colors.transparent,
+                      borderRadius: radiusAll4,
                     ),
+                    child: (question.isAdded.isTrue)
+                        ? Center(
+                            child: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                              size: 16.0,
+                            ),
+                          )
+                        : SizedBox(),
+                    // child: Checkbox(
+                    //   value: question.isAdded.value,
+                    //   onChanged: (newValue) {
+                    //     if (question.isAdded.isTrue) {
+                    //       question.isAdded.toggle();
+                    //       Blocs.sessionBloc.removeQuiz(quiz: question);
+                    //     } else {
+                    //       if (question.options!.any(
+                    //         (e) => e.isCorrect.isTrue,
+                    //       )) {
+                    //         question.isAdded.toggle();
+                    //         Blocs.sessionBloc.addQuiz(newQuiz: question);
+                    //       } else {
+                    //         showErrorSnackBar(
+                    //           body:
+                    //               'To select this question, you must specify the correct answer.',
+                    //         );
+                    //       }
+                    //     }
+                    //   },
+                    // ),
                   ),
+                  SizedBox(width: 8.0),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -307,11 +330,35 @@ class SingleCategoryScreen extends StatelessWidget {
                     itemBuilder: (BuildContext context, int index) {
                       OptionModel answer = question.options![index];
                       return InkWell(
-                        onTap: () {
-                          controller.setCorrectAnswer(
-                            answer: answer.option!,
-                            question: question,
-                          );
+                        onTap: () async{
+
+
+                          if(answer.isCorrect.isTrue){
+                            for (var o in question.options!) {
+                              o.isCorrect(false);
+                            }
+                            Blocs.sessionBloc.removeQuiz(quiz: question);
+                            question.isAdded(false);
+                          }else{
+                            for (var o in question.options!) {
+                              o.isCorrect(false);
+                            }
+                            var s = await controller.setCorrectAnswer(
+                              answer: answer.option!,
+                              question: question,
+                            );
+                            if(s is bool && s){
+                              answer.isCorrect(true);
+                              if(!Blocs.sessionBloc.sessionQuiz.any((e)=>e.id == question.id)){
+                                Blocs.sessionBloc.addQuiz(newQuiz: question);
+                              }
+                              question.isAdded(true);
+                            }
+                          }
+
+                          print(Blocs.sessionBloc.sessionQuiz.length);
+
+
                         },
                         child: Obx(
                           () => AnimatedContainer(

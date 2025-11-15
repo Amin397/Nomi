@@ -38,7 +38,10 @@ class SingleSessionController extends GetxController {
       Get.back();
       if (result is ApiResult && result.statusCode == 201) {
         Get.back();
-        showSuccessSnackBar(body: result.body!['message']);
+        showSuccessSnackBar(
+          body:
+              'Thank you for your response. Your responses will be sent to the user.',
+        );
       } else if (result!.statusCode == 400) {
         showErrorSnackBar(body: result.body['message']);
       }

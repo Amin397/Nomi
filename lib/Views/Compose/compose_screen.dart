@@ -53,17 +53,28 @@ class ComposeScreen extends GetView<ComposeController> {
                       ),
 
                       SizedBox(height: Get.height * .03),
-                      animationConfig(
-                        widget: buildButton(
-                          func: () {
-                            controller.composeQuestion();
-                          },
-                          height: Get.height * .055,
-                          text: 'composeSendText'.tr,
-                          fill: true,
-                        ),
-                        index: 4,
-                        isVertical: true,
+                      StreamBuilder(
+                        stream: Blocs.sessionBloc.getStream,
+                        builder: (c, x) {
+                          return animationConfig(
+                            widget: GetBuilder(
+                              init: controller,
+                              id: 'sessionText',
+                              builder: (ctx){
+                                return buildButton(
+                                  func: () {
+                                    controller.composeQuestion();
+                                  },
+                                  height: Get.height * .055,
+                                  text: 'Send ${Blocs.sessionBloc.sessionQuiz.length} Questions',
+                                  fill: (Blocs.sessionBloc.sessionQuiz.isNotEmpty && controller.sessionTitleTextController.text.isNotEmpty),
+                                );
+                              },
+                            ),
+                            index: 4,
+                            isVertical: true,
+                          );
+                        },
                       ),
                       SizedBox(height: Get.height * .01),
                       animationConfig(
@@ -95,26 +106,34 @@ class ComposeScreen extends GetView<ComposeController> {
                                 animationConfig(
                                   widget: Padding(
                                     padding: paddingSymmetricH10,
-                                    child: (controller.categoryList.isNotEmpty)?GridView.builder(
-                                      gridDelegate:
-                                          SliverGridDelegateWithFixedCrossAxisCount(
-                                            crossAxisCount: 2,
-                                            crossAxisSpacing: 14.0,
-                                            mainAxisSpacing: 14.0,
+                                    child: (controller.categoryList.isNotEmpty)
+                                        ? GridView.builder(
+                                            gridDelegate:
+                                                SliverGridDelegateWithFixedCrossAxisCount(
+                                                  crossAxisCount: 2,
+                                                  crossAxisSpacing: 14.0,
+                                                  mainAxisSpacing: 14.0,
+                                                ),
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount:
+                                                controller.categoryList.length,
+                                            itemBuilder:
+                                                (
+                                                  BuildContext context,
+                                                  int index,
+                                                ) {
+                                                  return _buildCategoryItem(
+                                                    cat: controller
+                                                        .categoryList[index],
+                                                    index: index,
+                                                  );
+                                                },
+                                          )
+                                        : emptyListWidget(
+                                            text: 'There is no category ',
                                           ),
-                                      shrinkWrap: true,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount: controller.categoryList.length,
-                                      itemBuilder:
-                                          (BuildContext context, int index) {
-                                            return _buildCategoryItem(
-                                              cat: controller
-                                                  .categoryList[index],
-                                              index: index,
-                                            );
-                                          },
-                                    ):emptyListWidget(text: 'There is no category '),
                                   ),
                                   index: 5,
                                   isVertical: true,
@@ -142,9 +161,7 @@ class ComposeScreen extends GetView<ComposeController> {
       decoration: BoxDecoration(
         borderRadius: radiusAll10,
         boxShadow: [
-          // This shadow creates the dark, inset effect.
           BoxShadow(color: accentColor.withOpacity(.3)),
-          // This shadow creates a subtle highlight.
           BoxShadow(color: Colors.white, blurRadius: 6, spreadRadius: -1),
         ],
         color: Colors.white10,
@@ -155,7 +172,10 @@ class ComposeScreen extends GetView<ComposeController> {
           controller: controller.sessionTitleTextController,
           hint: 'sessionNameText'.tr,
           textStyle: TextStyle(),
-          formatter: []
+          onChange: (text){
+            controller.update(['sessionText']);
+          },
+          formatter: [],
         ),
       ),
     );

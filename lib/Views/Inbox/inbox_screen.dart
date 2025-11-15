@@ -90,25 +90,29 @@ class InboxScreen extends GetView<InboxController> {
                                     init: controller,
                                     id: 'updateInbox',
                                     builder: (ctx) {
-                                      return SizedBox.expand(
-                                        child: ListView.builder(
-                                          itemCount: controller.inboxList.length,
-                                          physics:
-                                          const BouncingScrollPhysics(),
-                                          controller: controller
-                                              .scrollController,
-                                          itemBuilder:
-                                              (
-                                              BuildContext context,
-                                              int index,
-                                              ) {
-                                            return _buildInboxItem(
-                                                index: index,
-                                                inbox:controller.inboxList[index]
-                                            );
-                                          },
-                                        ),
-                                      );
+                                      if(controller.inboxList.isNotEmpty){
+                                        return SizedBox.expand(
+                                          child: ListView.builder(
+                                            itemCount: controller.inboxList.length,
+                                            physics:
+                                            const BouncingScrollPhysics(),
+                                            controller: controller
+                                                .scrollController,
+                                            itemBuilder:
+                                                (
+                                                BuildContext context,
+                                                int index,
+                                                ) {
+                                              return _buildInboxItem(
+                                                  index: index,
+                                                  inbox:controller.inboxList[index]
+                                              );
+                                            },
+                                          ),
+                                        );
+                                      }else{
+                                        return emptyListWidget(text: 'There is no Inbox ');
+                                      }
                                     },
                                   ),
                                 ),

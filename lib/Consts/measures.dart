@@ -36,6 +36,7 @@ const EdgeInsets paddingSymmetricV16 = EdgeInsets.symmetric(vertical: 16.0);
 const EdgeInsets paddingSymmetricV20 = EdgeInsets.symmetric(vertical: 20.0);
 const EdgeInsets paddingSymmetricV24 = EdgeInsets.symmetric(vertical: 24.0);
 
+final BorderRadius radiusAll2 = BorderRadius.circular(2.0);
 final BorderRadius radiusAll4 = BorderRadius.circular(4.0);
 final BorderRadius radiusAll6 = BorderRadius.circular(6.0);
 final BorderRadius radiusAll8 = BorderRadius.circular(8.0);

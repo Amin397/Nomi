@@ -280,9 +280,10 @@ Widget buildButton({
       height: (height is double) ? height : Get.height * .05,
       margin: (margin is EdgeInsets) ? margin : paddingSymmetricH12,
       decoration: BoxDecoration(
-        gradient: buttonGradiant(),
+        gradient: (fill)?buttonGradiant():null,
         borderRadius: radiusAll8,
         boxShadow: (hasShadow is bool && hasShadow) ? shadow() : [],
+        border: (fill)?null:Border.all(color: accentColor,)
       ),
       child: Center(
         child: AutoSizeText(
@@ -291,7 +292,7 @@ Widget buildButton({
           maxFontSize: 20.0,
           minFontSize: 10.0,
           style: TextStyle(
-            color: Colors.white,
+            color:(fill)? Colors.white:Colors.grey,
             fontSize: 18.0,
             fontWeight: FontWeight.bold,
           ),

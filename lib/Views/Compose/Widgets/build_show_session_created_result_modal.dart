@@ -43,7 +43,7 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
             ),
             SizedBox(height: 12.0),
             SelectableText(
-              '#$sessionToken',
+              sessionToken,
               style: TextStyle(fontSize: 34.0, fontFamily: 'sfBold'),
             ),
             SizedBox(height: 16.0),
@@ -53,7 +53,7 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
               children: [
                 IconButton(
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: 'kn://open/#$sessionToken'));
+                    Clipboard.setData(ClipboardData(text: 'https://knwme.app/$sessionToken'));
                     closeAllSnackBars();
                     showSuccessSnackBar(body: 'Token Copied!');
                   },
@@ -63,7 +63,7 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
                 IconButton(
                   onPressed: () async{
                     SharePlus.instance.share(
-                        ShareParams(text: 'kn://open/#$sessionToken')
+                        ShareParams(text: 'https://knwme.app/$sessionToken')
                     );
                   },
                   icon: Icon(Icons.share_outlined, size: 35.0),
