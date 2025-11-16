@@ -16,7 +16,7 @@ import 'web_methods.dart';
 class BaseHttpRequest {
   static final BaseHttpRequest instance = BaseHttpRequest._internal();
 
-  static const String baseRequestUrl = 'http://91.98.199.84:3000/api/';
+  static const String baseRequestUrl = 'https://api.knwme.app/api/';
   static const String baseFileRequestUrl = 'http://91.98.199.84:3000';
 
   late Dio dio;

@@ -216,68 +216,47 @@ class SingleCategoryScreen extends StatelessWidget {
       child: Obx(
         () => Column(
           children: [
-            Container(
-              width: Get.width,
-              padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
-              decoration: BoxDecoration(
-                color: lightBgColor,
-                borderRadius: radiusAll4,
-              ),
-              child: Row(
-                children: [
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 350),
-                    height: 22.5,
-                    width: 22.5,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: (question.isAdded.isTrue
+            InkWell(
+              onTap: () {
+                question.isExpanded.toggle();
+              },
+              child: Container(
+                width: Get.width,
+                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
+                decoration: BoxDecoration(
+                  color: lightBgColor,
+                  borderRadius: radiusAll4,
+                ),
+                child: Row(
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 350),
+                      height: 22.5,
+                      width: 22.5,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: (question.isAdded.isTrue
+                              ? accentColor
+                              : Colors.grey),
+                          width: 2.5,
+                        ),
+                        color: (question.isAdded.isTrue)
                             ? accentColor
-                            : Colors.grey),
-                        width: 2.5,
+                            : Colors.transparent,
+                        borderRadius: radiusAll4,
                       ),
-                      color: (question.isAdded.isTrue)
-                          ? accentColor
-                          : Colors.transparent,
-                      borderRadius: radiusAll4,
+                      child: (question.isAdded.isTrue)
+                          ? Center(
+                              child: Icon(
+                                Icons.check,
+                                color: Colors.white,
+                                size: 16.0,
+                              ),
+                            )
+                          : SizedBox(),
                     ),
-                    child: (question.isAdded.isTrue)
-                        ? Center(
-                            child: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                              size: 16.0,
-                            ),
-                          )
-                        : SizedBox(),
-                    // child: Checkbox(
-                    //   value: question.isAdded.value,
-                    //   onChanged: (newValue) {
-                    //     if (question.isAdded.isTrue) {
-                    //       question.isAdded.toggle();
-                    //       Blocs.sessionBloc.removeQuiz(quiz: question);
-                    //     } else {
-                    //       if (question.options!.any(
-                    //         (e) => e.isCorrect.isTrue,
-                    //       )) {
-                    //         question.isAdded.toggle();
-                    //         Blocs.sessionBloc.addQuiz(newQuiz: question);
-                    //       } else {
-                    //         showErrorSnackBar(
-                    //           body:
-                    //               'To select this question, you must specify the correct answer.',
-                    //         );
-                    //       }
-                    //     }
-                    //   },
-                    // ),
-                  ),
-                  SizedBox(width: 8.0),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        question.isExpanded.toggle();
-                      },
+                    SizedBox(width: 8.0),
+                    Expanded(
                       child: SizedBox(
                         width: double.maxFinite,
                         child: Align(
@@ -294,18 +273,18 @@ class SingleCategoryScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      question.isExpanded.toggle();
-                    },
-                    child: Icon(
-                      (question.isExpanded.isTrue)
-                          ? Icons.arrow_drop_up
-                          : Icons.arrow_drop_down,
+                    GestureDetector(
+                      onTap: () {
+                        question.isExpanded.toggle();
+                      },
+                      child: Icon(
+                        (question.isExpanded.isTrue)
+                            ? Icons.arrow_drop_up
+                            : Icons.arrow_drop_down,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             Container(

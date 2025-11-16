@@ -1,4 +1,5 @@
 import 'package:bestie/Models/Inbox/inbox_model.dart';
+import 'package:bestie/Models/Inbox/quiz_dashboard_model.dart';
 import 'package:bestie/Models/Inbox/single_participant_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/inbox_service.dart';
@@ -11,17 +12,17 @@ class SingleInboxController extends GetxController {
   final InboxService _inboxService = InboxService();
 
   RxBool isAnswer = true.obs;
+  RxBool isLoaded = true.obs;
   late int index;
   late InboxModel inbox;
+  late QuizDashboardModel dashboard;
   SingleParticipantModel? singleParticipantModel;
+  double totalPercentage = 0.0;
 
   final List<ChartData> chartData = [
     ChartData('Correct', 4, Colors.blue),
     ChartData('Wrong', 5, Colors.pink.shade100),
   ];
-
-  RxDouble fChartWidth = 0.0.obs;
-  RxDouble sChartWidth = 0.0.obs;
 
   @override
   void onInit() {
@@ -32,6 +33,18 @@ class SingleInboxController extends GetxController {
   Future<void> initData() async {
     index = Get.arguments['index'];
     inbox = Get.arguments['inbox'];
+
+    ApiResult? result = await _inboxService.getDashboard();
+
+    if (result is ApiResult && result.statusCode == 200) {
+      List<QuizDashboardModel> dashboardsList = [];
+      dashboardsList = QuizDashboardModel.listFromJson(result.body!);
+      dashboard = dashboardsList.singleWhere((e) => e.token == inbox.token);
+      totalPercentage = calculateTotalPercentage();
+      isLoaded(true);
+    } else {
+      showErrorSnackBar();
+    }
   }
 
   void shareAll() {}
@@ -39,17 +52,32 @@ class SingleInboxController extends GetxController {
   void switchAnswer() {
     if (isAnswer.isTrue) {
       isAnswer(false);
-      Future.delayed(const Duration(milliseconds: 150), () {
-        fChartWidth(Get.width * .6);
-        sChartWidth(Get.width * .35);
-      });
+      for (var o in dashboard.questions!) {
+        o.fChartWidth!((o.totalCorrect! / o.totalParticipants!));
+        o.sChartWidth!(
+          (o.totalParticipants! - o.totalCorrect!) / o.totalParticipants!,
+        );
+      }
     } else {
       isAnswer(true);
-      Future.delayed(const Duration(milliseconds: 150), () {
-        fChartWidth(0.0);
-        sChartWidth(0.0);
-      });
+      for (var o in dashboard.questions!) {
+        o.fChartWidth!(0.0);
+        o.sChartWidth!(0.0);
+      }
     }
+  }
+
+  double calculateTotalPercentage() {
+    int totalCorrect = 0;
+
+    for (var q in dashboard.questions!) {
+      totalCorrect += q.totalCorrect!;
+    }
+
+    if (dashboard.questions!.length == 0) return 0;
+
+    double percentage = (totalCorrect / dashboard.questions!.length) * 100;
+    return percentage;
   }
 
   Future<void> goToSingleClose() async {
@@ -65,9 +93,10 @@ class SingleInboxController extends GetxController {
     Get.back();
     if (result is ApiResult && result.statusCode == 200) {
       singleParticipantModel = SingleParticipantModel.fromJson(result.body!);
-      await Get.toNamed(NameRouts.singleFriend,arguments: {
-        'singleParticipant':singleParticipantModel
-      });
+      await Get.toNamed(
+        NameRouts.singleFriend,
+        arguments: {'singleParticipant': singleParticipantModel},
+      );
     } else if (result!.statusCode == 400) {
       showErrorSnackBar(body: result.body!['message']);
     } else {

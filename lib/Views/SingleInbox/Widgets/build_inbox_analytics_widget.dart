@@ -3,6 +3,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleInbox/single_inbox_controller.dart';
+import 'package:bestie/Models/Inbox/quiz_dashboard_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -16,36 +17,45 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            animationConfig(
-              widget: _buildReviewWidget(),
-              index: 2,
-              isVertical: true,
-            ),
-            SizedBox(height: 12.0),
-            animationConfig(
-              widget: _buildShareResult(),
-              index: 4,
-              isVertical: true,
-            ),
-            SizedBox(height: 12.0),
-            animationConfig(
-              widget: _buildChartPart(text: 'favoriteColor'.tr),
-              index: 3,
-              isVertical: true,
-            ),
-
-            SizedBox(height: 12.0),
-            animationConfig(
-              widget: _buildChartPart(text: 'myWeight'.tr),
-              index: 3,
-              isVertical: true,
-            ),
-          ],
-        ),
+      child: Obx(
+        () => (controller.isLoaded.isTrue)
+            ? SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  children: [
+                    animationConfig(
+                      widget: _buildReviewWidget(),
+                      index: 2,
+                      isVertical: true,
+                    ),
+                    SizedBox(height: 12.0),
+                    animationConfig(
+                      widget: _buildShareResult(),
+                      index: 4,
+                      isVertical: true,
+                    ),
+                    SizedBox(height: 12.0),
+                    ListView.separated(
+                      separatorBuilder: (BuildContext context, int index) {
+                        return Divider();
+                      },
+                      itemCount: controller.inbox.questionIds!.length,
+                      shrinkWrap: true,
+                      physics: const BouncingScrollPhysics(),
+                      itemBuilder: (BuildContext context, int index) {
+                        return animationConfig(
+                          widget: _buildChartPart(
+                            question: controller.dashboard.questions![index],
+                          ),
+                          index: index + 2,
+                          isVertical: true,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              )
+            : apiLoading(),
       ),
     );
   }
@@ -61,7 +71,10 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
             value: controller.inbox.totalParticipants.toString(),
           ),
           SizedBox(width: Get.width * .05),
-          _buildReviewItem(title: 'overallCorrectAnswers'.tr, value: '44%'),
+          _buildReviewItem(
+            title: 'overallCorrectAnswers'.tr,
+            value: '${controller.totalPercentage.toStringAsFixed(1)}%',
+          ),
         ],
       ),
     );
@@ -106,7 +119,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
     );
   }
 
-  Widget _buildChartPart({required String text}) {
+  Widget _buildChartPart({required Question question}) {
     return Container(
       height: Get.height * .23,
       width: Get.width,
@@ -115,154 +128,144 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
       child: Obx(
         () => Column(
           children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AutoSizeText(
+                question.title ?? '',
+                maxLines: 1,
+                maxFontSize: 20.0,
+                minFontSize: 10.0,
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 18.0,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            SizedBox(height: 4.0),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AutoSizeText(
+                '${question.totalCorrect} out of ${question.totalParticipants} answered correctly',
+                maxLines: 1,
+                maxFontSize: 20.0,
+                minFontSize: 10.0,
+                style: TextStyle(color: accentColor, fontSize: 16.0),
+              ),
+            ),
+            SizedBox(height: 4.0),
             Expanded(
-              child: SizedBox.expand(
+              child: Container(
+                height: double.maxFinite,
+                width: double.maxFinite,
+                decoration: BoxDecoration(
+                  border: Border(
+                    left: BorderSide(color: accentColor, width: 1.5),
+                    bottom: BorderSide(color: accentColor, width: 1.5),
+                  ),
+                ),
                 child: Column(
                   children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: AutoSizeText(
-                        text,
-                        maxLines: 1,
-                        maxFontSize: 20.0,
-                        minFontSize: 10.0,
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 4.0),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: AutoSizeText(
-                        'resultText'.tr,
-                        maxLines: 1,
-                        maxFontSize: 20.0,
-                        minFontSize: 10.0,
-                        style: TextStyle(color: accentColor, fontSize: 16.0),
-                      ),
-                    ),
-                    SizedBox(height: 4.0),
-                    Expanded(
-                      child: Container(
-                        height: double.maxFinite,
-                        width: double.maxFinite,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            left: BorderSide(color: accentColor, width: 1.5),
-                            bottom: BorderSide(color: accentColor, width: 1.5),
+                    Flexible(
+                      flex: 1,
+                      child: SizedBox.expand(
+                        child: Center(
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                child: LinearProgressIndicator(
+                                  value: question.fChartWidth!.value,
+                                  backgroundColor: Colors.white,
+                                  borderRadius: BorderRadius.horizontal(
+                                    right: Radius.circular(10.0),
+                                  ),
+                                  color: accentColor,
+                                ),
+                                width: Get.width * .8,
+                                height: Get.height * .02,
+                              ),
+                              SizedBox(width: Get.width * .01),
+                              Expanded(
+                                child: SizedBox.expand(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      question.totalCorrect.toString(),
+                                      style: TextStyle(
+                                        color: accentColor,
+                                        fontSize: 16.0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        child: Column(
-                          children: [
-                            Flexible(
-                              flex: 1,
-                              child: SizedBox.expand(
-                                child: Center(
-                                  child: Row(
-                                    children: [
-                                      AnimatedContainer(
-                                        duration: const Duration(
-                                          milliseconds: 600,
-                                        ),
-                                        height: Get.height * .025,
-                                        width: controller.fChartWidth.value,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.horizontal(
-                                            right: Radius.circular(8.0),
-                                          ),
-                                          color: accentColor,
-                                        ),
-                                      ),
-                                      SizedBox(width: Get.width * .01),
-                                      Expanded(
-                                        child: SizedBox.expand(
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(
-                                              '7',
-                                              style: TextStyle(
-                                                color: accentColor,
-                                                fontSize: 16.0,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Flexible(
-                              flex: 1,
-                              child: SizedBox.expand(
-                                child: Center(
-                                  child: Row(
-                                    children: [
-                                      AnimatedContainer(
-                                        duration: const Duration(
-                                          milliseconds: 600,
-                                        ),
-                                        height: Get.height * .025,
-                                        width: controller.sChartWidth.value,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.horizontal(
-                                            right: Radius.circular(8.0),
-                                          ),
-                                          color: wrongBgColor,
-                                        ),
-                                      ),
-                                      SizedBox(width: Get.width * .01),
-                                      Expanded(
-                                        child: SizedBox.expand(
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(
-                                              '4',
-                                              style: TextStyle(
-                                                color: accentColor,
-                                                fontSize: 16.0,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
                       ),
                     ),
-                    SizedBox(height: 4.0),
-                    SizedBox(
-                      width: double.maxFinite,
-                      height: Get.height * .025,
-                      child: Row(
-                        children: List.generate(
-                          11,
-                          (int index) => Flexible(
-                            flex: 1,
-                            child: SizedBox.expand(
-                              child: Align(
-                                alignment: (index == 0)
-                                    ? Alignment.centerLeft
-                                    : (index == 10)
-                                    ? Alignment.centerRight
-                                    : Alignment.center,
-                                child: Text(index.toString()),
+                    Flexible(
+                      flex: 1,
+                      child: SizedBox.expand(
+                        child: Center(
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                child: LinearProgressIndicator(
+                                  value: question.sChartWidth!.value,
+                                  backgroundColor: Colors.white,
+                                  borderRadius: BorderRadius.horizontal(
+                                    right: Radius.circular(10.0),
+                                  ),
+                                  color: wrongBgColor,
+                                ),
+                                width: Get.width * .8,
+                                height: Get.height * .02,
                               ),
-                            ),
+                              SizedBox(width: Get.width * .01),
+                              Expanded(
+                                child: SizedBox.expand(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      (question.totalParticipants! - question.totalCorrect!).toString(),
+                                      style: TextStyle(
+                                        color: redColor,
+                                        fontSize: 16.0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ],
+                ),
+              ),
+            ),
+            SizedBox(height: 4.0),
+            SizedBox(
+              width: double.maxFinite,
+              height: Get.height * .025,
+              child: Row(
+                children: List.generate(
+                  question.totalParticipants! + 1,
+                  (int index) => Flexible(
+                    flex: 1,
+                    child: SizedBox.expand(
+                      child: Align(
+                        alignment: (index == 0)
+                            ? Alignment.centerLeft
+                            : (index == question.totalParticipants! )
+                            ? Alignment.centerRight
+                            : Alignment.center,
+                        child: Text(index.toString()),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

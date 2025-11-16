@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
@@ -30,6 +31,7 @@ class ComposeScreen extends GetView<ComposeController> {
                 ? Column(
                     children: [
                       SizedBox(height: 16.0),
+                      _buildTrashIcon(),
                       animationConfig(
                         widget: Padding(
                           padding: paddingSymmetricH16,
@@ -60,14 +62,23 @@ class ComposeScreen extends GetView<ComposeController> {
                             widget: GetBuilder(
                               init: controller,
                               id: 'sessionText',
-                              builder: (ctx){
+                              builder: (ctx) {
                                 return buildButton(
                                   func: () {
                                     controller.composeQuestion();
                                   },
                                   height: Get.height * .055,
-                                  text: 'Send ${Blocs.sessionBloc.sessionQuiz.length} Questions',
-                                  fill: (Blocs.sessionBloc.sessionQuiz.isNotEmpty && controller.sessionTitleTextController.text.isNotEmpty),
+                                  text:
+                                      'Send ${Blocs.sessionBloc.sessionQuiz.length} Questions',
+                                  fill:
+                                      (Blocs
+                                          .sessionBloc
+                                          .sessionQuiz
+                                          .isNotEmpty &&
+                                      controller
+                                          .sessionTitleTextController
+                                          .text
+                                          .isNotEmpty),
                                 );
                               },
                             ),
@@ -172,7 +183,7 @@ class ComposeScreen extends GetView<ComposeController> {
           controller: controller.sessionTitleTextController,
           hint: 'sessionNameText'.tr,
           textStyle: TextStyle(),
-          onChange: (text){
+          onChange: (text) {
             controller.update(['sessionText']);
           },
           formatter: [],
@@ -430,6 +441,39 @@ class ComposeScreen extends GetView<ComposeController> {
           },
         ),
       ),
+    );
+  }
+
+  Widget _buildTrashIcon() {
+    return StreamBuilder(
+      stream: Blocs.sessionBloc.getStream,
+      builder: (c, x) {
+        if (Blocs.sessionBloc.sessionQuiz.isNotEmpty) {
+          return Align(
+            alignment: AlignmentGeometry.centerRight,
+            child: InkWell(
+              onTap: (){
+controller.deleteThisSessionAlert();
+              },
+              child: Container(
+                margin: paddingAll12,
+                height: Get.height * .05,
+                width: Get.height * .05,
+                decoration: BoxDecoration(
+                  color: wrongColor,
+                  borderRadius: radiusAll8,
+                  boxShadow: shadow(),
+                ),
+                child: Center(
+                  child: SvgPicture.asset(trashIcon, height: 25.0, width: 25.0),
+                ),
+              ),
+            ),
+          );
+        } else {
+          return SizedBox();
+        }
+      },
     );
   }
 }

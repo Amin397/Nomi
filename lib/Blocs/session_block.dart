@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Auth/device_model.dart';
 import 'package:bestie/Models/Auth/init_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
@@ -44,6 +45,11 @@ class SessionBloc {
   }
 
   void clearAll() {
+    sessionQuiz.clear();
+    sync();
+  }
+
+  void deleteAllQuiz() {
     sessionQuiz.clear();
     sync();
   }

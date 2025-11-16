@@ -31,7 +31,7 @@ class InboxController extends GetxController {
   @override
   void onInit() {
     scrollController = ScrollController();
-    initData();
+    // initData();
     super.onInit();
   }
 
@@ -106,7 +106,11 @@ class InboxController extends GetxController {
     closeKeyboard();
   }
 
-  void onTabResumed() {}
+  void onTabResumed() {
+    isLoaded(false);
+    page = 1;
+    getAllInbox();
+  }
 
   Future<void> answerNewQuestion() async {
     if (quizTokenTextController.text.isNotEmpty) {

@@ -19,6 +19,15 @@ class InboxService {
     );
   }
 
+  Future<ApiResult?> getDashboard() async {
+    return await _http.makeHttpRequest(
+      webController: WebController.dashboard,
+      type: 'get',
+      requestKey: 'getDashboards',
+      withToken: true,
+    );
+  }
+
   Future<ApiResult?> submitAnswers({
     required String quizToken,
     required List<YourAnswers> answers,

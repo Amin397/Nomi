@@ -6,6 +6,7 @@ import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/compose_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/view_utils.dart';
+import 'package:bestie/Views/Compose/Widgets/build_delete_session_confirm_widget.dart';
 import 'package:bestie/Views/Compose/Widgets/build_show_session_created_result_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/editable_text.dart';
@@ -86,4 +87,25 @@ class ComposeController extends GetxController {
       showErrorSnackBar(body: 'Please Enter the session name');
     }
   }
+
+  Future<void> deleteThisSessionAlert()async {
+    bool canDelete = await showDeleteConfirmAlert();
+
+    if(canDelete){
+      Blocs.sessionBloc.deleteAllQuiz();
+    }
+  }
+
+  Future<bool> showDeleteConfirmAlert() async {
+    return await showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) => AlertDialog(
+        backgroundColor: Colors.transparent,
+        contentPadding: EdgeInsets.zero,
+        content: BuildDeleteSessionConfirmWidget(),
+      ),
+    ) ??
+        false;
+  }
+
 }

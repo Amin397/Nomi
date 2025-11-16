@@ -21,6 +21,7 @@ String infoIcon = 'assets/images/Icons/infoIcon.svg';
 
 //Icons
 String chatIcon = 'assets/images/Icons/chatIcon.svg';
+String trashIcon = 'assets/images/Icons/trashIcon.svg';
 
 
 
