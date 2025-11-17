@@ -4,6 +4,7 @@ import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/ApiServices/auth_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 
 class SplashController extends GetxController {
@@ -30,15 +31,40 @@ class SplashController extends GetxController {
           newDeviceModel: DeviceModel.fromJson(result.body!),
         );
 
-        await Future.delayed(const Duration(seconds: 2));
-        Get.offAllNamed(NameRouts.dashboard);
+        setFCMToken();
+
       }
     } else {
 
       bool canStart = await Blocs.infoBlock.initDevice();
       if(canStart){
-        Get.offAllNamed(NameRouts.dashboard);
+        setFCMToken();
       }
     }
+  }
+
+
+  Future<void> setFCMToken()async{
+
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    // Request Permission
+    NotificationSettings settings = await messaging.requestPermission();
+
+    // Get Token
+    String? token = await messaging.getToken();
+
+
+    print('FCM TOKEN : $token');
+
+
+    ApiResult? result = await AuthService().setFireBaseToken(
+      fcmToken: token!,
+
+    );
+
+
+    await Future.delayed(const Duration(seconds: 2));
+    Get.offAllNamed(NameRouts.dashboard);
   }
 }

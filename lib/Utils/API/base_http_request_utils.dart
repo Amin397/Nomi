@@ -199,6 +199,17 @@ class BaseHttpRequest {
               cancelToken: token,
             );
             break;
+          case 'patch':
+            response = await dio.patchUri(
+              pathUri,
+              data: body,
+              options: Options(
+                headers: headers,
+                contentType: 'application/json',
+              ),
+              cancelToken: token,
+            );
+            break;
           case 'delete':
             response = await dio.deleteUri(
               pathUri,

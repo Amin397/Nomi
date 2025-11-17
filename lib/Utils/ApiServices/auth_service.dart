@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Utils/API/base_http_request_utils.dart';
@@ -34,6 +36,19 @@ class AuthService {
       body: {"deviceId": await StorageUtils.getDeviceId()},
       requestKey: 'updateToken',
       withToken: false,
+    );
+  }
+
+  Future<ApiResult?> setFireBaseToken({required String fcmToken}) async {
+    return await BaseHttpRequest.instance.makeHttpRequest(
+      webController: WebController.device,
+      type: 'patch',
+      body: {
+        "firebaseToken": fcmToken,
+        'nickname': 'user${Random().nextInt(100000)}',
+      },
+      requestKey: 'deviceToken',
+      withToken: true,
     );
   }
 
