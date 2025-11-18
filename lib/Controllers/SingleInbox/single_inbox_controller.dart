@@ -19,11 +19,6 @@ class SingleInboxController extends GetxController {
   SingleParticipantModel? singleParticipantModel;
   double totalPercentage = 0.0;
 
-  final List<ChartData> chartData = [
-    ChartData('Correct', 4, Colors.blue),
-    ChartData('Wrong', 5, Colors.pink.shade100),
-  ];
-
   @override
   void onInit() {
     initData();
@@ -80,22 +75,21 @@ class SingleInboxController extends GetxController {
     return percentage;
   }
 
-  Future<void> goToSingleClose() async {
-    Get.toNamed(NameRouts.singleFriend);
-  }
-
-  Future<void> goToSingleParticipants({required String participant}) async {
+  Future<void> goToSingleParticipants({required AnsweredBy answeredBy}) async {
     showLoadingAlert();
     ApiResult? result = await _inboxService.getSingleParticipant(
       quizToken: inbox.token!,
-      participantId: participant,
+      participantId: answeredBy.deviceId!,
     );
     Get.back();
     if (result is ApiResult && result.statusCode == 200) {
       singleParticipantModel = SingleParticipantModel.fromJson(result.body!);
       await Get.toNamed(
         NameRouts.singleFriend,
-        arguments: {'singleParticipant': singleParticipantModel},
+        arguments: {
+          'singleParticipant': singleParticipantModel,
+          'participantNickName': answeredBy.nickname ?? '-',
+        },
       );
     } else if (result!.statusCode == 400) {
       showErrorSnackBar(body: result.body!['message']);

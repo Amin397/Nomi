@@ -6,6 +6,7 @@ class SingleFriendController extends GetxController{
 
 
   late SingleParticipantModel singleParticipant;
+  late String participantNickName;
 
 
 
@@ -18,6 +19,7 @@ class SingleFriendController extends GetxController{
 
   void initData(){
     singleParticipant = Get.arguments['singleParticipant'];
+    participantNickName = Get.arguments['participantNickName'];
   }
 
 }

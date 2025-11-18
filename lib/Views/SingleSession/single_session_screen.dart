@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:bestie/Consts/colors.dart';
+import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleSession/single_session_controller.dart';
 import 'package:bestie/Models/Inbox/inbox_session_model.dart';
@@ -7,6 +8,7 @@ import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/Utils/widget_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class SingleSessionScreen extends StatelessWidget {
@@ -21,7 +23,16 @@ class SingleSessionScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              buildAppBar(title: 'Inbox'),
+              buildAppBar(
+                title: '',
+                actionTitle: 'Send',
+                boxColor: bgDarkColor,
+                iconWidget: SvgPicture.asset(shareIcon),
+                onTap: () {
+                  controller.submitAnswers();
+                },
+                buttonMargin: EdgeInsets.only(left: Get.width * .15, top: 15.0),
+              ),
               Expanded(
                 child: Container(
                   width: Get.width,
@@ -46,6 +57,34 @@ class SingleSessionScreen extends StatelessWidget {
                         index: 3,
                         isVertical: false,
                         fromLeft: true,
+                      ),
+                      SizedBox(height: Get.height * .02),
+                      Container(
+                        width: Get.width,
+                        height: Get.height * .07,
+                        decoration: BoxDecoration(
+                          borderRadius: radiusAll10,
+                          boxShadow: [
+                            // This shadow creates the dark, inset effect.
+                            BoxShadow(color: accentColor.withOpacity(.3)),
+                            // This shadow creates a subtle highlight.
+                            BoxShadow(
+                              color: Colors.white,
+                              blurRadius: 6,
+                              spreadRadius: -1,
+                            ),
+                          ],
+                          color: Colors.white10,
+                        ),
+                        padding: paddingSymmetricH16,
+                        child: Center(
+                          child: myTextField(
+                            controller: controller.userNickNameTextController,
+                            hint: 'enterNickName'.tr,
+                            textStyle: TextStyle(),
+                            formatter: [],
+                          ),
+                        ),
                       ),
                       SizedBox(height: Get.height * .02),
                       Expanded(
@@ -78,18 +117,6 @@ class SingleSessionScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              ),
-              SizedBox(height: Get.height * .01),
-              animationConfig(
-                widget: buildButton(
-                  func: () {
-                    controller.submitAnswers();
-                  },
-                  text: 'Submit Your Answers',
-                  fill: true,
-                ),
-                index: 4,
-                isVertical: true,
               ),
               SizedBox(height: Get.height * .01),
             ],

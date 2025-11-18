@@ -57,7 +57,7 @@ class SingleFriendScreen extends StatelessWidget {
                       animationConfig(
                         widget: buildSubTitle(
                           title:
-                              'See answer details from ${controller.singleParticipant.participantDeviceId}',
+                              'See answer details from ${controller.participantNickName}',
                           align: Alignment.centerLeft,
                         ),
                         index: 2,

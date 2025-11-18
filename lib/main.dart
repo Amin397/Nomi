@@ -1,4 +1,5 @@
 import 'package:bestie/Consts/colors.dart';
+import 'package:bestie/Services/notification_service.dart';
 import 'package:bestie/Translations/app_translations.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Views/Splash/splash_screen.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:toastification/toastification.dart';
 
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -25,6 +27,16 @@ Future<void> main() async {
   await Firebase.initializeApp();
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    print("Foreground message received: ${message.notification?.body}");
+
+    LocalNotificationService.showNotification(message);
+  });
+
+
+  await LocalNotificationService.initialize();
 
 
 
@@ -52,36 +64,38 @@ class MyApp extends StatelessWidget {
         systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      child: GetMaterialApp(
-        themeMode: ThemeMode.light,
-        debugShowCheckedModeBanner: false,
-        getPages: PageRout.pages,
-        unknownRoute: GetPage(
-          name: NameRouts.splash,
-          page: () => SplashScreen(),
+      child: ToastificationWrapper(
+        child: GetMaterialApp(
+          themeMode: ThemeMode.light,
+          debugShowCheckedModeBanner: false,
+          getPages: PageRout.pages,
+          unknownRoute: GetPage(
+            name: NameRouts.splash,
+            page: () => SplashScreen(),
+          ),
+          locale: locale,
+          fallbackLocale: fallback,
+          supportedLocales: const [
+            Locale('en', 'US'),
+            Locale('es', 'ES'),
+            Locale('ar', 'AR'),
+            Locale('de', 'DE'),
+          ],
+          translations: AppTranslations(),
+          localizationsDelegates: [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: SplashScreen(),
+          theme: ThemeData(
+            fontFamily: 'SFPro',
+            scaffoldBackgroundColor: mainBgColor,
+            brightness: Brightness.light,
+            useMaterial3: false,
+          ),
+          initialRoute: NameRouts.splash,
         ),
-        locale: locale,
-        fallbackLocale: fallback,
-        supportedLocales: const [
-          Locale('en', 'US'),
-          Locale('es', 'ES'),
-          Locale('ar', 'AR'),
-          Locale('de', 'DE'),
-        ],
-        translations: AppTranslations(),
-        localizationsDelegates: [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        home: SplashScreen(),
-        theme: ThemeData(
-          fontFamily: 'SFPro',
-          scaffoldBackgroundColor: mainBgColor,
-          brightness: Brightness.light,
-          useMaterial3: false,
-        ),
-        initialRoute: NameRouts.splash,
       ),
     );
   }

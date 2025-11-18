@@ -30,6 +30,7 @@ class InboxService {
 
   Future<ApiResult?> submitAnswers({
     required String quizToken,
+    required String nickName,
     required List<YourAnswers> answers,
   }) async {
     return await _http.makeHttpRequest(
@@ -38,6 +39,7 @@ class InboxService {
       type: 'post',
       body: {
         'token': quizToken,
+        'nickname': nickName,
         'answers': answers
             .map(
               (e) => {'questionId': e.questionId, 'selectedOption': e.answer},

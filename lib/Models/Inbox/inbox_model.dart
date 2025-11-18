@@ -44,13 +44,15 @@ class InboxModel {
 
 class AnsweredBy {
   String? deviceId;
+  String? nickname;
   List<CorrectAnswer>? answers;
   DateTime? lastAnswerAt;
 
-  AnsweredBy({this.deviceId, this.answers, this.lastAnswerAt});
+  AnsweredBy({this.deviceId, this.answers, this.lastAnswerAt , this.nickname});
 
   factory AnsweredBy.fromJson(Map<String, dynamic> json) => AnsweredBy(
     deviceId: json["deviceId"],
+    nickname: json["nickname"],
     lastAnswerAt: json["lastAnswerAt"] == null
         ? null
         : DateTime.parse(json["lastAnswerAt"]),

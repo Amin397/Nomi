@@ -14,7 +14,9 @@ String successfullyAnim = 'assets/anims/successfullyAnim.json';
 
 //SVG
 String inboxIcon = 'assets/images/Icons/inboxIcon.svg';
+String activeInboxIcon = 'assets/images/Icons/activeInboxIcon.svg';
 String premiumIcon = 'assets/images/Icons/premiumIcon.svg';
+String activePremiumIcon = 'assets/images/Icons/activePremumeIcon.svg';
 String shareIcon = 'assets/images/Icons/shareIcon.svg';
 String shareBoxIcon = 'assets/images/Icons/shareBoxIcon.svg';
 String infoIcon = 'assets/images/Icons/infoIcon.svg';

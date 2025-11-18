@@ -86,6 +86,7 @@ Widget buildAppBar({
   String? actionTitle,
   Widget? iconWidget,
   EdgeInsets? buttonMargin,
+  Color? boxColor
 }) {
   return Container(
     width: Get.width,
@@ -141,9 +142,10 @@ Widget buildAppBar({
               child: Container(
                 margin: buttonMargin,
                 decoration: BoxDecoration(
-                  gradient: buttonGradiant(),
+                  gradient: (boxColor is Color)?null:buttonGradiant(),
                   borderRadius: radiusAll6,
                   // boxShadow: shadow(),
+                  color: boxColor
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

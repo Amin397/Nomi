@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
+import 'package:toastification/toastification.dart';
 
 import '../Consts/colors.dart';
 import '../Consts/measures.dart';
@@ -74,30 +75,60 @@ Widget emptyListWidget({required String text}) {
 }
 
 void showSuccessSnackBar({required String body}) {
-  Get.snackbar(
-    '', // عنوان خالی تا فقط پیام نمایش داده بشه
-    body,
-    snackPosition: SnackPosition.TOP,
-    backgroundColor: Colors.green.shade800,
-    colorText: Colors.white,
-    margin: const EdgeInsets.all(10),
-    borderRadius: 12,
-    duration: const Duration(seconds: 3),
-    icon: Lottie.asset(
-      'assets/anims/success.json',
-      height: Get.height * .035,
-      width: Get.height * .035,
-    ),
-    shouldIconPulse: false,
-    isDismissible: true,
+  closeAllSnackBars();
+  closeKeyboard();
+  toastification.showCustom(
+    context: Get.overlayContext,
+    autoCloseDuration: const Duration(seconds: 4),
+    alignment: Alignment.topCenter,
     dismissDirection: DismissDirection.horizontal,
-    forwardAnimationCurve: Curves.easeOutBack,
-    animationDuration: const Duration(milliseconds: 350),
-    messageText: Text(
-      body,
-      textAlign: TextAlign.left,
-      style: const TextStyle(fontSize: 16, color: Colors.white, height: 1.4),
-    ),
+    animationDuration: const Duration(milliseconds: 300),
+    animationBuilder: (context, animation, alignment, child) {
+      return ScaleTransition(
+        scale: animation,
+        child: FadeTransition(opacity: animation, child: child),
+      );
+    },
+    builder: (context, holder) {
+      return Material(
+        color: Colors.transparent,
+        child: Container(
+          width: Get.width,
+          height: Get.height * .08,
+          padding: paddingAll8,
+          margin: paddingSymmetricH12,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: greenColor),
+            borderRadius: radiusAll8,
+          ),
+          child: Row(
+            children: [
+              Lottie.asset(successAnim, height: 40, width: 40),
+              Expanded(
+                child: SizedBox.expand(
+                  child: Align(
+                    alignment: AlignmentGeometry.centerLeft,
+                    child: Text(
+                      body,
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                  toastification.dismissAll();
+                },
+                icon: Icon(Icons.clear, size: 20.0),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 
@@ -147,25 +178,60 @@ void showSuccessSnakeBarTop({required String body}) async {
 }
 
 void showErrorSnackBar({String? body}) {
-  Get.snackbar(
-    'OOhhh...',
-    body ?? 'Something Went Wrong',
-    snackPosition: SnackPosition.TOP,
-    backgroundColor: Colors.orangeAccent,
-    colorText: Colors.black,
-    margin: paddingAll8,
-    borderRadius: 14,
-    duration: const Duration(seconds: 3),
-    icon: Lottie.asset(
-      'assets/anims/failAnim.json',
-      height: Get.height * .03,
-      width: Get.height * .03,
-    ),
-    messageText: Text(
-      body ?? 'Something Went Wrong',
-      textAlign: TextAlign.left,
-      style: const TextStyle(fontSize: 16, color: Colors.black, height: 1.4),
-    ),
+  closeAllSnackBars();
+  closeKeyboard();
+  toastification.showCustom(
+    context: Get.overlayContext,
+    autoCloseDuration: const Duration(seconds: 4),
+    alignment: Alignment.topCenter,
+    dismissDirection: DismissDirection.horizontal,
+    animationDuration: const Duration(milliseconds: 300),
+    animationBuilder: (context, animation, alignment, child) {
+      return ScaleTransition(
+        scale: animation,
+        child: FadeTransition(opacity: animation, child: child),
+      );
+    },
+    builder: (context, holder) {
+      return Material(
+        color: Colors.transparent,
+        child: Container(
+          width: Get.width,
+          height: Get.height * .07,
+          padding: paddingAll8,
+          margin: paddingSymmetricH16,
+          decoration: BoxDecoration(
+            color: mainBgColor,
+            border: Border.all(color: redColor),
+            borderRadius: radiusAll8,
+          ),
+          child: Row(
+            children: [
+              Lottie.asset(failedAnim, height: 40, width: 40),
+              Expanded(
+                child: SizedBox.expand(
+                  child: Align(
+                    alignment: AlignmentGeometry.centerLeft,
+                    child: Text(
+                      body??'Something went wrong',
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                  toastification.dismissAll();
+                },
+                icon: Icon(Icons.clear, size: 20.0),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 

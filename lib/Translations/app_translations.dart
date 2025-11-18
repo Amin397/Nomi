@@ -45,6 +45,7 @@ class AppTranslations extends Translations {
       'createQuestion': 'Create Question',
       'createQuestionSub': 'Add Questions and Answers, only you and your friends can see',
       'createQuestionInfo': 'Custom question is only visible by you and your friends if you send it to them.',
+      'enterNickName': 'Your Nickname is required',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -89,6 +90,7 @@ class AppTranslations extends Translations {
       'createQuestion': 'Crear pregunta',
       'createQuestionSub': 'Agrega preguntas y respuestas, solo tú y tus amigos pueden verlas',
       'createQuestionInfo': 'La pregunta personalizada solo es visible para ti y tus amigos si se la envías.',
+      'enterNickName': 'Se requiere tu apodo',
     },
     'ar_AR': {
       'someCategory': 'فئة ما',
@@ -133,6 +135,7 @@ class AppTranslations extends Translations {
       'createQuestion': 'إنشاء سؤال',
       'createQuestionSub': 'أضف الأسئلة والإجابات، فقط أنت وأصدقاؤك يمكنكم رؤيتها',
       'createQuestionInfo': 'السؤال المخصص سيكون مرئيًا فقط لك ولأصدقائك إذا قمت بإرساله لهم.',
+      'enterNickName': 'لقبك مطلوب',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -178,6 +181,7 @@ class AppTranslations extends Translations {
       'createQuestion': 'Frage erstellen',
       'createQuestionSub': 'Füge Fragen und Antworten hinzu, nur du und deine Freunde können sie sehen',
       'createQuestionInfo': 'Eine benutzerdefinierte Frage ist nur für dich und deine Freunde sichtbar, wenn du sie ihnen sendest.',
+      'enterNickName': 'Dein Spitzname ist erforderlich',
     },
   };
 }

@@ -7,6 +7,7 @@ import 'package:bestie/Views/Dashboard/Widgets/curve_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 class BuildBottomNavigationWidget extends GetView<DashboardController> {
   const BuildBottomNavigationWidget({super.key});
@@ -43,11 +44,7 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SvgPicture.asset(
-                                inboxIcon,
-                                color: (controller.currentIndex.value == 0)
-                                    ? accentColor
-                                    : lightTextColor,
-
+                                (controller.currentIndex.value == 0)?activeInboxIcon:inboxIcon,
                               ),
                               SizedBox(height: 4.0),
                               AutoSizeText(
@@ -89,10 +86,8 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SvgPicture.asset(
-                                premiumIcon,
-                                color: (controller.currentIndex.value == 2)
-                                    ? accentColor
-                                    : lightTextColor,
+                                (controller.currentIndex.value == 2)?activePremiumIcon:premiumIcon,
+
                               ),
                               SizedBox(height: 4.0),
                               AutoSizeText(
