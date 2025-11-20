@@ -8,12 +8,12 @@ import 'package:bestie/Utils/API/web_methods.dart';
 class InboxService {
   final BaseHttpRequest _http = BaseHttpRequest.instance;
 
-  Future<ApiResult?> getAllInbox({required String page}) async {
+  Future<ApiResult?> getAllInbox({required String page , required String perPage}) async {
     return await _http.makeHttpRequest(
       webController: WebController.quiz_links,
       webMethod: WebMethods.inbox,
       type: 'get',
-      queryParameters: {'page': page, 'perPage': '6'},
+      queryParameters: {'page': page, 'perPage': perPage},
       requestKey: 'getAllInbox',
       withToken: true,
     );
@@ -24,6 +24,17 @@ class InboxService {
       webController: WebController.dashboard,
       type: 'get',
       requestKey: 'getDashboards',
+      withToken: true,
+    );
+  }
+
+  Future<ApiResult?> getSingleInbox({required String quizToken}) async {
+    return await _http.makeHttpRequest(
+      webController: WebController.quiz_links,
+      webMethod: WebMethods.public,
+      pathVariable: quizToken,
+      type: 'get',
+      requestKey: 'getSingleInbox',
       withToken: true,
     );
   }

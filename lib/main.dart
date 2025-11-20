@@ -28,17 +28,7 @@ Future<void> main() async {
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    print("Foreground message received: ${message.notification?.body}");
-
-    LocalNotificationService.showNotification(message);
-  });
-
-
   await LocalNotificationService.initialize();
-
-
 
   runApp(MyApp());
 }

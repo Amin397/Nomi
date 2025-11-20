@@ -4,6 +4,11 @@ import 'package:app_links/app_links.dart';
 import 'package:bestie/Controllers/Compose/compose_controller.dart';
 import 'package:bestie/Controllers/Inbox/inbox_controller.dart';
 import 'package:bestie/Controllers/Premium/premium_controller.dart';
+import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Services/notification_service.dart';
+import 'package:bestie/Utils/ApiServices/inbox_service.dart';
+import 'package:bestie/Utils/view_utils.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -22,6 +27,14 @@ class DashboardController extends GetxController {
 
   Future<void> initData() async {
     pageController = PageController(initialPage: currentIndex.value);
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+      print("Foreground message received: ${message.notification?.body}");
+
+
+      LocalNotificationService.showNotification(message);
+    });
+
     _handleIncomingLinks();
   }
 

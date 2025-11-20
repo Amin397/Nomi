@@ -40,7 +40,7 @@ class InboxController extends GetxController {
   }
 
   Future<void> getAllInbox() async {
-    ApiResult? result = await _inboxService.getAllInbox(page: page.toString());
+    ApiResult? result = await _inboxService.getAllInbox(page: page.toString() , perPage: '10');
 
     if (result is ApiResult && result.statusCode == 200) {
       inboxList = InboxModel.listFromJson(result.body!['data']);
@@ -69,6 +69,7 @@ class InboxController extends GetxController {
     isLoadMore(true);
     ApiResult? apiResult = await _inboxService.getAllInbox(
       page: page.toString(),
+      perPage: '10'
     );
 
     if (apiResult is ApiResult && apiResult.statusCode == 200) {
