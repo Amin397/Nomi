@@ -56,8 +56,9 @@ dependencies:
   fl_chart: ^1.1.1
   firebase_core: ^4.2.1
   firebase_messaging: ^16.0.4
-  toastification: ^3.0.3
   flutter_local_notifications: ^19.5.0
+  toastification: ^3.0.3
+  screenshot: ^3.0.0
 
 dev_dependencies:
   flutter_test:

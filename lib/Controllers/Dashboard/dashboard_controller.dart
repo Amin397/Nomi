@@ -17,7 +17,6 @@ class DashboardController extends GetxController {
 
   late PageController pageController;
 
-  final appLinks = AppLinks(); // AppLinks is singleton
 
   @override
   void onInit() {

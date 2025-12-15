@@ -132,51 +132,6 @@ void showSuccessSnackBar({required String body}) {
   );
 }
 
-void showErrorSnakeBarTop({required String body}) async {
-  Get.snackbar(
-    'متاسفیم...',
-    body,
-    forwardAnimationCurve: Curves.fastLinearToSlowEaseIn,
-    backgroundColor: Colors.red.withOpacity(.5),
-    snackPosition: SnackPosition.TOP,
-    margin: paddingAll6,
-    leftBarIndicatorColor: Colors.red.shade800,
-    colorText: Colors.white,
-    animationDuration: const Duration(milliseconds: 800),
-    duration: const Duration(seconds: 4),
-    // boxShadows: shadow(),
-    // icon: Lottie.asset(
-    //   'assets/anims/faild.json',
-    // ),
-    barBlur: 3.0,
-    borderRadius: 10.0,
-    isDismissible: true,
-    // borderWidth: 1.5,
-    // borderColor: Colors.red,
-  );
-}
-
-void showSuccessSnakeBarTop({required String body}) async {
-  Get.snackbar(
-    'Thank You ',
-    body,
-    forwardAnimationCurve: Curves.fastLinearToSlowEaseIn,
-    backgroundColor: Colors.green.withOpacity(.5),
-    snackPosition: SnackPosition.TOP,
-    margin: paddingAll6,
-    colorText: Colors.black,
-    animationDuration: const Duration(milliseconds: 800),
-    duration: const Duration(seconds: 4),
-    icon: Lottie.asset('assets/anims/success.json'),
-    leftBarIndicatorColor: Colors.green.shade800,
-    barBlur: 3.0,
-    borderRadius: 10.0,
-    isDismissible: true,
-    // borderWidth: 1.5,
-    // borderColor: Colors.green,
-  );
-}
-
 void showErrorSnackBar({String? body}) {
   closeAllSnackBars();
   closeKeyboard();

@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Services/notification_service.dart';
 import 'package:bestie/Translations/app_translations.dart';
@@ -12,6 +13,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:toastification/toastification.dart';
 
+
+final appLinks = AppLinks();
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -33,10 +36,13 @@ Future<void> main() async {
   runApp(MyApp());
 }
 
+
+
 class MyApp extends StatelessWidget {
   MyApp({super.key});
 
   final fallback = Locale('en', 'US');
+
 
   @override
   Widget build(BuildContext context) {
