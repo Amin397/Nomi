@@ -11,6 +11,7 @@ import 'package:bestie/Utils/view_utils.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:bestie/main.dart';
 
 class DashboardController extends GetxController {
   RxInt currentIndex = 1.obs;
