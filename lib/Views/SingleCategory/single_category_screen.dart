@@ -134,7 +134,12 @@ class SingleCategoryScreen extends StatelessWidget {
   Widget _buildButton() {
     return InkWell(
       onTap: () {
-        controller.goToCreateOwnQuestion();
+
+        if(Blocs.infoBlock.deviceModel!.hasSubscribe){
+          controller.goToCreateOwnQuestion();
+        }else{
+          showErrorSnackBar(body: 'hasNotSubscribe'.tr);
+        }
       },
       child: Container(
         width: Get.width,

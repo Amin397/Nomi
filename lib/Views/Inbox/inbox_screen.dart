@@ -304,10 +304,8 @@ class InboxScreen extends GetView<InboxController> {
 
         bool delete = false;
         bool? canDelete = await controller.showDeleteConfirmAlert();
-        if(canDelete is bool){
-          delete = await controller.deleteQuizLink(inbox:inbox);
-        }
-
+        delete = await controller.deleteQuizLink(inbox:inbox);
+      
         return delete;
       },
       background: Center(

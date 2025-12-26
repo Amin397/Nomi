@@ -344,6 +344,8 @@ class ComposeScreen extends GetView<ComposeController> {
   }
 
   Widget _buildCategoryItem({required CategoryModel cat, required int index}) {
+
+    print("${BaseHttpRequest.baseFileRequestUrl}${cat.image}");
     return InkWell(
       onTap: () {
         controller.goToSingleCategory(cat: cat);
@@ -367,10 +369,16 @@ class ComposeScreen extends GetView<ComposeController> {
                             fit: BoxFit.cover,
                             errorWidget: (c, x, f) {
                               return Center(
-                                child: Image.asset(
-                                  'assets/images/logo1.png',
-                                  // height: Get.height * .1,
-                                  // width: Get.height * .1,
+                                child: Padding(
+                                  padding: paddingAll24,
+                                  child: ClipRRect(
+                                    borderRadius: radiusAll8,
+                                    child: Image.asset(
+                                      'assets/images/logo.png',
+                                      // height: Get.height * .1,
+                                      // width: Get.height * .1,
+                                    ),
+                                  ),
                                 ),
                               );
                             },

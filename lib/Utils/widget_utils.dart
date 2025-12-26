@@ -136,34 +136,39 @@ Widget buildAppBar({
         if (onTap is Function)
           Flexible(
             flex: 1,
-            child: SizedBox(
-              width: double.maxFinite,
-              height: double.maxFinite,
-              child: Container(
-                margin: buttonMargin,
-                decoration: BoxDecoration(
-                  gradient: (boxColor is Color)?null:buttonGradiant(),
-                  borderRadius: radiusAll6,
-                  // boxShadow: shadow(),
-                  color: boxColor
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    iconWidget!,
-                    SizedBox(width: 8.0),
-                    AutoSizeText(
-                      actionTitle!,
-                      maxLines: 1,
-                      maxFontSize: 20.0,
-                      minFontSize: 10.0,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.w700,
+            child: InkWell(
+              onTap: (){
+                onTap();
+              },
+              child: SizedBox(
+                width: double.maxFinite,
+                height: double.maxFinite,
+                child: Container(
+                  margin: buttonMargin,
+                  decoration: BoxDecoration(
+                    gradient: (boxColor is Color)?null:buttonGradiant(),
+                    borderRadius: radiusAll6,
+                    // boxShadow: shadow(),
+                    color: boxColor
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      iconWidget!,
+                      SizedBox(width: 8.0),
+                      AutoSizeText(
+                        actionTitle!,
+                        maxLines: 1,
+                        maxFontSize: 20.0,
+                        minFontSize: 10.0,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

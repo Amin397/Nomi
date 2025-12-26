@@ -31,10 +31,21 @@ Future<void> main() async {
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  await LocalNotificationService.initialize();
+  try {
+    await LocalNotificationService.initialize();
+  } catch (e) {
+    print('Failed to initialize local notifications: $e');
+  }
+
+  // Check if app was opened via deep link
+
 
   runApp(MyApp());
 }
+
+/// Handle incoming deep links
+/// Supports: https://link.knwme.app/CODE and knwme://open/CODE
+
 
 
 

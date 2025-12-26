@@ -46,9 +46,13 @@ class AppTranslations extends Translations {
       'createQuestionSub': 'Add Questions and Answers, only you and your friends can see',
       'createQuestionInfo': 'Custom question is only visible by you and your friends if you send it to them.',
       'enterNickName': 'Your Nickname is required',
+      'yourSessionAnalytics': 'Your Session Analytics',
+      'hasNotSubscribe': 'To use this section, you must first purchase a subscription',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
+      'hasNotSubscribe': 'Para usar esta sección, primero debes adquirir una suscripción',
+      'yourSessionAnalytics': 'Analítica de tu sesión',
       'Premium': '¡Bienvenido!',
       'inboxDesc': 'Revisa todas las respuestas',
       'inboxButtonText':
@@ -96,6 +100,8 @@ class AppTranslations extends Translations {
       'someCategory': 'فئة ما',
       'Inbox': 'مرحبا',
       'Premium': 'أهلا بك',
+      'hasNotSubscribe': 'لاستخدام هذا القسم، يجب عليك أولاً الاشتراك',
+      'yourSessionAnalytics': 'تحليلات جلستك',
       'inboxDesc': 'تحقق من جميع الإجابات',
       'inboxButtonText':
           'أجب على أسئلة جديدة وأرسلها إلى أصدقائك لترى مدى معرفتهم بك.',
@@ -141,6 +147,7 @@ class AppTranslations extends Translations {
       'Inbox': 'Hallo',
       'Premium': 'Willkommen',
       'inboxDesc': 'Überprüfe alle Antworten',
+      'hasNotSubscribe': 'Um diesen Bereich zu nutzen, musst du zuerst ein Abonnement abschließen',
       'someCategory': 'eine Kategorie',
       'inboxButtonText':
           'Beantworte neue Fragen und sende sie an deine Freunde, um zu sehen, wie gut sie dich kennen.',
@@ -149,6 +156,7 @@ class AppTranslations extends Translations {
           'Sind Sie sicher, dass Sie dieses Element löschen möchten?',
       'delete': 'Löschen',
       'cancel': 'Abbrechen',
+      'yourSessionAnalytics': 'Deine Sitzungsanalysen',
       'deleteSuccess': 'Der Artikel wurde erfolgreich gelöscht',
       'shareAll': 'Alles teilen',
       'answer': 'Antwort',

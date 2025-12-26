@@ -17,7 +17,7 @@ class BaseHttpRequest {
   static final BaseHttpRequest instance = BaseHttpRequest._internal();
 
   static const String baseRequestUrl = 'https://api.knwme.app/api/';
-  static const String baseFileRequestUrl = 'http://91.98.199.84:3000';
+  static const String baseFileRequestUrl = 'https://api.knwme.app';
 
   late Dio dio;
 

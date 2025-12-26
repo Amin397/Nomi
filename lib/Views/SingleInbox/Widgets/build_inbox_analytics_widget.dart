@@ -19,42 +19,45 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
     return SizedBox.expand(
       child: Obx(
         () => (controller.isLoaded.isTrue)
-            ? SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: [
-                    animationConfig(
-                      widget: _buildReviewWidget(),
-                      index: 2,
-                      isVertical: true,
-                    ),
-                    SizedBox(height: 12.0),
-                    animationConfig(
-                      widget: _buildShareResult(),
-                      index: 4,
-                      isVertical: true,
-                    ),
-                    SizedBox(height: 12.0),
-                    ListView.separated(
-                      separatorBuilder: (BuildContext context, int index) {
-                        return Divider();
-                      },
-                      itemCount: controller.inbox.questionIds!.length,
-                      shrinkWrap: true,
-                      physics: const BouncingScrollPhysics(),
-                      itemBuilder: (BuildContext context, int index) {
-                        return animationConfig(
-                          widget: _buildChartPart(
-                            question: controller.dashboard.questions![index],
-                          ),
-                          index: index + 2,
-                          isVertical: true,
-                        );
-                      },
-                    ),
-                  ],
+            ? RepaintBoundary(
+          key: controller.repaintKey,
+              child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      animationConfig(
+                        widget: _buildReviewWidget(),
+                        index: 2,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: 12.0),
+                      animationConfig(
+                        widget: _buildShareResult(),
+                        index: 4,
+                        isVertical: true,
+                      ),
+                      SizedBox(height: 12.0),
+                      ListView.separated(
+                        separatorBuilder: (BuildContext context, int index) {
+                          return Divider();
+                        },
+                        itemCount: controller.inbox.questionIds!.length,
+                        shrinkWrap: true,
+                        physics: const BouncingScrollPhysics(),
+                        itemBuilder: (BuildContext context, int index) {
+                          return animationConfig(
+                            widget: _buildChartPart(
+                              question: controller.dashboard.questions![index],
+                            ),
+                            index: index + 2,
+                            isVertical: true,
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-              )
+            )
             : apiLoading(),
       ),
     );
