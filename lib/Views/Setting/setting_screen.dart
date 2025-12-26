@@ -18,7 +18,7 @@ class SettingScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              buildAppBar(title: 'Inbox'),
+              buildAppBar(title: 'settings'.tr),
               Expanded(
                 child: Container(
                   width: Get.width,
@@ -27,25 +27,25 @@ class SettingScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       animationConfig(
-                        widget: buildTitle(title: 'Settings'),
+                        widget: buildTitle(title: 'settings'.tr),
                         index: 3,
                         isVertical: false,
                         fromLeft: true,
                       ),
                       SizedBox(height: Get.height * .05),
-                      _buildItem(title: 'Data protection', index: 3),
+                      _buildItem(title: 'dataProtection'.tr, index: 3),
                       SizedBox(height: Get.height * .01),
-                      _buildItem(title: 'Terms of Use', index: 4),
+                      _buildItem(title: 'termsOfUse'.tr, index: 4),
                       SizedBox(height: Get.height * .01),
-                      _buildItem(title: 'Imprint', index: 5),
+                      _buildItem(title: 'imprint'.tr, index: 5),
                       SizedBox(height: Get.height * .01),
-                      _buildItem(title: 'Remove Account', index: 6),
+                      _buildItem(title: 'removeAccount'.tr, index: 6),
                       SizedBox(height: Get.height * .03),
 
-                      Text('App Version 1.0.0 (32)'),
+                      Text('${'appVersion'.tr} 1.0.0 (32)'),
 
                       Text(
-                        'With love from Germany ❤️',
+                        'withLove'.tr,
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ],

@@ -48,6 +48,23 @@ class AppTranslations extends Translations {
       'enterNickName': 'Your Nickname is required',
       'yourSessionAnalytics': 'Your Session Analytics',
       'hasNotSubscribe': 'To use this section, you must first purchase a subscription',
+      // Settings
+      'settings': 'Settings',
+      'dataProtection': 'Data protection',
+      'termsOfUse': 'Terms of Use',
+      'imprint': 'Imprint',
+      'removeAccount': 'Remove Account',
+      'appVersion': 'App Version',
+      'withLove': 'With love from Germany ❤️',
+      // Create Question
+      'title': 'Title',
+      'createAnswers': 'Create Answers',
+      'addAnswer': 'Add Answer',
+      'save': 'Save',
+      'singleChoiceQuestion': 'Single Choice question',
+      'whatIsFavoriteColor': 'What is my favorite Color?',
+      // Premium
+      'developing': 'Developing',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
@@ -95,6 +112,23 @@ class AppTranslations extends Translations {
       'createQuestionSub': 'Agrega preguntas y respuestas, solo tú y tus amigos pueden verlas',
       'createQuestionInfo': 'La pregunta personalizada solo es visible para ti y tus amigos si se la envías.',
       'enterNickName': 'Se requiere tu apodo',
+      // Settings
+      'settings': 'Configuración',
+      'dataProtection': 'Protección de datos',
+      'termsOfUse': 'Términos de uso',
+      'imprint': 'Aviso legal',
+      'removeAccount': 'Eliminar cuenta',
+      'appVersion': 'Versión de la app',
+      'withLove': 'Con amor desde Alemania ❤️',
+      // Create Question
+      'title': 'Título',
+      'createAnswers': 'Crear respuestas',
+      'addAnswer': 'Agregar respuesta',
+      'save': 'Guardar',
+      'singleChoiceQuestion': 'Pregunta de opción única',
+      'whatIsFavoriteColor': '¿Cuál es mi color favorito?',
+      // Premium
+      'developing': 'En desarrollo',
     },
     'ar_AR': {
       'someCategory': 'فئة ما',
@@ -142,6 +176,23 @@ class AppTranslations extends Translations {
       'createQuestionSub': 'أضف الأسئلة والإجابات، فقط أنت وأصدقاؤك يمكنكم رؤيتها',
       'createQuestionInfo': 'السؤال المخصص سيكون مرئيًا فقط لك ولأصدقائك إذا قمت بإرساله لهم.',
       'enterNickName': 'لقبك مطلوب',
+      // Settings
+      'settings': 'الإعدادات',
+      'dataProtection': 'حماية البيانات',
+      'termsOfUse': 'شروط الاستخدام',
+      'imprint': 'البصمة القانونية',
+      'removeAccount': 'حذف الحساب',
+      'appVersion': 'إصدار التطبيق',
+      'withLove': 'بكل حب من ألمانيا ❤️',
+      // Create Question
+      'title': 'العنوان',
+      'createAnswers': 'إنشاء الإجابات',
+      'addAnswer': 'إضافة إجابة',
+      'save': 'حفظ',
+      'singleChoiceQuestion': 'سؤال اختيار واحد',
+      'whatIsFavoriteColor': 'ما هو لوني المفضل؟',
+      // Premium
+      'developing': 'قيد التطوير',
     },
     'de_DE': {
       'Inbox': 'Hallo',
@@ -190,6 +241,23 @@ class AppTranslations extends Translations {
       'createQuestionSub': 'Füge Fragen und Antworten hinzu, nur du und deine Freunde können sie sehen',
       'createQuestionInfo': 'Eine benutzerdefinierte Frage ist nur für dich und deine Freunde sichtbar, wenn du sie ihnen sendest.',
       'enterNickName': 'Dein Spitzname ist erforderlich',
+      // Settings
+      'settings': 'Einstellungen',
+      'dataProtection': 'Datenschutz',
+      'termsOfUse': 'Nutzungsbedingungen',
+      'imprint': 'Impressum',
+      'removeAccount': 'Konto löschen',
+      'appVersion': 'App-Version',
+      'withLove': 'Mit Liebe aus Deutschland ❤️',
+      // Create Question
+      'title': 'Titel',
+      'createAnswers': 'Antworten erstellen',
+      'addAnswer': 'Antwort hinzufügen',
+      'save': 'Speichern',
+      'singleChoiceQuestion': 'Einzelauswahl-Frage',
+      'whatIsFavoriteColor': 'Was ist meine Lieblingsfarbe?',
+      // Premium
+      'developing': 'In Entwicklung',
     },
   };
 }

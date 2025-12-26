@@ -33,15 +33,14 @@ class CreateQuestionScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       animationConfig(
-                        widget: buildTitle(title: 'Create Question'),
+                        widget: buildTitle(title: 'createQuestion'.tr),
                         index: 2,
                         isVertical: false,
                         fromLeft: true,
                       ),
                       animationConfig(
                         widget: buildSubTitle(
-                          title:
-                              'Add Questions and Answers,only you and your\nfriends can see',
+                          title: 'createQuestionSub'.tr,
                           align: Alignment.centerLeft,
                           maxLine: 2,
                         ),
@@ -52,8 +51,7 @@ class CreateQuestionScreen extends StatelessWidget {
                       SizedBox(height: Get.height * .01),
                       animationConfig(
                         widget: buildInfoPart(
-                          text:
-                              'Custom question is only visible by you and your friends if you send it to them. ',
+                          text: 'createQuestionInfo'.tr,
                           icon: infoIcon,
                         ),
                         index: 4,
@@ -61,14 +59,14 @@ class CreateQuestionScreen extends StatelessWidget {
                       ),
                       _buildMainQuestion(),
                       buildInfoPart(
-                        text: 'Single Choice question',
+                        text: 'singleChoiceQuestion'.tr,
                         icon: infoIcon,
                       ),
                       buildButton(
                         func: () {
                           controller.createQuestion();
                         },
-                        text: 'Save',
+                        text: 'save'.tr,
                         margin: EdgeInsets.zero,
                         hasShadow: true,
                         fill: true,
@@ -99,7 +97,7 @@ class CreateQuestionScreen extends StatelessWidget {
             Align(
               alignment: AlignmentGeometry.centerLeft,
               child: AutoSizeText(
-                'Create Question',
+                'createQuestion'.tr,
                 maxLines: 1,
                 maxFontSize: 20.0,
                 minFontSize: 10.0,
@@ -113,7 +111,7 @@ class CreateQuestionScreen extends StatelessWidget {
               child: Row(
                 children: [
                   AutoSizeText(
-                    'Title',
+                    'title'.tr,
                     maxLines: 2,
                     maxFontSize: 20.0,
                     minFontSize: 10.0,
@@ -144,7 +142,7 @@ class CreateQuestionScreen extends StatelessWidget {
                       child: Center(
                         child: myTextField(
                             controller: controller.quizTitleTextController,
-                            hint: 'What is my favorite Color?',
+                            hint: 'whatIsFavoriteColor'.tr,
                             textStyle: TextStyle(),
                             formatter: [],
                             onChange: (text){
@@ -162,7 +160,7 @@ class CreateQuestionScreen extends StatelessWidget {
             Align(
               alignment: AlignmentGeometry.centerLeft,
               child: AutoSizeText(
-                'Create Answers',
+                'createAnswers'.tr,
                 maxLines: 1,
                 maxFontSize: 20.0,
                 minFontSize: 10.0,
@@ -214,7 +212,7 @@ class CreateQuestionScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('Add Answer'),
+              Text('addAnswer'.tr),
               SizedBox(width: 8.0),
               Icon(Icons.add),
             ],

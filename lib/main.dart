@@ -52,17 +52,24 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   MyApp({super.key});
 
-  final fallback = Locale('en', 'US');
-
+  static const fallback = Locale('en', 'US');
+  
+  // زبان‌های پشتیبانی شده
+  static const List<String> supportedLangs = ['en_US', 'es_ES', 'ar_AR', 'de_DE'];
 
   @override
   Widget build(BuildContext context) {
     Locale locale = fallback;
     GetStorage box = GetStorage();
     final saved = box.read<String>('lang');
-    if (saved != null) {
-      final parts = saved.split('_');
-      locale = Locale(parts[0], parts[1]);
+    
+    if (saved != null && saved.contains('_')) {
+      // چک کن که زبان جزو زبان‌های پشتیبانی شده باشه
+      if (supportedLangs.contains(saved)) {
+        final parts = saved.split('_');
+        locale = Locale(parts[0], parts[1]);
+      }
+      // اگه زبان پشتیبانی نشده بود، fallback (انگلیسی) استفاده میشه
     }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(

@@ -11,7 +11,7 @@ class PremiumScreen extends GetView<PremiumController> {
     return Scaffold(
       body: SizedBox.expand(
         child: Center(
-          child: Text('Developing'),
+          child: Text('developing'.tr),
         ),
       ),
     );
