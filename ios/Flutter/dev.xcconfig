@@ -1,0 +1,10 @@
+// Configuration for Dev flavor
+#include "Generated.xcconfig"
+
+FLUTTER_TARGET=lib/main_dev.dart
+// اگه می‌خوای bundle ID متفاوت باشه، خط زیر رو تغییر بده
+// و یک app جدید در Firebase Console اضافه کن
+PRODUCT_BUNDLE_IDENTIFIER=com.knwmeapp.knwme
+DISPLAY_NAME=KnwMe Dev
+APP_FLAVOR=dev
+

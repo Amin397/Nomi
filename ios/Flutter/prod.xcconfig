@@ -1,0 +1,8 @@
+// Configuration for Prod flavor
+#include "Generated.xcconfig"
+
+FLUTTER_TARGET=lib/main_prod.dart
+PRODUCT_BUNDLE_IDENTIFIER=com.knwmeapp.knwme
+DISPLAY_NAME=KnwMe
+APP_FLAVOR=prod
+

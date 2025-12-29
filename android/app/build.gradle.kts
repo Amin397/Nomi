@@ -28,6 +28,25 @@ android {
         versionName = flutter.versionName
     }
 
+    // تعریف Product Flavors
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            // اگه می‌خوای package name متفاوت باشه، خط زیر رو uncomment کن
+            // و یک app جدید در Firebase Console اضافه کن
+            // applicationIdSuffix = ".dev"
+            resValue("string", "app_name", "KnwMe Dev")
+            manifestPlaceholders["appName"] = "KnwMe Dev"
+        }
+        create("prod") {
+            dimension = "environment"
+            resValue("string", "app_name", "KnwMe")
+            manifestPlaceholders["appName"] = "KnwMe"
+        }
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("debug")
@@ -45,4 +64,3 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
-

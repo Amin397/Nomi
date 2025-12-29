@@ -60,7 +60,7 @@ class SplashController extends GetxController {
 
       // Only send token if it's not null
       await AuthService().setFireBaseToken(
-        fcmToken: token,
+        fcmToken: token!,
       );
         } catch (e) {
       print('Error setting FCM token: $e');

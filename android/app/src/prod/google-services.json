@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "125647870279",
+    "project_id": "knwme-dev",
+    "storage_bucket": "knwme-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125647870279:android:3eb2b3f090342053b41462",
+        "android_client_info": {
+          "package_name": "com.knwmeapp.knwme"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8tTJlha1dxwSUQ3EcdApD45IBYKRweLU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+
