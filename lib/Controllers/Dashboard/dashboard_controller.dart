@@ -15,25 +15,13 @@ import 'package:get/get.dart';
 class DashboardController extends GetxController {
   RxInt currentIndex = 1.obs;
 
-  bool _isInitialized = false;
   bool _isProcessingDeepLink = false;
-
-  // Completer برای منتظر موندن تا داشبورد کاملاً آماده بشه
   final Completer<void> _readyCompleter = Completer<void>();
 
   @override
   void onInit() {
     super.onInit();
-    _initialize();
-  }
-
-  /// متد اصلی initialization
-  Future<void> _initialize() async {
-    // ۱. تنظیم Firebase Messaging
     _setupFirebaseMessaging();
-
-    // ۲. ثبت callback برای دریافت دیپ‌لینک‌ها
-    _registerDeepLinkCallback();
   }
 
   @override
@@ -42,130 +30,123 @@ class DashboardController extends GetxController {
     _onDashboardReady();
   }
 
-  /// وقتی داشبورد کاملاً آماده و رندر شد
+  /// وقتی داشبورد کاملاً آماده شد
   Future<void> _onDashboardReady() async {
-    // یه فریم صبر کن تا UI کاملاً آماده بشه
-    await Future.delayed(const Duration(milliseconds: 100));
+    // صبر کن تا UI رندر بشه
+    await Future.delayed(const Duration(milliseconds: 500));
 
-    _isInitialized = true;
+    print('✅ [Dashboard] Dashboard is fully ready');
 
-    // اعلام آماده بودن به بقیه قسمت‌ها
+    // اعلام آماده بودن
     if (!_readyCompleter.isCompleted) {
       _readyCompleter.complete();
     }
 
-    print('✅ Dashboard is fully ready');
+    // *** مهم: حالا دیپ لینک رو فعال کن ***
+    deepLinkManager.enableDeepLinkProcessing();
 
-    // مهم: اگر دیپ‌لینک pending داریم (مثلاً initial link در cold start)، پردازش کن
+    // ثبت callback برای دیپ لینک‌های آینده
+    _registerDeepLinkCallback();
+
+    // اگر دیپ لینک pending داریم، پردازش کن
     if (deepLinkManager.hasPendingLink) {
+      print('🔗 [Dashboard] Found pending deep link, processing now...');
       await _processPendingDeepLink();
     }
   }
 
-  /// ثبت callback برای دریافت دیپ‌لینک از DeepLinkManager
+  /// ثبت callback برای دیپ لینک‌های جدید (وقتی اپ باز هست)
   void _registerDeepLinkCallback() {
     deepLinkManager.onDeepLinkReceived = (uri) async {
-      print('📥 [Dashboard] Received deep link from manager: $uri');
+      print('📥 [Dashboard] Received new deep link: $uri');
 
-      // اگر داشبورد آماده است، مستقیم پردازش کن
-      if (_isInitialized && !_isProcessingDeepLink) {
-        // consume کن تا دوباره پردازش نشه
+      if (!_isProcessingDeepLink) {
         deepLinkManager.consumePendingLink();
         await _handleDeepLink(uri);
-      } else {
-        print(
-          '📥 [Dashboard] Not fully ready yet, link already saved as pending',
-        );
-        // DeepLinkManager خودش ذخیره کرده، بعداً در _onDashboardReady پردازش می‌شه
       }
     };
 
     print('✅ [Dashboard] Deep link callback registered');
   }
 
-  /// پردازش pending deep link (مثلاً initial link)
+  /// پردازش دیپ لینک pending
   Future<void> _processPendingDeepLink() async {
     final pendingLink = deepLinkManager.consumePendingLink();
 
     if (pendingLink != null) {
-      print('📥 [Dashboard] Processing pending deep link: $pendingLink');
-
-      // کمی صبر کن تا همه controllerها و UI آماده بشن
+      print('🔗 [Dashboard] Processing pending deep link: $pendingLink');
       await Future.delayed(const Duration(milliseconds: 300));
-
       await _handleDeepLink(pendingLink);
     }
   }
 
   @override
   void onClose() {
-    // پاک کردن callback
     deepLinkManager.onDeepLinkReceived = null;
     super.onClose();
   }
 
   void _setupFirebaseMessaging() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      print("🔔 Foreground message received: ${message.notification?.body}");
+      print("🔔 Foreground message: ${message.notification?.body}");
       LocalNotificationService.showNotification(message);
     });
   }
 
-  /// پردازش اصلی دیپ‌لینک
+  /// پردازش دیپ لینک
   Future<void> _handleDeepLink(Uri uri) async {
     if (_isProcessingDeepLink) {
-      print('⏳ Already processing a deep link, skipping: $uri');
+      print('⏳ [Dashboard] Already processing, skipping: $uri');
       return;
     }
 
     _isProcessingDeepLink = true;
-    print('🔗 Processing deep link: $uri');
+    print('🔗 [Dashboard] Processing deep link: $uri');
 
+
+        showLoadingAlert();
+
+    await Future.delayed(const Duration(seconds: 5));
     try {
       String? code;
 
-      // استخراج کد از فرمت‌های مختلف
       if (uri.host == 'link.knwme.app') {
-        // https://link.knwme.app/CODE
         code = uri.pathSegments.isNotEmpty ? uri.pathSegments.last : null;
       } else if (uri.scheme == 'knwme') {
-        // knwme://open/CODE
         code = uri.pathSegments.isNotEmpty ? uri.pathSegments.last : null;
       }
 
       if (code != null && code.isNotEmpty) {
-        print('✅ Extracted code: $code');
+        print('✅ [Dashboard] Extracted code: $code');
 
-        showLoadingAlert();
         ApiResult? result = await InboxService().openSession(token: code);
-
         Get.back();
-        await Future.delayed(const Duration(milliseconds: 500));
-        if (result!.statusCode == 200) {
+
+        if (result != null && result.statusCode == 200) {
           await Get.toNamed(
             NameRouts.singleSession,
             arguments: {'session': InboxSessionModel.fromJson(result.body!)},
           );
           closeKeyboard();
-
-          // رفرش تب فعلی
           _refreshCurrentTab();
         } else {
           showErrorSnackBar(body: 'Invalid session code');
         }
       } else {
-        print('⚠️ No valid code found in deep link');
+
+        print('⚠️ [Dashboard] No valid code in deep link');
         showErrorSnackBar(body: 'Invalid deep link');
       }
     } catch (e) {
-      print('❌ Error handling deep link: $e');
+      Get.back();
+      print('❌ [Dashboard] Error: $e');
       showErrorSnackBar(body: 'Error processing link');
     } finally {
+      Get.back();
       _isProcessingDeepLink = false;
     }
   }
 
-  /// رفرش تب فعلی بعد از باز کردن سشن
   void _refreshCurrentTab() {
     switch (currentIndex.value) {
       case 0:
@@ -189,7 +170,6 @@ class DashboardController extends GetxController {
   void changePage({required int index}) {
     currentIndex.value = index;
 
-    // فراخوانی onTabResumed برای تب جدید
     switch (index) {
       case 0:
         if (Get.isRegistered<InboxController>()) {
@@ -209,6 +189,5 @@ class DashboardController extends GetxController {
     }
   }
 
-  /// برای استفاده خارجی (اگر جایی نیاز شد منتظر آماده شدن داشبورد بمونه)
   Future<void> waitUntilReady() => _readyCompleter.future;
 }

@@ -6,74 +6,70 @@ import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
+import 'package:bestie/main_common.dart';
 
 class SplashController extends GetxController {
   RxBool isStart = false.obs;
+  bool _hasNavigated = false;
 
   @override
   void onInit() {
-    initData();
     super.onInit();
+    _init();
   }
 
-  Future<void> initData() async {
+  Future<void> _init() async {
     try {
-      print(await StorageUtils.getUserId());
-      print(await StorageUtils.getDeviceId());
-      Future.delayed(const Duration(seconds: 2), () async {
+      print('🚀 [Splash] Init started');
+
+      Future.delayed(const Duration(seconds: 1), () {
         isStart(true);
       });
 
-      if (await StorageUtils.getToken() is String) {
-        ApiResult? result = await AuthService.getInfo();
-        if (result is ApiResult && result.statusCode == 200) {
+      final token = await StorageUtils.getToken();
+      if (token is String) {
+        final ApiResult? result = await AuthService.getInfo();
+        if (result != null && result.statusCode == 200) {
           Blocs.infoBlock.setDeviceData(
             newDeviceModel: DeviceModel.fromJson(result.body!),
           );
         }
-        // Navigate to dashboard regardless of API result
-        await setFCMToken();
       } else {
-        bool canStart = await Blocs.infoBlock.initDevice();
-        // Navigate to dashboard regardless of canStart result
-        await setFCMToken();
+        await Blocs.infoBlock.initDevice();
+      }
+
+      await _setupFCMToken();
+      await Future.delayed(const Duration(seconds: 3));
+
+      _goToDashboard();
+    } catch (e) {
+      print('❌ [Splash] Error: $e');
+      await Future.delayed(const Duration(seconds: 3));
+      _goToDashboard();
+    }
+  }
+
+  Future<void> _setupFCMToken() async {
+    try {
+      final messaging = FirebaseMessaging.instance;
+      await messaging.requestPermission();
+      final token = await messaging.getToken();
+      print('🔔 [Splash] FCM token: $token');
+      if (token != null) {
+        await AuthService().setFireBaseToken(fcmToken: token);
       }
     } catch (e) {
-      print('Error in initData: $e');
-      // If any error occurs, still navigate to dashboard after delay
-      await Future.delayed(const Duration(seconds: 2));
-      _navigateToDashboard();
+      print('❌ [Splash] FCM error: $e');
     }
   }
 
-  Future<void> setFCMToken() async {
-    try {
-      FirebaseMessaging messaging = FirebaseMessaging.instance;
+  void _goToDashboard() {
+    if (_hasNavigated) return;
+    _hasNavigated = true;
 
-      // Request Permission
-      NotificationSettings settings = await messaging.requestPermission();
-
-      // Get Token
-      String? token = await messaging.getToken();
-
-      print('FCM TOKEN : $token');
-
-      // Only send token if it's not null
-      await AuthService().setFireBaseToken(
-        fcmToken: token!,
-      );
-        } catch (e) {
-      print('Error setting FCM token: $e');
-    }
-
-    await Future.delayed(const Duration(seconds: 2));
-    _navigateToDashboard();
-  }
-
-  Future<void> _navigateToDashboard() async{
-
-
-    await Future.delayed(const Duration(seconds: 2));
-    Get.offAllNamed(NameRouts.dashboard);
+    Get.offAllNamed(
+      NameRouts.dashboard,
+      arguments: {'fromSplash': true},
+    );
   }
 }

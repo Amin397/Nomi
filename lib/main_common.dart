@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:bestie/Consts/colors.dart';
-import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
 import 'package:bestie/Services/notification_service.dart';
 import 'package:bestie/Translations/app_translations.dart';
 import 'package:bestie/Utils/routs_utils.dart';
@@ -16,67 +15,73 @@ import 'package:get_storage/get_storage.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:toastification/toastification.dart';
 
-final appLinks = AppLinks();
+final AppLinks appLinks = AppLinks();
 
+/// Deep Link Manager
 class DeepLinkManager {
   static final DeepLinkManager _instance = DeepLinkManager._internal();
   factory DeepLinkManager() => _instance;
   DeepLinkManager._internal();
 
-  Uri? _pendingDeepLink;
+  Uri? _coldStartLink;
+  Uri? _pendingLink;
   StreamSubscription<Uri>? _linkSubscription;
-  bool _isListening = false;
+
+  bool _canProcessDeepLinks = false;
 
   void Function(Uri uri)? onDeepLinkReceived;
 
-  bool get hasPendingLink => _pendingDeepLink != null;
+  bool get hasPendingLink => _pendingLink != null;
+
+  void enableDeepLinkProcessing() {
+    _canProcessDeepLinks = true;
+    print('✅ [DeepLinkManager] Processing enabled');
+  }
 
   Uri? consumePendingLink() {
-    final link = _pendingDeepLink;
-    _pendingDeepLink = null;
+    final link = _pendingLink;
+    _pendingLink = null;
     return link;
   }
 
   Future<void> initialize() async {
-    if (_isListening) return;
-    _isListening = true;
-
-    // 1. Initial link (cold start)
+    // Cold start
     try {
       final initialLink = await appLinks.getInitialLink();
       if (initialLink != null) {
-        _pendingDeepLink = initialLink;
-        print('🔗 [DeepLinkManager] Initial deep link captured: $initialLink');
+        _coldStartLink = initialLink;
+        print('🔗 [DeepLinkManager] Cold start link: $initialLink');
       }
     } catch (e) {
-      print('❌ [DeepLinkManager] Error getting initial link: $e');
+      print('❌ [DeepLinkManager] Cold start error: $e');
     }
 
-    // 2. Listen to incoming links (foreground / from background)
-    _linkSubscription = appLinks.uriLinkStream.listen(
-          (uri) {
-        print('🔗 [DeepLinkManager] Stream deep link received: $uri');
-        _pendingDeepLink = uri;
+    // Stream for new links (foreground / background)
+    _linkSubscription = appLinks.uriLinkStream.listen((uri) async {
+      print('🔗 [DeepLinkManager] Stream link: $uri');
 
-        if (onDeepLinkReceived != null) {
-          print('🔗 [DeepLinkManager] Notifying listener');
-          onDeepLinkReceived!(uri);
-        } else {
-          print('🔗 [DeepLinkManager] No listener yet, saved as pending');
-        }
-      },
-      onError: (error) {
-        print('❌ [DeepLinkManager] Stream error: $error');
-      },
-    );
+      if (_canProcessDeepLinks && onDeepLinkReceived != null) {
+        onDeepLinkReceived!(uri);
+      } else {
+        _pendingLink = uri;
+      }
+    });
+  }
 
-    print('✅ [DeepLinkManager] Initialized and listening');
+  /// Cold start link processing (call after Dashboard ready)
+  Future<void> processColdStartLink() async {
+    if (_coldStartLink != null && _canProcessDeepLinks) {
+      if (onDeepLinkReceived != null) {
+        onDeepLinkReceived!(_coldStartLink!);
+      }
+      _coldStartLink = null;
+    }
   }
 
   void dispose() {
     _linkSubscription?.cancel();
     onDeepLinkReceived = null;
-    _isListening = false;
+    _canProcessDeepLinks = false;
   }
 }
 
@@ -85,31 +90,37 @@ final deepLinkManager = DeepLinkManager();
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   if (FlavorConfig.instance.enableLogging) {
-    print("🔔 Background message received: ${message.notification?.title}");
+    print("🔔 Background message: ${message.notification?.title}");
   }
 }
 
 Future<void> mainCommon() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await GetStorage.init();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
 
   await Firebase.initializeApp();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  FirebaseMessaging.onBackgroundMessage(
+    _firebaseMessagingBackgroundHandler,
+  );
 
   try {
     await LocalNotificationService.initialize();
   } catch (e) {
     if (FlavorConfig.instance.enableLogging) {
-      print('Failed to initialize local notifications: $e');
+      print('❌ Local notification init failed: $e');
     }
   }
 
   if (FlavorConfig.instance.enableLogging) {
-    print('🚀 App started with flavor: ${FlavorConfig.instance.name}');
-    print('📍 Base URL: ${FlavorConfig.instance.baseUrl}');
+    print('🚀 Flavor: ${FlavorConfig.instance.name}');
+    print('🌍 Base URL: ${FlavorConfig.instance.baseUrl}');
   }
 
+  // Initialize deep link manager (capture only)
   await deepLinkManager.initialize();
 
   runApp(MyApp());
@@ -118,21 +129,24 @@ Future<void> mainCommon() async {
 class MyApp extends StatelessWidget {
   MyApp({super.key});
 
-  static const fallback = Locale('en', 'US');
+  static const Locale fallback = Locale('en', 'US');
+
   static const List<String> supportedLangs = [
     'en_US',
     'es_ES',
     'ar_AR',
-    'de_DE'
+    'de_DE',
   ];
 
   @override
   Widget build(BuildContext context) {
     Locale locale = fallback;
-    GetStorage box = GetStorage();
+    final box = GetStorage();
     final saved = box.read<String>('lang');
 
-    if (saved != null && saved.contains('_') && supportedLangs.contains(saved)) {
+    if (saved != null &&
+        saved.contains('_') &&
+        supportedLangs.contains(saved)) {
       final parts = saved.split('_');
       locale = Locale(parts[0], parts[1]);
     }
@@ -145,12 +159,13 @@ class MyApp extends StatelessWidget {
       ),
       child: ToastificationWrapper(
         child: GetMaterialApp(
-          themeMode: ThemeMode.light,
           debugShowCheckedModeBanner: FlavorConfig.isDev,
+          themeMode: ThemeMode.light,
+          initialRoute: NameRouts.splash,
           getPages: PageRout.pages,
           unknownRoute: GetPage(
             name: NameRouts.splash,
-            page: () => const AppEntryWidget(),
+            page: () => SplashScreen(),
           ),
           locale: locale,
           fallbackLocale: fallback,
@@ -166,7 +181,6 @@ class MyApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const AppEntryWidget(),
           theme: ThemeData(
             fontFamily: 'SFPro',
             scaffoldBackgroundColor: mainBgColor,
@@ -176,42 +190,5 @@ class MyApp extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class AppEntryWidget extends StatefulWidget {
-  const AppEntryWidget({super.key});
-
-  @override
-  State<AppEntryWidget> createState() => _AppEntryWidgetState();
-}
-
-class _AppEntryWidgetState extends State<AppEntryWidget> {
-  @override
-  void initState() {
-    super.initState();
-    _navigateBasedOnState();
-  }
-
-  Future<void> _navigateBasedOnState() async {
-    if (Get.routing.current != NameRouts.splash &&
-        Get.currentRoute != '/' &&
-        Get.isRegistered<DashboardController>()) {
-
-      await Future.delayed( const Duration(seconds: 5));
-      Get.offAllNamed(NameRouts.dashboard);
-      return;
-    }
-
-    await Future.delayed(const Duration(seconds: 5));
-
-    if (mounted) {
-      Get.offAllNamed(NameRouts.dashboard);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SplashScreen();
   }
 }

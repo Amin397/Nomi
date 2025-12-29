@@ -4,6 +4,7 @@ import 'package:bestie/Consts/colors.dart';
 import 'package:bestie/Consts/icons_path.dart';
 import 'package:bestie/Consts/measures.dart';
 import 'package:bestie/Controllers/SingleCategory/single_category_controller.dart';
+import 'package:bestie/Models/Auth/device_model.dart';
 import 'package:bestie/Models/Question/category_questions_model.dart';
 import 'package:bestie/Models/Question/question_model.dart';
 import 'package:bestie/Utils/ApiServices/compose_service.dart';
@@ -135,7 +136,7 @@ class SingleCategoryScreen extends StatelessWidget {
     return InkWell(
       onTap: () {
 
-        if(Blocs.infoBlock.deviceModel!.hasSubscribe){
+        if(Blocs.infoBlock.deviceModel is DeviceModel &&  Blocs.infoBlock.deviceModel!.hasSubscribe){
           controller.goToCreateOwnQuestion();
         }else{
           showErrorSnackBar(body: 'hasNotSubscribe'.tr);

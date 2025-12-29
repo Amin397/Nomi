@@ -345,7 +345,6 @@ class ComposeScreen extends GetView<ComposeController> {
 
   Widget _buildCategoryItem({required CategoryModel cat, required int index}) {
 
-    print("${BaseHttpRequest.baseFileRequestUrl}${cat.image}");
     return InkWell(
       onTap: () {
         controller.goToSingleCategory(cat: cat);
@@ -365,7 +364,7 @@ class ComposeScreen extends GetView<ComposeController> {
                     borderRadius: radiusAll8,
                     child: (cat.image is String)
                         ? CachedNetworkImage(
-                            imageUrl: 'http://91.98.199.84:3000${cat.image!}',
+                            imageUrl: '${BaseHttpRequest.baseFileRequestUrl}${cat.image!}',
                             fit: BoxFit.cover,
                             errorWidget: (c, x, f) {
                               return Center(
