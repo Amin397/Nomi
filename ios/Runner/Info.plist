@@ -45,6 +45,8 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	
+	<!-- Deep Linking - URL Schemes -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -58,5 +60,48 @@
 	</array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
+	
+	<!-- Background Modes for Push Notifications & Fetch -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+	
+	<!-- Camera Permission (for image_picker) -->
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs camera access to take photos and videos</string>
+	
+	<!-- Photo Library Permission (for image_picker) -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs access to your photo library to select images</string>
+	
+	<!-- Photo Library Add Permission (for saving images) -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>This app needs permission to save images to your photo library</string>
+	
+	<!-- Microphone Permission (for video recording with image_picker) -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app needs microphone access for video recording</string>
+	
+	<!-- URL Schemes for url_launcher -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>http</string>
+		<string>tel</string>
+		<string>mailto</string>
+		<string>sms</string>
+		<string>whatsapp</string>
+		<string>instagram</string>
+		<string>twitter</string>
+		<string>fb</string>
+		<string>tg</string>
+	</array>
+	
+	<!-- Firebase Cloud Messaging -->
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
+	
 </dict>
 </plist>
