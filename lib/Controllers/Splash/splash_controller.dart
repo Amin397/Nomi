@@ -70,7 +70,10 @@ class SplashController extends GetxController {
     _navigateToDashboard();
   }
 
-  void _navigateToDashboard() {
+  Future<void> _navigateToDashboard() async{
+
+
+    await Future.delayed(const Duration(seconds: 2));
     Get.offAllNamed(NameRouts.dashboard);
   }
 }

@@ -10,13 +10,10 @@ import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/view_utils.dart';
 import 'package:bestie/main_common.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
   RxInt currentIndex = 1.obs;
-
-  late PageController pageController;
 
   bool _isInitialized = false;
   bool _isProcessingDeepLink = false;
@@ -27,7 +24,6 @@ class DashboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    pageController = PageController(initialPage: currentIndex.value);
     _initialize();
   }
 
@@ -105,7 +101,6 @@ class DashboardController extends GetxController {
   void onClose() {
     // پاک کردن callback
     deepLinkManager.onDeepLinkReceived = null;
-    pageController.dispose();
     super.onClose();
   }
 
@@ -193,7 +188,6 @@ class DashboardController extends GetxController {
 
   void changePage({required int index}) {
     currentIndex.value = index;
-    pageController.jumpToPage(index);
 
     // فراخوانی onTabResumed برای تب جدید
     switch (index) {

@@ -1,5 +1,4 @@
-import 'package:bestie/Controllers/Compose/compose_binfing.dart';
-import 'package:bestie/Controllers/Inbox/inbox_binding.dart';
+import 'package:bestie/Controllers/Dashboard/dashboard_binding.dart';
 import 'package:bestie/Views/Compose/compose_screen.dart';
 import 'package:bestie/Views/CreateQuestion/create_question_screen.dart';
 import 'package:bestie/Views/Dashboard/dashboard_screen.dart';
@@ -13,8 +12,7 @@ import 'package:bestie/Views/SingleSession/single_session_screen.dart';
 import 'package:bestie/Views/Splash/splash_screen.dart';
 import 'package:get/get.dart';
 
-
-class NameRouts{
+class NameRouts {
   static const String splash = '/splash';
   static const String dashboard = '/dashboard';
   static const String inbox = '/inbox';
@@ -31,72 +29,71 @@ class NameRouts{
 class PageRout {
   static List<GetPage> pages = [
     GetPage(
-        name: NameRouts.splash,
-        page: () => SplashScreen(),
-        transition: Transition.topLevel,
-        transitionDuration: const Duration(milliseconds: 500)
+      name: NameRouts.splash,
+      page: () => SplashScreen(),
+      transition: Transition.topLevel,
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-        name: NameRouts.dashboard,
-        page: () => DashboardScreen(),
-        transition: Transition.topLevel,
-        transitionDuration: const Duration(milliseconds: 500)
+      name: NameRouts.dashboard,
+      page: () => const DashboardScreen(),
+      binding: DashboardBinding(), // <-- این مهمه!
+      transition: Transition.topLevel,
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-        name: NameRouts.inbox,
-        page: () => InboxScreen(),
-        transition: Transition.topLevel,
-        binding: InboxBinding(),
-        transitionDuration: const Duration(milliseconds: 500)
+      name: NameRouts.inbox,
+      page: () => const InboxScreen(),
+      transition: Transition.topLevel,
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-        name: NameRouts.compose,
-        page: () => ComposeScreen(),
-        transition: Transition.topLevel,
-        binding: ComposeBinding(),
-        transitionDuration: const Duration(milliseconds: 500)
+      name: NameRouts.compose,
+      page: () => const ComposeScreen(),
+      transition: Transition.topLevel,
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-        name: NameRouts.premium,
-        page: () => PremiumScreen(),
-        transition: Transition.topLevel,
-        transitionDuration: const Duration(milliseconds: 500)
+      name: NameRouts.premium,
+      page: () => const PremiumScreen(),
+      transition: Transition.topLevel,
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-        name: NameRouts.singleInbox,
-        page: () => SingleInboxScreen(),
-        transition: Transition.rightToLeft,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.singleInbox,
+      page: () => SingleInboxScreen(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
     GetPage(
-        name: NameRouts.singleFriend,
-        page: () => SingleFriendScreen(),
-        transition: Transition.rightToLeft,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.singleFriend,
+      page: () => SingleFriendScreen(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
     GetPage(
-        name: NameRouts.singleCategory,
-        page: () => SingleCategoryScreen(),
-        transition: Transition.rightToLeft,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.singleCategory,
+      page: () => SingleCategoryScreen(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
     GetPage(
-        name: NameRouts.setting,
-        page: () => SettingScreen(),
-        transition: Transition.downToUp,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.setting,
+      page: () => SettingScreen(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
     GetPage(
-        name: NameRouts.singleSession,
-        page: () => SingleSessionScreen(),
-        transition: Transition.downToUp,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.singleSession,
+      page: () => SingleSessionScreen(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
     GetPage(
-        name: NameRouts.createQuestion,
-        page: () => CreateQuestionScreen(),
-        transition: Transition.downToUp,
-        transitionDuration: const Duration(milliseconds: 350)
+      name: NameRouts.createQuestion,
+      page: () => CreateQuestionScreen(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: 350),
     ),
   ];
 }

@@ -31,7 +31,7 @@ class InboxController extends GetxController {
   @override
   void onInit() {
     scrollController = ScrollController();
-    // initData();
+    initData();
     super.onInit();
   }
 

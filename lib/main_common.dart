@@ -18,7 +18,6 @@ import 'package:toastification/toastification.dart';
 
 final appLinks = AppLinks();
 
-/// Global Deep Link Manager
 class DeepLinkManager {
   static final DeepLinkManager _instance = DeepLinkManager._internal();
   factory DeepLinkManager() => _instance;
@@ -111,7 +110,6 @@ Future<void> mainCommon() async {
     print('📍 Base URL: ${FlavorConfig.instance.baseUrl}');
   }
 
-  // <<<--- خیلی مهم: اینجا initialize کن تا هیچ لینکی از دست نره
   await deepLinkManager.initialize();
 
   runApp(MyApp());
@@ -152,7 +150,7 @@ class MyApp extends StatelessWidget {
           getPages: PageRout.pages,
           unknownRoute: GetPage(
             name: NameRouts.splash,
-            page: () => const AppEntryWidget(), // حالا اینجا هم
+            page: () => const AppEntryWidget(),
           ),
           locale: locale,
           fallbackLocale: fallback,
@@ -168,7 +166,7 @@ class MyApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const AppEntryWidget(), // <<<--- تغییر اصلی: به جای SplashScreen
+          home: const AppEntryWidget(),
           theme: ThemeData(
             fontFamily: 'SFPro',
             scaffoldBackgroundColor: mainBgColor,
@@ -196,27 +194,24 @@ class _AppEntryWidgetState extends State<AppEntryWidget> {
   }
 
   Future<void> _navigateBasedOnState() async {
-    // اگر قبلاً داشبورد باز شده (یعنی اپ از بک‌گراند اومده بالا)
-    // مستقیم برو داشبورد بدون نشان دادن اسپلش طولانی
     if (Get.routing.current != NameRouts.splash &&
         Get.currentRoute != '/' &&
         Get.isRegistered<DashboardController>()) {
-      Get.offAllNamed(NameRouts.dashboard); // <<<--- نام روت داشبوردت رو اینجا بگذار
+
+      await Future.delayed( const Duration(seconds: 5));
+      Get.offAllNamed(NameRouts.dashboard);
       return;
     }
 
-    // در حالت cold start: اسپلش عادی نشون بده
-    // اینجا SplashScreen رو نشون می‌دیم (همون انیمیشن زیباتون)
-    await Future.delayed(const Duration(seconds: 2)); // مدت زمان اسپلش
+    await Future.delayed(const Duration(seconds: 5));
 
     if (mounted) {
-      Get.offAllNamed(NameRouts.dashboard); // یا هر روتی که داشبورد هست
+      Get.offAllNamed(NameRouts.dashboard);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // فقط در cold start این نشون داده می‌شه
     return SplashScreen();
   }
 }
