@@ -175,7 +175,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                         child: Center(
                           child: Row(
                             children: [
-                              SizedBox(
+                              if(!question.fChartWidth!.isNaN)SizedBox(
                                 child: LinearProgressIndicator(
                                   value: question.fChartWidth!.value,
                                   backgroundColor: Colors.white,
@@ -213,7 +213,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                         child: Center(
                           child: Row(
                             children: [
-                              SizedBox(
+                              if(!question.sChartWidth!.isNaN)SizedBox(
                                 child: LinearProgressIndicator(
                                   value: question.sChartWidth!.value,
                                   backgroundColor: Colors.white,
@@ -282,7 +282,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
     return Container(
       margin: paddingSymmetricV8,
       width: Get.width,
-      height: Get.height * .08,
+      height: Get.height * .065,
       child: Stack(
         children: [
           Container(

@@ -33,11 +33,11 @@ class CorrectAnswersModel {
         v: json["__v"],
         createdAt: json["createdAt"] == null
             ? null
-            : DateTime.parse(json["createdAt"]),
+            : DateTime.parse(json["createdAt"]).toLocal(),
         selectedOption: json["selectedOption"],
         token: json["token"],
         updatedAt: json["updatedAt"] == null
             ? null
-            : DateTime.parse(json["updatedAt"]),
+            : DateTime.parse(json["updatedAt"]).toLocal(),
       );
 }

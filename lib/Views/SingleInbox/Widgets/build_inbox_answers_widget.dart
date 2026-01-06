@@ -21,17 +21,28 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
         widget: MediaQuery.removePadding(
           context: context,
           removeTop: true,
-          child: ListView.builder(
-            itemCount: controller.inbox.answeredBy!.length,
-            physics: const BouncingScrollPhysics(),
-            shrinkWrap: true,
-            itemBuilder: (BuildContext context, int index) {
-              return _buildInboxItem(
-                index: index,
-                answerBy: controller.inbox.answeredBy![index],
-              );
-            },
-          ),
+          child: (controller.inbox.answeredBy!.isNotEmpty)
+              ? ListView.builder(
+                  itemCount: controller.inbox.answeredBy!.length,
+                  physics: const BouncingScrollPhysics(),
+                  shrinkWrap: true,
+                  itemBuilder: (BuildContext context, int index) {
+                    return _buildInboxItem(
+                      index: index,
+                      answerBy: controller.inbox.answeredBy![index],
+                    );
+                  },
+                )
+              : SizedBox(
+                  width: Get.width,
+                  height: Get.height * .05,
+                  child: Center(
+                    child: buildInfoPart(
+                      text: 'currentAnswerEmpty'.tr,
+                      icon: infoIcon,
+                    ),
+                  ),
+                ),
         ),
         index: 3,
         isVertical: false,
@@ -43,7 +54,7 @@ class BuildInboxAnswersWidget extends GetView<SingleInboxController> {
   Widget _buildInboxItem({required AnsweredBy answerBy, required int index}) {
     return InkWell(
       onTap: () {
-        controller.goToSingleParticipants(answeredBy: answerBy , );
+        controller.goToSingleParticipants(answeredBy: answerBy);
       },
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,

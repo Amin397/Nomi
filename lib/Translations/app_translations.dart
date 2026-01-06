@@ -8,7 +8,7 @@ class AppTranslations extends Translations {
       'Premium': 'Premium',
       'inboxDesc': 'Check all the Answers',
       'inboxButtonText':
-          'Answer new questions and send them to your friends to see how well they know you.',
+          'Answer new questions and challenge your friends!',
       'inboxSearchHint': 'Serach for a Session by Code #KN2XXX',
       'deleteAlertTitle': 'Are you sure you want to delete this item?',
       'delete': 'Delete',
@@ -72,10 +72,12 @@ class AppTranslations extends Translations {
           'You can share this code with your friends.You can view the responses in your inbox.',
       // Premium
       'developing': 'Developing',
+      'currentAnswerEmpty': 'No one has answered this question yet',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
       'tokenCopy': '¡Token copiado!',
+      'currentAnswerEmpty': 'Nadie ha respondido a esta pregunta todavía',
       'shareSessionDesc':
           'Puedes compartir este código con tus amigos.Puedes ver las respuestas en tu bandeja de entrada.',
       'sessionToken': 'Tu token de sesión:',
@@ -147,6 +149,7 @@ class AppTranslations extends Translations {
     'ar_AR': {
       'someCategory': 'فئة ما',
       'Inbox': 'مرحبا',
+      'currentAnswerEmpty': 'لم يقم أحد بالإجابة على هذا السؤال بعد',
       'tokenCopy': 'تم نسخ الرمز!',
       'Premium': 'أهلا بك',
       'sessionToken': 'رمز الجلسة الخاص بك:',
@@ -217,6 +220,7 @@ class AppTranslations extends Translations {
     'de_DE': {
       'Inbox': 'Hallo',
       'sessionToken': 'Dein Sitzungs-Token:',
+      'currentAnswerEmpty': 'Noch hat niemand diese Frage beantwortet',
       'tokenCopy': 'Token kopiert!',
       'shareSessionDesc':
           'Du kannst diesen Code mit deinen Freunden teilen.Du kannst die Antworten in deinem Posteingang sehen.',

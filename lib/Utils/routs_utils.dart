@@ -63,37 +63,37 @@ class PageRout {
       name: NameRouts.singleInbox,
       page: () => SingleInboxScreen(),
       transition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.singleFriend,
       page: () => SingleFriendScreen(),
       transition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.singleCategory,
       page: () => SingleCategoryScreen(),
       transition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.setting,
       page: () => SettingScreen(),
       transition: Transition.downToUp,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.singleSession,
       page: () => SingleSessionScreen(),
       transition: Transition.downToUp,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.createQuestion,
       page: () => CreateQuestionScreen(),
       transition: Transition.downToUp,
-      transitionDuration: const Duration(milliseconds: 350),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
   ];
 }

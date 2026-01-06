@@ -22,7 +22,7 @@ class SignupController extends GetxController {
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
   ];
-  List<int> get years => List.generate(100, (index) => DateTime.now().year - index);
+  List<int> get years => List.generate(100, (index) => DateTime.now().toLocal().year - index);
 
   void togglePasswordVisibility() {
     isPasswordVisible.value = !isPasswordVisible.value;

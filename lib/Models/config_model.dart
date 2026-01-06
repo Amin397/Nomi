@@ -25,13 +25,13 @@ class ConfigModel {
 
   factory ConfigModel.fromJson(Map<String, dynamic> json) => ConfigModel(
     id: json["_id"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]).toLocal(),
     currentVersion: json["currentVersion"],
     maxQuestionPerQuizLinkWithoutSub: json["maxQuestionPerQuizLinkWithoutSub"],
     maxQuizLinkWithoutSub: json["maxQuizLinkWithoutSub"],
     minVersion: json["minVersion"],
     subscriptionPrice: json["subscriptionPrice"],
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]).toLocal(),
     versionDescription: json["versionDescription"],
   );
 }

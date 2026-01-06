@@ -37,34 +37,10 @@ class BuildDeleteConfirmWidget extends StatelessWidget {
             child: Row(
               children: [
                 Flexible(
-                  flex: 3,
-                  child: InkWell(
-                    onTap: (){
-                      Get.back(result: true);
-                    },
-                    child: Container(
-                      width: double.maxFinite,
-                      height: double.maxFinite,
-                      decoration: BoxDecoration(
-                        gradient: buttonGradiant(),
-                        boxShadow: shadow(),
-                        borderRadius: radiusAll12,
-                      ),
-                      child: Center(
-                        child: AutoSizeText(
-                          'delete'.tr,
-                          style: TextStyle(color: Colors.white, fontSize: 16.0,fontWeight: FontWeight.bold,),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: Get.width * .02),
-                Flexible(
                   flex: 2,
                   child: InkWell(
                     onTap: (){
-                      Get.back(result: false);
+                      Get.back();
                     },
                     child: Container(
                       width: double.maxFinite,
@@ -79,6 +55,30 @@ class BuildDeleteConfirmWidget extends StatelessWidget {
                           maxLines: 1,
                           maxFontSize: 20.0,
                           minFontSize: 10.0,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: Get.width * .02),
+                Flexible(
+                  flex: 3,
+                  child: InkWell(
+                    onTap: (){
+                      Get.back(result: true);
+                    },
+                    child: Container(
+                      width: double.maxFinite,
+                      height: double.maxFinite,
+                      decoration: BoxDecoration(
+                        color: wrongColor,
+                        boxShadow: shadow(),
+                        borderRadius: radiusAll12,
+                      ),
+                      child: Center(
+                        child: AutoSizeText(
+                          'delete'.tr,
+                          style: TextStyle(color: Colors.white, fontSize: 16.0,fontWeight: FontWeight.bold,),
                         ),
                       ),
                     ),

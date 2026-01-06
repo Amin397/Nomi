@@ -55,7 +55,7 @@ class AnsweredBy {
     nickname: json["nickname"],
     lastAnswerAt: json["lastAnswerAt"] == null
         ? null
-        : DateTime.parse(json["lastAnswerAt"]),
+        : DateTime.parse(json["lastAnswerAt"]).toLocal(),
     answers: json["answers"] == null
         ? []
         : List<CorrectAnswer>.from(

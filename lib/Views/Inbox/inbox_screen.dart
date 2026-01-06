@@ -17,8 +17,6 @@ class InboxScreen extends GetView<InboxController> {
 
   @override
   Widget build(BuildContext context) {
-
-
     return Scaffold(
       body: Container(
         padding: paddingAll16,
@@ -26,155 +24,173 @@ class InboxScreen extends GetView<InboxController> {
         width: Get.width,
         child: SafeArea(
           top: true,
-          child: RefreshIndicator(child: Column(
-            children: [
-              animationConfig(
-                widget: _buildSettingPart(),
-                index: 2,
-                isVertical: false,
-                fromLeft: false,
-              ),
-              animationConfig(
-                widget: buildTitle(title: 'Inbox'.tr),
-                index: 2,
-                isVertical: false,
-                fromLeft: true,
-              ),
-              animationConfig(
-                widget: buildSubTitle(
-                  title: 'inboxDesc'.tr,
-                  align: Alignment.centerLeft,
+          child: RefreshIndicator(
+            child: Column(
+              children: [
+                animationConfig(
+                  widget: _buildSettingPart(),
+                  index: 2,
+                  isVertical: false,
+                  fromLeft: false,
                 ),
-                index: 2,
-                isVertical: false,
-                fromLeft: true,
-              ),
-              SizedBox(height: Get.height * .02),
-              Expanded(
-                child: SizedBox.expand(
-                  child: Obx(()=>Column(
-                    children: [
-                      animationConfig(
-                        widget: _buildButton(),
-                        index: 3,
-                        isVertical: true,
-                      ),
-                      SizedBox(height: Get.height * .02),
-                      animationConfig(
-                        widget: _buildSearchBox(),
-                        index: 4,
-                        isVertical: true,
-                      ),
-                      SizedBox(height: Get.height * .01),
-                      Visibility(
-                        visible: controller.hasError.value,
-                        child: Align(
-                          alignment: AlignmentGeometry.centerLeft,
-                          child: Text(
-                            controller.errorText.value,
-                            style: TextStyle(
-                              color: redColor,
+                animationConfig(
+                  widget: buildTitle(title: 'Inbox'.tr),
+                  index: 2,
+                  isVertical: false,
+                  fromLeft: true,
+                ),
+                animationConfig(
+                  widget: buildSubTitle(
+                    title: 'inboxDesc'.tr,
+                    align: Alignment.centerLeft,
+                  ),
+                  index: 2,
+                  isVertical: false,
+                  fromLeft: true,
+                ),
+                SizedBox(height: Get.height * .02),
+                Expanded(
+                  child: SizedBox.expand(
+                    child: Obx(
+                      () => Column(
+                        children: [
+                          animationConfig(
+                            widget: _buildButton(),
+                            index: 3,
+                            isVertical: true,
+                          ),
+                          SizedBox(height: Get.height * .02),
+                          animationConfig(
+                            widget: _buildSearchBox(),
+                            index: 4,
+                            isVertical: true,
+                          ),
+                          SizedBox(height: Get.height * .01),
+                          Visibility(
+                            visible: controller.hasError.value,
+                            child: Align(
+                              alignment: AlignmentGeometry.centerLeft,
+                              child: Text(
+                                controller.errorText.value,
+                                style: TextStyle(color: redColor),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      if(controller.hasError.isTrue)SizedBox(height: Get.height * .01),
-                      Expanded(
-                        child: SizedBox.expand(
-                          child: Obx(
+                          if (controller.hasError.isTrue)
+                            SizedBox(height: Get.height * .01),
+                          Expanded(
+                            child: SizedBox.expand(
+                              child: Obx(
                                 () => (controller.isLoaded.isTrue)
-                                ? Column(
-                              children: [
-                                Expanded(
-                                  child: GetBuilder(
-                                    init: controller,
-                                    id: 'updateInbox',
-                                    builder: (ctx) {
-                                      if(controller.inboxList.isNotEmpty){
-                                        return SizedBox.expand(
-                                          child: ListView.builder(
-                                            itemCount: controller.inboxList.length,
-                                            physics:
-                                            const BouncingScrollPhysics(),
-                                            controller: controller
-                                                .scrollController,
-                                            itemBuilder:
-                                                (
-                                                BuildContext context,
-                                                int index,
-                                                ) {
-                                              return _buildInboxItem(
-                                                  index: index,
-                                                  inbox:controller.inboxList[index]
-                                              );
-                                            },
+                                    ? Column(
+                                        children: [
+                                          Expanded(
+                                            child: GetBuilder(
+                                              init: controller,
+                                              id: 'updateInbox',
+                                              builder: (ctx) {
+                                                if (controller
+                                                    .inboxList
+                                                    .isNotEmpty) {
+                                                  return SizedBox.expand(
+                                                    child: ListView.builder(
+                                                      itemCount: controller
+                                                          .inboxList
+                                                          .length,
+                                                      physics:
+                                                          const BouncingScrollPhysics(),
+                                                      controller: controller
+                                                          .scrollController,
+                                                      itemBuilder:
+                                                          (
+                                                            BuildContext
+                                                            context,
+                                                            int index,
+                                                          ) {
+                                                            return _buildInboxItem(
+                                                              index: index,
+                                                              inbox: controller
+                                                                  .inboxList[index],
+                                                            );
+                                                          },
+                                                    ),
+                                                  );
+                                                } else {
+                                                  return SizedBox(
+                                                    width: Get.width,
+                                                    height: Get.height * .05,
+                                                    child: Center(
+                                                      child: buildInfoPart(
+                                                        text:
+                                                            'There is no Inbox',
+                                                        icon: infoIcon,
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                            ),
                                           ),
-                                        );
-                                      }else{
-                                        return emptyListWidget(text: 'There is no Inbox ');
-                                      }
-                                    },
-                                  ),
-                                ),
-                                AnimatedSwitcher(
-                                  duration: const Duration(
-                                    milliseconds: 200,
-                                  ),
-                                  transitionBuilder:
-                                      (child, animation) =>
-                                      ScaleTransition(
-                                        scale: animation,
-                                        child: FadeTransition(
-                                          opacity: animation,
-                                          child: child,
-                                        ),
-                                      ),
-                                  child: controller.isLoadMore.isTrue
-                                      ? SizedBox(
-                                    width: Get.width,
-                                    key: UniqueKey(),
-                                    height: Get.height * .05,
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment
-                                          .center,
-                                      children: [
-                                        Lottie.asset(
-                                          loadMoreAnim,
-                                        ),
-                                        Text(
-                                          'loading more ...',
-                                          style: TextStyle(
-                                            color: Colors
-                                                .grey
-                                                .shade600,
-                                            fontSize: 12.0,
+                                          AnimatedSwitcher(
+                                            duration: const Duration(
+                                              milliseconds: 200,
+                                            ),
+                                            transitionBuilder:
+                                                (child, animation) =>
+                                                    ScaleTransition(
+                                                      scale: animation,
+                                                      child: FadeTransition(
+                                                        opacity: animation,
+                                                        child: child,
+                                                      ),
+                                                    ),
+                                            child: controller.isLoadMore.isTrue
+                                                ? SizedBox(
+                                                    width: Get.width,
+                                                    key: UniqueKey(),
+                                                    height: Get.height * .05,
+                                                    child: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        Lottie.asset(
+                                                          loadMoreAnim,
+                                                        ),
+                                                        Text(
+                                                          'loading more ...',
+                                                          style: TextStyle(
+                                                            color: Colors
+                                                                .grey
+                                                                .shade600,
+                                                            fontSize: 12.0,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
+                                                : SizedBox(key: UniqueKey()),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                      : SizedBox(
-                                    key: UniqueKey(),
-                                  ),
-                                ),
-                              ],
-                            )
-                                : apiLoading(),
+                                        ],
+                                      )
+                                    : apiLoading(),
+                              ),
+                            ),
                           ),
-                        ),
+                          SizedBox(height: Get.height * .1),
+                        ],
                       ),
-                      SizedBox(height: Get.height * .1),
-                    ],
-                  ),),
+                    ),
+                  ),
                 ),
-              ),
-            ],
-          ), onRefresh: ()async{
-            controller.isLoaded(false);
-            controller.page = 1;
-            controller.getAllInbox();
-          }),
+              ],
+            ),
+            onRefresh: () async {
+              controller.isLoaded(false);
+              controller.page = 1;
+              controller.getAllInbox();
+            },
+          ),
         ),
       ),
     );
@@ -212,7 +228,7 @@ class InboxScreen extends GetView<InboxController> {
       width: Get.width,
       height: Get.height * .08,
       child: InkWell(
-        onTap: (){
+        onTap: () {
           controller.answerNewQuestion();
         },
         child: Stack(
@@ -250,7 +266,10 @@ class InboxScreen extends GetView<InboxController> {
                             maxLines: 3,
                             maxFontSize: 20.0,
                             minFontSize: 10.0,
-                            style: TextStyle(color: Colors.white, fontSize: 15.0),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 15.0,
+                            ),
                           ),
                         ),
                       ),
@@ -287,10 +306,9 @@ class InboxScreen extends GetView<InboxController> {
           hint: 'inboxSearchHint'.tr,
           textStyle: TextStyle(),
           formatter: [],
-          onChange: (text){
-            controller.validateSessionCode(
-            );
-          }
+          onChange: (text) {
+            controller.validateSessionCode();
+          },
         ),
       ),
     );
@@ -301,11 +319,12 @@ class InboxScreen extends GetView<InboxController> {
       key: Key(index.toString()),
       direction: DismissDirection.endToStart,
       confirmDismiss: (direction) async {
-
         bool delete = false;
         bool? canDelete = await controller.showDeleteConfirmAlert();
-        delete = await controller.deleteQuizLink(inbox:inbox);
-      
+        if(canDelete is bool && canDelete){
+          delete = await controller.deleteQuizLink(inbox: inbox);
+        }
+
         return delete;
       },
       background: Center(
@@ -325,7 +344,7 @@ class InboxScreen extends GetView<InboxController> {
       },
       child: InkWell(
         onTap: () {
-          controller.goToSingleInbox(index: index, inbox:inbox,);
+          controller.goToSingleInbox(index: index, inbox: inbox);
         },
         child: Container(
           width: Get.width,
@@ -374,7 +393,7 @@ class InboxScreen extends GetView<InboxController> {
                                       child: Material(
                                         type: MaterialType.transparency,
                                         child: AutoSizeText(
-                                          inbox.title??'',
+                                          inbox.title ?? '',
                                           maxLines: 1,
                                           maxFontSize: 20.0,
                                           minFontSize: 10.0,

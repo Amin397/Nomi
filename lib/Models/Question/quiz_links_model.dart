@@ -39,9 +39,9 @@ class QuizSessionModel {
       token: json['token'],
       totalAnswers: json['totalAnswers'],
       createdAt:
-      json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
+      json['createdAt'] != null ? DateTime.parse(json['createdAt']).toLocal() : null,
       updatedAt:
-      json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
+      json['updatedAt'] != null ? DateTime.parse(json['updatedAt']).toLocal() : null,
       v: json['__v'],
     );
   }

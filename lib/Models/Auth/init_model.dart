@@ -40,8 +40,8 @@ class Device {
     deviceId: json["deviceId"],
     isSubscribed: json["isSubscribed"],
     id: json["_id"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]).toLocal(),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]).toLocal(),
     v: json["__v"],
   );
 }

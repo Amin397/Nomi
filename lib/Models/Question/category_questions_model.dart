@@ -38,10 +38,10 @@ class CategoryQuestionsModel {
             : List<OptionModel>.from(json["options"]!.map((x) => OptionModel.fromJson(x))),
         createdAt: json["createdAt"] == null
             ? null
-            : DateTime.parse(json["createdAt"]),
+            : DateTime.parse(json["createdAt"]).toLocal(),
         updatedAt: json["updatedAt"] == null
             ? null
-            : DateTime.parse(json["updatedAt"]),
+            : DateTime.parse(json["updatedAt"]).toLocal(),
         v: json["__v"],
       );
 

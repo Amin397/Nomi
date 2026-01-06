@@ -140,6 +140,8 @@ Widget buildAppBar({
               onTap: (){
                 onTap();
               },
+              highlightColor: Colors.transparent,
+              splashColor: Colors.transparent,
               child: SizedBox(
                 width: double.maxFinite,
                 height: double.maxFinite,

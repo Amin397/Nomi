@@ -18,7 +18,20 @@ class SettingScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              buildAppBar(title: 'settings'.tr),
+              animationConfig(
+                widget: Align(
+                  alignment: AlignmentGeometry.centerLeft,
+                  child: IconButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    icon: Icon(Icons.clear),
+                  ),
+                ),
+                index: 3,
+                isVertical: false,
+                fromLeft: true,
+              ),
               Expanded(
                 child: Container(
                   width: Get.width,
