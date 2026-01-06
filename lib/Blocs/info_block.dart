@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:bestie/Models/Auth/device_model.dart';
 import 'package:bestie/Models/Auth/init_model.dart';
 import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Models/config_model.dart';
 import 'package:bestie/Utils/ApiServices/auth_service.dart';
 import 'package:bestie/Utils/storage_utils.dart';
 
@@ -15,6 +16,7 @@ class InfoBlock {
 
   InitModel? info;
   DeviceModel? deviceModel;
+  ConfigModel? configModel;
 
   void setData({required InitModel model}) {
     info = model;
@@ -24,6 +26,11 @@ class InfoBlock {
   void setDeviceData({required DeviceModel newDeviceModel}) async{
     await StorageUtils.setDeviceId(deviceId: newDeviceModel.deviceId);
     deviceModel = newDeviceModel;
+    sync();
+  }
+
+  void setAppConfig({required ConfigModel newConfigModel}) async{
+    configModel = newConfigModel;
     sync();
   }
 
@@ -57,5 +64,6 @@ class InfoBlock {
   void sync() {
     streamController.sink.add(info);
     streamController.sink.add(deviceModel);
+    streamController.sink.add(configModel);
   }
 }

@@ -9,10 +9,10 @@ class CurvePainter extends CustomPainter {
     final path = Path();
 
     // تنظیمات
-    const double cornerRadius = 35.0;
-    const double fabRadius = 35.0;   // نصف قطر FAB
-    const double notchMargin = 50.0;
-    const double curveDepth = 45.0;
+    const double cornerRadius = 30.0;
+    const double fabRadius = 30.0;   // نصف قطر FAB
+    const double notchMargin = 45.0;
+    const double curveDepth = 30.0;
 
     final double fabX = size.width / 2;
     final double notchWidth = (fabRadius * 2) + (notchMargin * 2);

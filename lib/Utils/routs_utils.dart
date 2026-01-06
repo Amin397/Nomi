@@ -32,32 +32,32 @@ class PageRout {
       name: NameRouts.splash,
       page: () => SplashScreen(),
       transition: Transition.topLevel,
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.dashboard,
       page: () => const DashboardScreen(),
       binding: DashboardBinding(), // <-- این مهمه!
       transition: Transition.topLevel,
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.inbox,
       page: () => const InboxScreen(),
       transition: Transition.topLevel,
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.compose,
       page: () => const ComposeScreen(),
       transition: Transition.topLevel,
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.premium,
       page: () => const PremiumScreen(),
       transition: Transition.topLevel,
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 150),
     ),
     GetPage(
       name: NameRouts.singleInbox,

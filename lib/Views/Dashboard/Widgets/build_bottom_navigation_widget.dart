@@ -19,11 +19,11 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
       child: Container(
         width: Get.width,
         margin: EdgeInsets.only(left: 16.0, right: 16.0, bottom: 24.0),
-        height: Get.height * .08,
+        height: Get.height * .06,
         child: Stack(
           children: [
             CustomPaint(
-              size: Size(Get.width, Get.height * .08),
+              size: Size(Get.width, Get.height * .06),
               painter: CurvePainter(),
               child: Obx(
                 () => Row(
@@ -31,8 +31,8 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                     Flexible(
                       flex: 1,
                       child: InkWell(
-                        onTap: (){
-                          controller.changePage(index:0);
+                        onTap: () {
+                          controller.changePage(index: 0);
                         },
                         customBorder: RoundedRectangleBorder(
                           borderRadius: radiusAll36,
@@ -44,7 +44,11 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SvgPicture.asset(
-                                (controller.currentIndex.value == 0)?activeInboxIcon:inboxIcon,
+                                (controller.currentIndex.value == 0)
+                                    ? activeInboxIcon
+                                    : inboxIcon,
+                                height: 22.5,
+                                width: 22.5,
                               ),
                               SizedBox(height: 4.0),
                               AutoSizeText(
@@ -59,7 +63,8 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                                   fontSize: (controller.currentIndex.value == 0)
                                       ? 16.0
                                       : 14.0,
-                                  fontWeight: (controller.currentIndex.value == 0)
+                                  fontWeight:
+                                      (controller.currentIndex.value == 0)
                                       ? FontWeight.bold
                                       : FontWeight.w500,
                                 ),
@@ -73,8 +78,8 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                     Flexible(
                       flex: 1,
                       child: InkWell(
-                        onTap: (){
-                          controller.changePage(index:2);
+                        onTap: () {
+                          controller.changePage(index: 2);
                         },
                         customBorder: RoundedRectangleBorder(
                           borderRadius: radiusAll36,
@@ -86,8 +91,11 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SvgPicture.asset(
-                                (controller.currentIndex.value == 2)?activePremiumIcon:premiumIcon,
-
+                                (controller.currentIndex.value == 2)
+                                    ? activePremiumIcon
+                                    : premiumIcon,
+                                height: 22.5,
+                                width: 22.5,
                               ),
                               SizedBox(height: 4.0),
                               AutoSizeText(
@@ -102,7 +110,8 @@ class BuildBottomNavigationWidget extends GetView<DashboardController> {
                                   fontSize: (controller.currentIndex.value == 2)
                                       ? 16.0
                                       : 14.0,
-                                  fontWeight: (controller.currentIndex.value == 2)
+                                  fontWeight:
+                                      (controller.currentIndex.value == 2)
                                       ? FontWeight.bold
                                       : FontWeight.w500,
                                 ),

@@ -47,9 +47,9 @@ class DashboardScreen extends GetView<DashboardController> {
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 300),
-            height: 70.0,
-            width: 70.0,
-            margin: EdgeInsets.only(bottom: 65.0),
+            height: 60.0,
+            width: 60.0,
+            margin: EdgeInsets.only(bottom: 60.0),
             decoration: BoxDecoration(
               color: Colors.white,
               gradient: (controller.currentIndex.value != 1)
@@ -73,7 +73,7 @@ class DashboardScreen extends GetView<DashboardController> {
                 color: (controller.currentIndex.value != 1)
                     ? Colors.grey
                     : Colors.white,
-                size: 35.0,
+                size: 30.0,
               ),
             ),
           ),

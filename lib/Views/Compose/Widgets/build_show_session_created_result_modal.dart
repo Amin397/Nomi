@@ -22,10 +22,10 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
   Widget build(BuildContext context) {
     return Container(
       width: Get.width,
-      height: Get.height * .55,
+      height: Get.height * .6,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12.0)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
       ),
       padding: paddingAll12,
       child: SafeArea(
@@ -38,8 +38,18 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
               width: Get.height * .25,
             ),
             Text(
-              'Your Session Token : ',
+              'shareSessionDesc'.tr,
+              textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey.shade600),
+            ),
+            SizedBox(height: 12.0),
+            Text(
+              'sessionToken'.tr,
+              style: TextStyle(
+                color: Colors.grey.shade900,
+                fontSize: 18.0,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             SizedBox(height: 12.0),
             SelectableText(
@@ -53,17 +63,22 @@ class BuildShowSessionCreatedResultModal extends GetView<ComposeController> {
               children: [
                 IconButton(
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: 'https://link.knwme.app/$sessionToken'));
+                    Clipboard.setData(
+                      ClipboardData(
+                        text: 'https://link.knwme.app/$sessionToken',
+                      ),
+                    );
                     closeAllSnackBars();
-                    showSuccessSnackBar(body: 'Token Copied!');
+                    showSuccessSnackBar(body: 'tokenCopy'.tr);
                   },
                   icon: Icon(Icons.copy_all, size: 35.0),
                 ),
                 SizedBox(width: Get.width * .1),
                 IconButton(
-                  onPressed: () async{
+                  onPressed: () async {
                     SharePlus.instance.share(
-                        ShareParams(text: 'https://link.knwme.app/$sessionToken')
+                      ShareParams(text: 'https://link.knwme.app/$sessionToken' ,title: 'sessionToken'.tr),
+
                     );
                   },
                   icon: Icon(Icons.share_outlined, size: 35.0),

@@ -6,4 +6,5 @@ enum WebMethods {
   category,
   device,
   public,
+  app_config,
 }

@@ -1,6 +1,8 @@
 import 'package:bestie/Blocs/blocs.dart';
 import 'package:bestie/Models/Auth/device_model.dart';
 import 'package:bestie/Models/api_result.dart';
+import 'package:bestie/Models/config_model.dart';
+import 'package:bestie/Utils/ApiServices/app_config_service.dart';
 import 'package:bestie/Utils/ApiServices/auth_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
@@ -63,13 +65,16 @@ class SplashController extends GetxController {
     }
   }
 
-  void _goToDashboard() {
+  Future<void> _goToDashboard() async {
+    ApiResult? result = await AppConfigService.getAppConfig();
+
+    Blocs.infoBlock.setAppConfig(
+      newConfigModel: ConfigModel.fromJson(result!.body!),
+    );
+
     if (_hasNavigated) return;
     _hasNavigated = true;
 
-    Get.offAllNamed(
-      NameRouts.dashboard,
-      arguments: {'fromSplash': true},
-    );
+    Get.offAllNamed(NameRouts.dashboard, arguments: {'fromSplash': true});
   }
 }

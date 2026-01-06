@@ -31,16 +31,23 @@ class ComposeScreen extends GetView<ComposeController> {
                 ? Column(
                     children: [
                       SizedBox(height: 16.0),
-                      _buildTrashIcon(),
-                      animationConfig(
-                        widget: Padding(
-                          padding: paddingSymmetricH16,
-                          child: buildTitle(title: 'compose'.tr),
-                        ),
-                        index: 2,
-                        isVertical: false,
-                        fromLeft: true,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: animationConfig(
+                              widget: Padding(
+                                padding: paddingSymmetricH16,
+                                child: buildTitle(title: 'compose'.tr),
+                              ),
+                              index: 2,
+                              isVertical: false,
+                              fromLeft: true,
+                            ),
+                          ),
+                          _buildTrashIcon(),
+                        ],
                       ),
+
                       animationConfig(
                         widget: Padding(
                           padding: paddingSymmetricH16,
@@ -344,7 +351,6 @@ class ComposeScreen extends GetView<ComposeController> {
   }
 
   Widget _buildCategoryItem({required CategoryModel cat, required int index}) {
-
     return InkWell(
       onTap: () {
         controller.goToSingleCategory(cat: cat);
@@ -364,7 +370,8 @@ class ComposeScreen extends GetView<ComposeController> {
                     borderRadius: radiusAll8,
                     child: (cat.image is String)
                         ? CachedNetworkImage(
-                            imageUrl: '${BaseHttpRequest.baseFileRequestUrl}${cat.image!}',
+                            imageUrl:
+                                '${BaseHttpRequest.baseFileRequestUrl}${cat.image!}',
                             fit: BoxFit.cover,
                             errorWidget: (c, x, f) {
                               return Center(
@@ -459,9 +466,11 @@ class ComposeScreen extends GetView<ComposeController> {
           return Align(
             alignment: AlignmentGeometry.centerRight,
             child: InkWell(
-              onTap: (){
-controller.deleteThisSessionAlert();
+              onTap: () {
+                controller.deleteThisSessionAlert();
               },
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
               child: Container(
                 margin: paddingAll12,
                 height: Get.height * .05,

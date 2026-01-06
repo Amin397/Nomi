@@ -116,6 +116,7 @@ class SingleCategoryController extends GetxController {
       questionModel: question,
       answer: answer,
     );
+
     Get.back();
     if (result is ApiResult && result.statusCode == 201) {
       for (var o in question.options!) {

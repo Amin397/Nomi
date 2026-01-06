@@ -34,94 +34,85 @@ class SingleCategoryScreen extends StatelessWidget {
                   height: double.maxFinite,
                   width: Get.width,
                   padding: paddingAll16,
-                  child: Column(
-                    children: [
-                      animationConfig(
-                        widget: buildTitle(
-                          title: controller.category.title ?? '',
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: [
+                        animationConfig(
+                          widget: buildTitle(
+                            title: controller.category.title ?? '',
+                          ),
+                          index: 2,
+                          isVertical: false,
+                          fromLeft: false,
                         ),
-                        index: 2,
-                        isVertical: false,
-                        fromLeft: false,
-                      ),
-                      animationConfig(
-                        widget: buildSubTitle(
-                          title: 'singleCategorySubText'.tr,
-                          align: Alignment.centerLeft,
+                        animationConfig(
+                          widget: buildSubTitle(
+                            title: 'singleCategorySubText'.tr,
+                            align: Alignment.centerLeft,
+                          ),
+                          index: 2,
+                          isVertical: false,
+                          fromLeft: false,
                         ),
-                        index: 2,
-                        isVertical: false,
-                        fromLeft: false,
-                      ),
-                      SizedBox(height: Get.height * .02),
-                      animationConfig(
-                        widget: _buildButton(),
-                        index: 3,
-                        isVertical: true,
-                      ),
-                      SizedBox(height: Get.height * .02),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: AutoSizeText(
-                          'questions'.tr,
-                          maxLines: 1,
-                          maxFontSize: 20.0,
-                          minFontSize: 10.0,
-                          style: TextStyle(
-                            fontFamily: 'sfBold',
-                            fontSize: 14.0,
+                        SizedBox(height: Get.height * .02),
+                        animationConfig(
+                          widget: _buildButton(),
+                          index: 3,
+                          isVertical: true,
+                        ),
+                        SizedBox(height: Get.height * .02),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: AutoSizeText(
+                            'questions'.tr,
+                            maxLines: 1,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(
+                              fontFamily: 'sfBold',
+                              fontSize: 14.0,
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(height: Get.height * .01),
-                      animationConfig(
-                        widget: buildInfoPart(
-                          text: 'tapOnQuestions'.tr,
-                          icon: infoIcon,
-                        ),
-                        index: 3,
-                        isVertical: true,
-                      ),
-                      SizedBox(height: Get.height * .01),
-                      Expanded(
-                        child: SizedBox(
-                          height: double.maxFinite,
-                          width: Get.width,
-                          child: Obx(
-                            () => (controller.isLoaded.isTrue)
-                                ? (controller.questionList.isNotEmpty)
-                                      ? ListView.separated(
-                                          separatorBuilder:
-                                              (
-                                                BuildContext context,
-                                                int index,
-                                              ) {
-                                                return Divider();
-                                              },
-                                          itemCount:
-                                              controller.questionList.length,
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          itemBuilder:
-                                              (
-                                                BuildContext context,
-                                                int index,
-                                              ) {
-                                                return _buildItem(
-                                                  question: controller
-                                                      .questionList[index],
-                                                  index: index,
-                                                );
-                                              },
-                                        )
-                                      : emptyListWidget(
-                                          text: 'There is no question',
-                                        )
-                                : apiLoading(),
+                        SizedBox(height: Get.height * .01),
+                        animationConfig(
+                          widget: buildInfoPart(
+                            text: 'tapOnQuestions'.tr,
+                            icon: infoIcon,
                           ),
+                          index: 3,
+                          isVertical: true,
                         ),
-                      ),
-                    ],
+                        SizedBox(height: Get.height * .01),
+                        Obx(
+                          () => (controller.isLoaded.isTrue)
+                              ? (controller.questionList.isNotEmpty)
+                                    ? ListView.separated(
+                                        separatorBuilder:
+                                            (BuildContext context, int index) {
+                                              return Divider();
+                                            },
+                                        itemCount: controller.questionList.length,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
+                                              return _buildItem(
+                                                question: controller
+                                                    .questionList[index],
+                                                index: index,
+                                              );
+                                            },
+                                      )
+                                    : emptyListWidget(
+                                        text: 'There is no question',
+                                      )
+                              : apiLoading(),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -135,10 +126,10 @@ class SingleCategoryScreen extends StatelessWidget {
   Widget _buildButton() {
     return InkWell(
       onTap: () {
-
-        if(Blocs.infoBlock.deviceModel is DeviceModel &&  Blocs.infoBlock.deviceModel!.hasSubscribe){
+        if (Blocs.infoBlock.deviceModel is DeviceModel &&
+            Blocs.infoBlock.deviceModel!.hasSubscribe) {
           controller.goToCreateOwnQuestion();
-        }else{
+        } else {
           showErrorSnackBar(body: 'hasNotSubscribe'.tr);
         }
       },
@@ -301,7 +292,8 @@ class SingleCategoryScreen extends StatelessWidget {
                 ),
               ),
               child: AnimatedCrossFade(
-                duration: const Duration(milliseconds: 250),
+                duration: const Duration(milliseconds: 150),
+                alignment: Alignment.bottomLeft,
                 firstChild: const SizedBox.shrink(),
                 secondChild: Padding(
                   padding: const EdgeInsets.all(8.0),
@@ -315,16 +307,14 @@ class SingleCategoryScreen extends StatelessWidget {
                     itemBuilder: (BuildContext context, int index) {
                       OptionModel answer = question.options![index];
                       return InkWell(
-                        onTap: () async{
-
-
-                          if(answer.isCorrect.isTrue){
+                        onTap: () async {
+                          if (answer.isCorrect.isTrue) {
                             for (var o in question.options!) {
                               o.isCorrect(false);
                             }
                             Blocs.sessionBloc.removeQuiz(quiz: question);
                             question.isAdded(false);
-                          }else{
+                          } else {
                             for (var o in question.options!) {
                               o.isCorrect(false);
                             }
@@ -332,9 +322,11 @@ class SingleCategoryScreen extends StatelessWidget {
                               answer: answer.option!,
                               question: question,
                             );
-                            if(s is bool && s){
+                            if (s is bool && s) {
                               answer.isCorrect(true);
-                              if(!Blocs.sessionBloc.sessionQuiz.any((e)=>e.id == question.id)){
+                              if (!Blocs.sessionBloc.sessionQuiz.any(
+                                (e) => e.id == question.id,
+                              )) {
                                 Blocs.sessionBloc.addQuiz(newQuiz: question);
                               }
                               question.isAdded(true);
@@ -342,8 +334,6 @@ class SingleCategoryScreen extends StatelessWidget {
                           }
 
                           print(Blocs.sessionBloc.sessionQuiz.length);
-
-
                         },
                         child: Obx(
                           () => AnimatedContainer(

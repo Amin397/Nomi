@@ -43,11 +43,14 @@ class AppTranslations extends Translations {
       'premiumOnly': 'Premium Only',
       'tapOnQuestions': 'Tap on a question to see the answers',
       'createQuestion': 'Create Question',
-      'createQuestionSub': 'Add Questions and Answers, only you and your friends can see',
-      'createQuestionInfo': 'Custom question is only visible by you and your friends if you send it to them.',
+      'createQuestionSub':
+          'Add Questions and Answers, only you and your friends can see',
+      'createQuestionInfo':
+          'Custom question is only visible by you and your friends if you send it to them.',
       'enterNickName': 'Your Nickname is required',
       'yourSessionAnalytics': 'Your Session Analytics',
-      'hasNotSubscribe': 'To use this section, you must first purchase a subscription',
+      'hasNotSubscribe':
+          'To use this section, you must first purchase a subscription',
       // Settings
       'settings': 'Settings',
       'dataProtection': 'Data protection',
@@ -61,14 +64,23 @@ class AppTranslations extends Translations {
       'createAnswers': 'Create Answers',
       'addAnswer': 'Add Answer',
       'save': 'Save',
+      'tokenCopy': 'Token Copied!',
       'singleChoiceQuestion': 'Single Choice question',
       'whatIsFavoriteColor': 'What is my favorite Color?',
+      'sessionToken': 'Your Session Token:',
+      'shareSessionDesc':
+          'You can share this code with your friends.You can view the responses in your inbox.',
       // Premium
       'developing': 'Developing',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
-      'hasNotSubscribe': 'Para usar esta sección, primero debes adquirir una suscripción',
+      'tokenCopy': '¡Token copiado!',
+      'shareSessionDesc':
+          'Puedes compartir este código con tus amigos.Puedes ver las respuestas en tu bandeja de entrada.',
+      'sessionToken': 'Tu token de sesión:',
+      'hasNotSubscribe':
+          'Para usar esta sección, primero debes adquirir una suscripción',
       'yourSessionAnalytics': 'Analítica de tu sesión',
       'Premium': '¡Bienvenido!',
       'inboxDesc': 'Revisa todas las respuestas',
@@ -109,8 +121,10 @@ class AppTranslations extends Translations {
       'premiumOnly': 'Solo premium',
       'tapOnQuestions': 'Toca una pregunta para ver las respuestas',
       'createQuestion': 'Crear pregunta',
-      'createQuestionSub': 'Agrega preguntas y respuestas, solo tú y tus amigos pueden verlas',
-      'createQuestionInfo': 'La pregunta personalizada solo es visible para ti y tus amigos si se la envías.',
+      'createQuestionSub':
+          'Agrega preguntas y respuestas, solo tú y tus amigos pueden verlas',
+      'createQuestionInfo':
+          'La pregunta personalizada solo es visible para ti y tus amigos si se la envías.',
       'enterNickName': 'Se requiere tu apodo',
       // Settings
       'settings': 'Configuración',
@@ -133,10 +147,14 @@ class AppTranslations extends Translations {
     'ar_AR': {
       'someCategory': 'فئة ما',
       'Inbox': 'مرحبا',
+      'tokenCopy': 'تم نسخ الرمز!',
       'Premium': 'أهلا بك',
+      'sessionToken': 'رمز الجلسة الخاص بك:',
       'hasNotSubscribe': 'لاستخدام هذا القسم، يجب عليك أولاً الاشتراك',
       'yourSessionAnalytics': 'تحليلات جلستك',
       'inboxDesc': 'تحقق من جميع الإجابات',
+      'shareSessionDesc':
+          'يمكنك مشاركة هذا الرمز مع أصدقائك.يمكنك عرض الردود في صندوق الوارد الخاص بك.',
       'inboxButtonText':
           'أجب على أسئلة جديدة وأرسلها إلى أصدقائك لترى مدى معرفتهم بك.',
       'inboxSearchHint': 'ابحث عن جلسة باستخدام الرمز #KN2XXX',
@@ -173,8 +191,10 @@ class AppTranslations extends Translations {
       'premiumOnly': 'خاص بالمميزين فقط',
       'tapOnQuestions': 'اضغط على سؤال لعرض الإجابات',
       'createQuestion': 'إنشاء سؤال',
-      'createQuestionSub': 'أضف الأسئلة والإجابات، فقط أنت وأصدقاؤك يمكنكم رؤيتها',
-      'createQuestionInfo': 'السؤال المخصص سيكون مرئيًا فقط لك ولأصدقائك إذا قمت بإرساله لهم.',
+      'createQuestionSub':
+          'أضف الأسئلة والإجابات، فقط أنت وأصدقاؤك يمكنكم رؤيتها',
+      'createQuestionInfo':
+          'السؤال المخصص سيكون مرئيًا فقط لك ولأصدقائك إذا قمت بإرساله لهم.',
       'enterNickName': 'لقبك مطلوب',
       // Settings
       'settings': 'الإعدادات',
@@ -196,9 +216,14 @@ class AppTranslations extends Translations {
     },
     'de_DE': {
       'Inbox': 'Hallo',
+      'sessionToken': 'Dein Sitzungs-Token:',
+      'tokenCopy': 'Token kopiert!',
+      'shareSessionDesc':
+          'Du kannst diesen Code mit deinen Freunden teilen.Du kannst die Antworten in deinem Posteingang sehen.',
       'Premium': 'Willkommen',
       'inboxDesc': 'Überprüfe alle Antworten',
-      'hasNotSubscribe': 'Um diesen Bereich zu nutzen, musst du zuerst ein Abonnement abschließen',
+      'hasNotSubscribe':
+          'Um diesen Bereich zu nutzen, musst du zuerst ein Abonnement abschließen',
       'someCategory': 'eine Kategorie',
       'inboxButtonText':
           'Beantworte neue Fragen und sende sie an deine Freunde, um zu sehen, wie gut sie dich kennen.',
@@ -229,17 +254,21 @@ class AppTranslations extends Translations {
       'questions': 'Frage',
       'answerQuestion': 'Fragen beantworten',
       'composeSendText': '5 Fragen senden',
-      'sessionNameText': 'Füge einen Sitzungsnamen hinzu (nur für dich sichtbar)',
+      'sessionNameText':
+          'Füge einen Sitzungsnamen hinzu (nur für dich sichtbar)',
       'myOwn': 'Mein Eigenes',
-      'composeInfoText': 'Sieh dir alle Kategorien an und wähle deine Fragen aus',
+      'composeInfoText':
+          'Sieh dir alle Kategorien an und wähle deine Fragen aus',
       'category': 'Kategorie',
       'singleCategorySubText': 'Wähle und beantworte Fragen',
       'createOwnQuestion': 'Erstelle deine eigenen Fragen!',
       'premiumOnly': 'Nur für Premium-Nutzer',
       'tapOnQuestions': 'Tippe auf eine Frage, um die Antworten zu sehen',
       'createQuestion': 'Frage erstellen',
-      'createQuestionSub': 'Füge Fragen und Antworten hinzu, nur du und deine Freunde können sie sehen',
-      'createQuestionInfo': 'Eine benutzerdefinierte Frage ist nur für dich und deine Freunde sichtbar, wenn du sie ihnen sendest.',
+      'createQuestionSub':
+          'Füge Fragen und Antworten hinzu, nur du und deine Freunde können sie sehen',
+      'createQuestionInfo':
+          'Eine benutzerdefinierte Frage ist nur für dich und deine Freunde sichtbar, wenn du sie ihnen sendest.',
       'enterNickName': 'Dein Spitzname ist erforderlich',
       // Settings
       'settings': 'Einstellungen',

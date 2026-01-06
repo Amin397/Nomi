@@ -4,5 +4,6 @@ enum WebController {
   questions,
   quiz_links,
   dashboard,
+  admin,
   answers,
 }
