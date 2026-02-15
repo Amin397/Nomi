@@ -72,10 +72,13 @@ class AppTranslations extends Translations {
           'You can share this code with your friends.You can view the responses in your inbox.',
       // Premium
       'developing': 'Developing',
+      'deleteSessionText': 'Are you sure you want to delete this session?',
+      'deleteAccountText': 'Are you sure you want to delete your account?\nBy deleting your account, all your information will be permanently removed.',
       'currentAnswerEmpty': 'No one has answered this question yet',
     },
     'es_ES': {
       'Inbox': '¡Hola!',
+      'deleteSessionText': '¿Estás seguro de que deseas eliminar esta sesión?',
       'tokenCopy': '¡Token copiado!',
       'currentAnswerEmpty': 'Nadie ha respondido a esta pregunta todavía',
       'shareSessionDesc':
@@ -145,9 +148,12 @@ class AppTranslations extends Translations {
       'whatIsFavoriteColor': '¿Cuál es mi color favorito?',
       // Premium
       'developing': 'En desarrollo',
+      'deleteAccountText': '¿Estás seguro de que deseas eliminar tu cuenta?\nAl eliminar tu cuenta, toda tu información se eliminará permanentemente.',
     },
     'ar_AR': {
       'someCategory': 'فئة ما',
+
+      'deleteSessionText': 'هل أنت متأكد أنك تريد حذف هذه الجلسة؟',
       'Inbox': 'مرحبا',
       'currentAnswerEmpty': 'لم يقم أحد بالإجابة على هذا السؤال بعد',
       'tokenCopy': 'تم نسخ الرمز!',
@@ -216,10 +222,13 @@ class AppTranslations extends Translations {
       'whatIsFavoriteColor': 'ما هو لوني المفضل؟',
       // Premium
       'developing': 'قيد التطوير',
+      'deleteAccountText': 'هل أنت متأكد أنك تريد حذف حسابك؟\nعند حذف حسابك، سيتم حذف جميع معلوماتك نهائيًا.',
     },
     'de_DE': {
       'Inbox': 'Hallo',
       'sessionToken': 'Dein Sitzungs-Token:',
+
+      'deleteSessionText': 'Bist du sicher, dass du diese Sitzung löschen möchtest?',
       'currentAnswerEmpty': 'Noch hat niemand diese Frage beantwortet',
       'tokenCopy': 'Token kopiert!',
       'shareSessionDesc':
@@ -291,6 +300,7 @@ class AppTranslations extends Translations {
       'whatIsFavoriteColor': 'Was ist meine Lieblingsfarbe?',
       // Premium
       'developing': 'In Entwicklung',
+      'deleteAccountText': 'Bist du sicher, dass du dein Konto löschen möchtest?\nDurch das Löschen deines Kontos werden alle deine Daten dauerhaft entfernt.',
     },
   };
 }

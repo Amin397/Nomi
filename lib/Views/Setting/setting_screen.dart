@@ -73,33 +73,42 @@ class SettingScreen extends StatelessWidget {
   }
 
   Widget _buildItem({required String title, required int index}) {
-    return Container(
-      width: Get.width,
-      height: Get.height * .06,
-      decoration: BoxDecoration(borderRadius: radiusAll10, color: Colors.white),
-      padding: paddingSymmetricH12,
-      child: Row(
-        children: [
-          Expanded(
-            child: SizedBox.expand(
-              child: Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: AutoSizeText(
-                  title,
-                  maxLines: 1,
-                  maxFontSize: 20.0,
-                  minFontSize: 10.0,
-                  style: TextStyle(
-                    color: (index == 6) ? redColor : Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16.0,
+    return InkWell(
+      onTap: (){
+
+        controller.selectItem(index:index);
+      },
+      customBorder: RoundedRectangleBorder(
+        borderRadius: radiusAll16,
+      ),
+      child: Container(
+        width: Get.width,
+        height: Get.height * .06,
+        decoration: BoxDecoration(borderRadius: radiusAll10, color: Colors.white),
+        padding: paddingSymmetricH12,
+        child: Row(
+          children: [
+            Expanded(
+              child: SizedBox.expand(
+                child: Align(
+                  alignment: AlignmentGeometry.centerLeft,
+                  child: AutoSizeText(
+                    title,
+                    maxLines: 1,
+                    maxFontSize: 20.0,
+                    minFontSize: 10.0,
+                    style: TextStyle(
+                      color: (index == 6) ? redColor : Colors.black,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16.0,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Icon(Icons.arrow_forward_ios_rounded),
-        ],
+            Icon(Icons.arrow_forward_ios_rounded),
+          ],
+        ),
       ),
     );
   }

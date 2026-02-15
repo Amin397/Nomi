@@ -7,4 +7,5 @@ enum WebMethods {
   device,
   public,
   app_config,
+  delete_current_device,
 }

@@ -6,7 +6,9 @@ import 'package:bestie/Models/Auth/init_model.dart';
 import 'package:bestie/Models/api_result.dart';
 import 'package:bestie/Models/config_model.dart';
 import 'package:bestie/Utils/ApiServices/auth_service.dart';
+import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
+import 'package:get/get.dart';
 
 class InfoBlock {
   final streamController = StreamController.broadcast();
@@ -65,5 +67,17 @@ class InfoBlock {
     streamController.sink.add(info);
     streamController.sink.add(deviceModel);
     streamController.sink.add(configModel);
+  }
+
+  Future<void> deleteAccount()async {
+    info = null;
+    deviceModel = null;
+    configModel = null;
+    sync();
+    StorageUtils.deleteDeviceId();
+    StorageUtils.deleteToken();
+    StorageUtils.deleteUserId();
+    Get.offAllNamed(NameRouts.splash);
+
   }
 }

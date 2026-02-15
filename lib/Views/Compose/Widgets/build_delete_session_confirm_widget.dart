@@ -26,7 +26,7 @@ class BuildDeleteSessionConfirmWidget extends StatelessWidget {
           ),
           SizedBox(height: Get.height * .01),
           Text(
-            'Are you sure you want to delete this session?',
+            'deleteSessionText'.tr,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16.0, color: mainTextColor),
           ),
