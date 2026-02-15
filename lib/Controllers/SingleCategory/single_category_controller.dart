@@ -111,13 +111,13 @@ class SingleCategoryController extends GetxController {
     required String answer,
     required CategoryQuestionsModel question,
   }) async {
-    showLoadingAlert();
+    // showLoadingAlert();
     ApiResult? result = await _composeService.changeCorrectAnswer(
       questionModel: question,
       answer: answer,
     );
 
-    Get.back();
+    // Get.back();
     if (result is ApiResult && result.statusCode == 201) {
       for (var o in question.options!) {
         o.isCorrect(false);
