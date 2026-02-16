@@ -292,9 +292,7 @@ class InboxScreen extends GetView<InboxController> {
       decoration: BoxDecoration(
         borderRadius: radiusAll10,
         boxShadow: [
-          // This shadow creates the dark, inset effect.
           BoxShadow(color: accentColor.withOpacity(.3)),
-          // This shadow creates a subtle highlight.
           BoxShadow(color: Colors.white, blurRadius: 6, spreadRadius: -1),
         ],
         color: Colors.white10,
@@ -306,8 +304,11 @@ class InboxScreen extends GetView<InboxController> {
           hint: 'inboxSearchHint'.tr,
           textStyle: TextStyle(),
           formatter: [],
+          onSubmitted: (value) {
+            controller.answerNewQuestion();
+          },
           onChange: (text) {
-            controller.validateSessionCode();
+            // controller.validateSessionCode();
           },
         ),
       ),
@@ -321,6 +322,10 @@ class InboxScreen extends GetView<InboxController> {
       confirmDismiss: (direction) async {
         bool delete = false;
         bool? canDelete = await controller.showDeleteConfirmAlert();
+
+
+
+        print(canDelete);
         if(canDelete is bool && canDelete){
           delete = await controller.deleteQuizLink(inbox: inbox);
         }

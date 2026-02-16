@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:bestie/Controllers/Dashboard/dashboard_controller.dart';
 import 'package:bestie/Models/Auth/device_model.dart';
 import 'package:bestie/Models/Auth/init_model.dart';
 import 'package:bestie/Models/api_result.dart';
@@ -8,6 +9,7 @@ import 'package:bestie/Models/config_model.dart';
 import 'package:bestie/Utils/ApiServices/auth_service.dart';
 import 'package:bestie/Utils/routs_utils.dart';
 import 'package:bestie/Utils/storage_utils.dart';
+import 'package:bestie/Utils/view_utils.dart';
 import 'package:get/get.dart';
 
 class InfoBlock {
@@ -74,9 +76,12 @@ class InfoBlock {
     deviceModel = null;
     configModel = null;
     sync();
+    DashboardController dashboardController = Get.find();
+    dashboardController.changePage(index: 1);
     StorageUtils.deleteDeviceId();
     StorageUtils.deleteToken();
     StorageUtils.deleteUserId();
+    showSuccessSnackBar(body: 'deleteAccountSuccessText'.tr);
     Get.offAllNamed(NameRouts.splash);
 
   }

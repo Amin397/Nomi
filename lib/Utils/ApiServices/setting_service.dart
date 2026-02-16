@@ -12,8 +12,7 @@ class SettingService {
   Future<ApiResult?> deleteAccount() async {
     return await BaseHttpRequest.instance.makeHttpRequest(
       webController: WebController.device,
-      webMethod: WebMethods.delete_current_device,
-      type: 'get',
+      type: 'delete',
       requestKey: 'deleteAccount',
       withToken: true,
     );

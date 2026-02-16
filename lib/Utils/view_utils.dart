@@ -16,6 +16,7 @@ import '../Consts/measures.dart';
 Widget myTextField({
   required String hint,
   ValueChanged<String>? onChange,
+  ValueChanged<String>? onSubmitted, // 👈 اینو اضافه کردیم
   required TextEditingController controller,
   required TextStyle textStyle,
   EdgeInsets margin = EdgeInsets.zero,
@@ -30,21 +31,21 @@ Widget myTextField({
     textAlign: textAlign,
     keyboardType: inputType,
     onChanged: onChange,
+    onSubmitted: onSubmitted, // 👈 اینجا استفاده شد
     textInputAction: inputAction,
-    // textAlignVertical: TextAlignVertical.center, // عمودی وسط
     inputFormatters: formatter,
     decoration: InputDecoration(
       hintText: hint,
       border: InputBorder.none,
-      // بدون بردر
       enabledBorder: InputBorder.none,
       focusedBorder: InputBorder.none,
       disabledBorder: InputBorder.none,
-      contentPadding: EdgeInsets.zero, // حذف فاصله اضافی
+      contentPadding: EdgeInsets.zero,
     ),
     style: textStyle,
   );
 }
+
 
 Gradient buttonGradiant() {
   return LinearGradient(

@@ -119,9 +119,12 @@ class InboxController extends GetxController {
   Future<void> answerNewQuestion() async {
     if (quizTokenTextController.text.isNotEmpty) {
       if (hasError.isFalse) {
+        String code = extractKnCode(quizTokenTextController.text);
+
+
         showLoadingAlert();
         ApiResult? result = await _inboxService.openSession(
-          token: quizTokenTextController.text.trim(),
+          token: code,
         );
         Get.back();
         if (result is ApiResult && result.statusCode == 200) {
@@ -159,6 +162,15 @@ class InboxController extends GetxController {
       hasError(false);
     }
   }
+
+
+
+  String extractKnCode(String text) {
+    final regex = RegExp(r'\bkn[0-9]{8}');
+    final match = regex.firstMatch(text.toLowerCase());
+    return match?.group(0) ?? '';
+  }
+
 
   Future<bool> deleteQuizLink({required InboxModel inbox}) async {
     showLoadingAlert();

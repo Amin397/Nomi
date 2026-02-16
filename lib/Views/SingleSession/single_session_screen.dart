@@ -23,9 +23,9 @@ class SingleSessionScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              buildAppBar(
+              _buildAppBar(
                 title: '',
-                actionTitle: 'Send',
+                actionTitle: 'sendButton'.tr,
                 boxColor: bgDarkColor,
                 iconWidget: SvgPicture.asset(shareIcon),
                 onTap: () {
@@ -95,19 +95,16 @@ class SingleSessionScreen extends StatelessWidget {
                             child: ListView.separated(
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                    return Divider();
-                                  },
+                                return Divider();
+                              },
                               physics: const BouncingScrollPhysics(),
                               itemCount: controller
-                                  .sessionModel!
-                                  .questionFullInfo!
-                                  .length,
+                                  .sessionModel!.questionFullInfo!.length,
                               itemBuilder: (BuildContext context, int index) {
                                 return _buildItem(
                                   index: index,
                                   question: controller
-                                      .sessionModel!
-                                      .questionFullInfo![index],
+                                      .sessionModel!.questionFullInfo![index],
                                 );
                               },
                             ),
@@ -126,6 +123,115 @@ class SingleSessionScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildAppBar(
+      {required String title,
+      Function? onTap,
+      String? actionTitle,
+      Widget? iconWidget,
+      EdgeInsets? buttonMargin,
+      Color? boxColor}) {
+    return Container(
+      width: Get.width,
+      height: Get.height * .065,
+      padding: paddingSymmetricH12,
+      child: Row(
+        children: [
+          Flexible(
+            flex: 1,
+            child: InkWell(
+              onTap: () {
+                Get.back();
+              },
+              highlightColor: Colors.transparent,
+              splashColor: Colors.transparent,
+              child: SizedBox(
+                height: double.maxFinite,
+                width: double.maxFinite,
+                child: Row(
+                  children: [
+                    Icon(Icons.arrow_back, size: 20.0),
+                    SizedBox(width: 4.0),
+                    Expanded(
+                      child: SizedBox(
+                        height: double.maxFinite,
+                        width: double.maxFinite,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: AutoSizeText(
+                            title,
+                            maxLines: 1,
+                            maxFontSize: 20.0,
+                            minFontSize: 10.0,
+                            style: TextStyle(
+                              color: mainTextColor,
+                              fontSize: 18.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (onTap is Function)
+            Flexible(
+              flex: 1,
+              child: InkWell(
+                onTap: () {
+                  onTap();
+                },
+                highlightColor: Colors.transparent,
+                splashColor: Colors.transparent,
+                child: SizedBox(
+                  width: double.maxFinite,
+                  height: double.maxFinite,
+                  child: GetBuilder(
+                    init: controller,
+                    id: 'sessionSendButton',
+                    builder: (ctx) {
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        margin: buttonMargin,
+                        decoration: BoxDecoration(
+                            gradient: (controller.answersList.length !=
+                                    controller
+                                        .sessionModel!.questionFullInfo!.length)
+                                ? null
+                                : buttonGradiant(),
+                            borderRadius: radiusAll6,
+                            // boxShadow: shadow(),
+                            color: boxColor),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            iconWidget!,
+                            SizedBox(width: 8.0),
+                            AutoSizeText(
+                              actionTitle!,
+                              maxLines: 1,
+                              maxFontSize: 20.0,
+                              minFontSize: 10.0,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildItem({required int index, required QuestionFullInfo question}) {
     return Obx(
       () => Container(
@@ -137,15 +243,14 @@ class SingleSessionScreen extends StatelessWidget {
               width: Get.width,
               padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
               decoration: BoxDecoration(
-                color:
-                    question.questionFullInfoDoc!.options!.any(
-                      (e) => e.isYourAnswer!.isTrue && e.isCorrect == false,
-                    )
+                color: question.questionFullInfoDoc!.options!.any(
+                  (e) => e.isYourAnswer!.isTrue && e.isCorrect == false,
+                )
                     ? Colors.red.withOpacity(
                         0.2,
                       ) // اگر جواب اشتباه داده → کل باکس قرمز
                     : lightBgColor,
-                borderRadius: radiusAll4,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(4.0)),
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -162,10 +267,9 @@ class SingleSessionScreen extends StatelessWidget {
             ),
             Container(
               decoration: BoxDecoration(
-                color:
-                    question.questionFullInfoDoc!.options!.any(
-                      (e) => e.isYourAnswer!.isTrue && e.isCorrect == false,
-                    )
+                color: question.questionFullInfoDoc!.options!.any(
+                  (e) => e.isYourAnswer!.isTrue && e.isCorrect == false,
+                )
                     ? Colors.red.withOpacity(
                         0.2,
                       ) // اگر جواب اشتباه داده → کل باکس قرمز
@@ -200,6 +304,7 @@ class SingleSessionScreen extends StatelessWidget {
                               questionId: question.questionFullInfoDoc!.id!,
                             ),
                           );
+                          controller.update(['sessionSendButton']);
                         }
                       },
                       child: Obx(() {
@@ -208,14 +313,12 @@ class SingleSessionScreen extends StatelessWidget {
 
                         // آیا کاربر پاسخی داده؟
                         final bool hasAnswered = question
-                            .questionFullInfoDoc!
-                            .options!
+                            .questionFullInfoDoc!.options!
                             .any((e) => e.isYourAnswer!.isTrue);
 
                         // پیدا کردن گزینه صحیح با مقایسه id امن‌تر است (نه متن)
                         final correctOption = question
-                            .questionFullInfoDoc!
-                            .options!
+                            .questionFullInfoDoc!.options!
                             .firstWhere((e) => e.isCorrect == true);
 
                         // اگر مدل شما id دارد بهتر است اینجا با id مقایسه کنید:
@@ -268,8 +371,7 @@ class SingleSessionScreen extends StatelessWidget {
                               minFontSize: 10,
                               style: TextStyle(
                                 // این خط مهمه: اگر کاربر جواب داده و یا این گزینه خودش انتخاب‌شده یا این گزینه، گزینهٔ صحیح است -> متن سفید
-                                color:
-                                    (hasAnswered &&
+                                color: (hasAnswered &&
                                         (isSelected || isThisCorrectOption))
                                     ? Colors.white
                                     : lightTextColor,

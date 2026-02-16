@@ -80,7 +80,7 @@ class InboxService {
       webController: WebController.quiz_links,
       webMethod: WebMethods.public,
       type: 'get',
-      pathVariable: token,
+      pathVariable: token.toUpperCase(),
       withToken: true,
       requestKey: 'getSessionByToken',
     );

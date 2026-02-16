@@ -20,8 +20,8 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
       child: Obx(
         () => (controller.isLoaded.isTrue)
             ? RepaintBoundary(
-          key: controller.repaintKey,
-              child: SingleChildScrollView(
+                key: controller.repaintKey,
+                child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   child: Column(
                     children: [
@@ -57,7 +57,7 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                     ],
                   ),
                 ),
-            )
+              )
             : apiLoading(),
       ),
     );
@@ -175,21 +175,22 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                         child: Center(
                           child: Row(
                             children: [
-                              if(!question.fChartWidth!.isNaN)SizedBox(
-                                child: LinearProgressIndicator(
-                                  value: question.fChartWidth!.value,
-                                  backgroundColor: Colors.white,
-                                  borderRadius: BorderRadius.horizontal(
-                                    right: Radius.circular(10.0),
+                              if (!question.fChartWidth!.isNaN)
+                                SizedBox(
+                                  child: LinearProgressIndicator(
+                                    value: question.fChartWidth!.value,
+                                    backgroundColor: Colors.white,
+                                    borderRadius: BorderRadius.horizontal(
+                                      right: Radius.circular(10.0),
+                                    ),
+                                    color: accentColor,
                                   ),
-                                  color: accentColor,
+                                  width: Get.width * .8,
+                                  height: Get.height * .02,
                                 ),
-                                width: Get.width * .8,
-                                height: Get.height * .02,
-                              ),
                               SizedBox(width: Get.width * .01),
                               Expanded(
-                                child: SizedBox.expand(
+                                child: SizedBox(
                                   child: Align(
                                     alignment: Alignment.centerLeft,
                                     child: Text(
@@ -213,25 +214,28 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                         child: Center(
                           child: Row(
                             children: [
-                              if(!question.sChartWidth!.isNaN)SizedBox(
-                                child: LinearProgressIndicator(
-                                  value: question.sChartWidth!.value,
-                                  backgroundColor: Colors.white,
-                                  borderRadius: BorderRadius.horizontal(
-                                    right: Radius.circular(10.0),
+                              if (!question.sChartWidth!.isNaN)
+                                SizedBox(
+                                  child: LinearProgressIndicator(
+                                    value: question.sChartWidth!.value,
+                                    backgroundColor: Colors.white,
+                                    borderRadius: BorderRadius.horizontal(
+                                      right: Radius.circular(10.0),
+                                    ),
+                                    color: wrongBgColor,
                                   ),
-                                  color: wrongBgColor,
+                                  width: Get.width * .8,
+                                  height: Get.height * .02,
                                 ),
-                                width: Get.width * .8,
-                                height: Get.height * .02,
-                              ),
                               SizedBox(width: Get.width * .01),
                               Expanded(
                                 child: SizedBox.expand(
                                   child: Align(
                                     alignment: Alignment.centerLeft,
                                     child: Text(
-                                      (question.totalParticipants! - question.totalCorrect!).toString(),
+                                      (question.totalParticipants! -
+                                              question.totalCorrect!)
+                                          .toString(),
                                       style: TextStyle(
                                         color: redColor,
                                         fontSize: 16.0,
@@ -262,9 +266,9 @@ class BuildInboxAnalyticsWidget extends GetView<SingleInboxController> {
                       child: Align(
                         alignment: (index == 0)
                             ? Alignment.centerLeft
-                            : (index == question.totalParticipants! )
-                            ? Alignment.centerRight
-                            : Alignment.center,
+                            : (index == question.totalParticipants!)
+                                ? Alignment.centerRight
+                                : Alignment.center,
                         child: Text(index.toString()),
                       ),
                     ),
