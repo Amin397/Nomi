@@ -82,7 +82,7 @@ void showSuccessSnackBar({required String body}) {
     context: Get.overlayContext,
     autoCloseDuration: const Duration(seconds: 4),
     alignment: Alignment.topCenter,
-    dismissDirection: DismissDirection.horizontal,
+    // dismissDirection: DismissDirection.horizontal,
     animationDuration: const Duration(milliseconds: 300),
     animationBuilder: (context, animation, alignment, child) {
       return ScaleTransition(
@@ -140,7 +140,7 @@ void showErrorSnackBar({String? body}) {
     context: Get.overlayContext,
     autoCloseDuration: const Duration(seconds: 4),
     alignment: Alignment.topCenter,
-    dismissDirection: DismissDirection.horizontal,
+    // dismissDirection: DismissDirection.horizontal,
     animationDuration: const Duration(milliseconds: 300),
     animationBuilder: (context, animation, alignment, child) {
       return ScaleTransition(

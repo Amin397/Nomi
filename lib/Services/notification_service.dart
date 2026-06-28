@@ -41,7 +41,7 @@ class LocalNotificationService {
     );
 
     await _plugin.initialize(
-      settings,
+      settings: settings,
       onDidReceiveNotificationResponse: _handleNotificationTap,
       onDidReceiveBackgroundNotificationResponse: _handleNotificationTap,
     );
@@ -78,10 +78,10 @@ class LocalNotificationService {
     });
 
     await _plugin.show(
-      message.hashCode,
-      message.notification?.title ?? "No Title",
-      message.notification?.body ?? "No Body",
-      platformDetails,
+      id: message.hashCode,
+      title: message.notification?.title ?? "No Title",
+      body: message.notification?.body ?? "No Body",
+      notificationDetails: platformDetails,
       payload: payload,
     );
   }
